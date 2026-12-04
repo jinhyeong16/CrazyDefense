@@ -1,0 +1,320 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using Game.Battle;
+using Game.UIFramework;
+using Game.Utility;
+using Game.World;
+
+namespace Game.UI
+{
+    public class BattleManagement : BaseManagement, IUpdate
+    {
+        private const float ClearResultDelay = 1.4f;
+        private const float DefeatResultDelay = 0.7f;
+
+        private Transform _objectRoot;
+        private BattleWindow _window;
+        private BattleWorld _world;
+        private BattleManager _manager;
+        private BattleUnit _selectedUnit;
+        private BattleUnit _pressedUnit;
+        private int _selectedBenchIndex = -1;
+        private int _hotCellIndex = -1;
+        private bool _isGreatHeroSelected;
+        private bool _isDragging;
+        private bool _isBenchDragging;
+
+        public void BindObjectRoot(Transform objectRoot)
+        {
+            _objectRoot = objectRoot;
+        }
+
+        public void EnterBattle(int stageId)
+        {
+            if (_window == null)
+            {
+                _window = GetWindow(BattleWindow.Key);
+                _window.FieldPressed += HandleFieldPressed;
+                _window.FieldDragged += HandleFieldDragged;
+                _window.FieldReleased += HandleFieldReleased;
+                _window.BenchClicked += HandleBenchClicked;
+                _window.BenchDragMoved += HandleBenchDragMoved;
+                _window.BenchDragEnded += HandleBenchDragEnded;
+                _window.TrashClicked += HandleTrashClicked;
+                _window.SellClicked += HandleSellClicked;
+                _window.SettingClicked += HandleSettingClicked;
+                _window.WorldShakeRequested += HandleWorldShakeRequested;
+            }
+            _window.Open();
+            Canvas.ForceUpdateCanvases();
+
+            _manager = BattleHelper.Manager;
+            _world = PrefabLoader.Get<BattleWorld>(BattleWorld.Path);
+            _world.CachedTransform.SetParent(_objectRoot, false);
+            _world.gameObject.SetActive(true);
+            _manager.StartBattle(stageId, _world.Bind(_window.FieldArea));
+            _world.Begin();
+
+            _manager.BannerRaised += _window.ShowBanner;
+            _manager.RewardOffered += HandleRewardOffered;
+            _manager.Ended += HandleEnded;
+            _manager.HeroSummoned += HandleHeroSummoned;
+            ClearSelection();
+            _window.PlayIntro();
+        }
+
+        void IUpdate.OnUpdate(float deltaTime)
+        {
+            if (_world == null)
+            {
+                return;
+            }
+
+            _manager.IsPaused = IsAnyPopupOpen();
+            if (_selectedUnit != null && _selectedUnit.IsDead)
+            {
+                _selectedUnit = null;
+            }
+            if (_selectedBenchIndex >= 0 && _manager.BenchList[_selectedBenchIndex] == null)
+            {
+                _selectedBenchIndex = -1;
+            }
+
+            var isGridVisible = _hotCellIndex >= 0 || _selectedUnit != null || _selectedBenchIndex >= 0 || _isBenchDragging;
+            _world.SetSelection(_selectedUnit, _isGreatHeroSelected, isGridVisible, _hotCellIndex);
+            _world.Tick(deltaTime);
+
+            var canSell = _selectedUnit != null && _selectedUnit.IsMythic == false && _isDragging == false;
+            var sellPosition = canSell ? _world.ToWorld(_selectedUnit.X, _selectedUnit.Y - _selectedUnit.Radius * 2d) : Vector3.zero;
+            _window.SetSelection(_selectedBenchIndex, canSell, sellPosition);
+        }
+
+        protected override void AddWindows()
+        {
+            RegisterWindow(BattleWindow.Key, WindowType.Normal);
+            RegisterWindow(RewardPopup.Key, WindowType.Popup);
+            RegisterWindow(MessagePopup.Key, WindowType.Popup);
+        }
+
+        private void ClearSelection()
+        {
+            _selectedUnit = null;
+            _pressedUnit = null;
+            _selectedBenchIndex = -1;
+            _hotCellIndex = -1;
+            _isGreatHeroSelected = false;
+            _isDragging = false;
+            _isBenchDragging = false;
+        }
+
+        private void LeaveBattle()
+        {
+            Tween.Kill(this);
+            _manager.BannerRaised -= _window.ShowBanner;
+            _manager.RewardOffered -= HandleRewardOffered;
+            _manager.Ended -= HandleEnded;
+            _manager.HeroSummoned -= HandleHeroSummoned;
+            _manager.StopBattle();
+            _world.End();
+            PrefabLoader.Release(_world);
+            _world = null;
+            _window.Close();
+            Get<LobbyManagement>().EnterLobby();
+        }
+
+        private Vector2 GetLogicPoint(PointerEventData eventData)
+        {
+            return _world.ToLogic(_window.GetWorldPoint(eventData));
+        }
+
+        private void HandleFieldPressed(PointerEventData eventData)
+        {
+            _pressedUnit = null;
+            if (_manager.CanAct == false)
+            {
+                return;
+            }
+
+            var point = GetLogicPoint(eventData);
+            var unit = _manager.FindAlly(point.x, point.y);
+            if (unit != null)
+            {
+                _pressedUnit = unit;
+                _isDragging = false;
+                _isGreatHeroSelected = false;
+                return;
+            }
+            if (_manager.IsGreatHeroAt(point.x, point.y))
+            {
+                _isGreatHeroSelected = _isGreatHeroSelected == false;
+                _selectedUnit = null;
+                _selectedBenchIndex = -1;
+                return;
+            }
+
+            _isGreatHeroSelected = false;
+            if (_selectedBenchIndex >= 0)
+            {
+                _manager.DeployBench(_selectedBenchIndex, _manager.FindNearestCell(point.x, point.y, true));
+                return;
+            }
+            _selectedUnit = null;
+        }
+
+        private void HandleFieldDragged(PointerEventData eventData)
+        {
+            if (_pressedUnit == null)
+            {
+                return;
+            }
+            var point = GetLogicPoint(eventData);
+            _isDragging = true;
+            _selectedUnit = _pressedUnit;
+            _selectedBenchIndex = -1;
+            _hotCellIndex = _manager.FindNearestCell(point.x, point.y, false);
+        }
+
+        private void HandleFieldReleased(PointerEventData eventData)
+        {
+            if (_pressedUnit == null)
+            {
+                return;
+            }
+
+            var unit = _pressedUnit;
+            _pressedUnit = null;
+            if (_isDragging)
+            {
+                if (_window.IsOverBench(eventData))
+                {
+                    if (_manager.ReturnToBench(unit))
+                    {
+                        _selectedUnit = null;
+                    }
+                }
+                else
+                {
+                    _manager.MoveField(unit, _hotCellIndex);
+                }
+                _hotCellIndex = -1;
+                _isDragging = false;
+                return;
+            }
+
+            _selectedUnit = _selectedUnit == unit ? null : unit;
+            if (_selectedUnit != null)
+            {
+                _selectedBenchIndex = -1;
+            }
+        }
+
+        private void HandleBenchClicked(int benchIndex)
+        {
+            if (_manager.IsPaused)
+            {
+                return;
+            }
+            _selectedBenchIndex = _selectedBenchIndex == benchIndex ? -1 : benchIndex;
+            _selectedUnit = null;
+            _isGreatHeroSelected = false;
+        }
+
+        private void HandleBenchDragMoved(int benchIndex, PointerEventData eventData)
+        {
+            var point = GetLogicPoint(eventData);
+            _isBenchDragging = true;
+            _hotCellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true) : -1;
+            _window.ShowDragGhost(BattleHelper.GetHeroSprite(_manager.BenchList[benchIndex].Hero), eventData);
+        }
+
+        private void HandleBenchDragEnded(int benchIndex, PointerEventData eventData)
+        {
+            var point = GetLogicPoint(eventData);
+            var cellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true) : -1;
+            _isBenchDragging = false;
+            _hotCellIndex = -1;
+            _window.HideDragGhost();
+            if (cellIndex >= 0)
+            {
+                _manager.DeployBench(benchIndex, cellIndex);
+            }
+        }
+
+        private void HandleTrashClicked()
+        {
+            if (_selectedBenchIndex >= 0 && _manager.SellBench(_selectedBenchIndex))
+            {
+                _selectedBenchIndex = -1;
+            }
+        }
+
+        private void HandleSellClicked()
+        {
+            if (_manager.SellField(_selectedUnit))
+            {
+                _selectedUnit = null;
+            }
+        }
+
+        private void HandleSettingClicked()
+        {
+            GetWindow(MessagePopup.Key).Open(Localization.GetString(LocalKey.Setting_Title), string.Empty, false,
+                Localization.GetString(LocalKey.Common_Close), null, Localization.GetString(LocalKey.Setting_ToLobby), LeaveBattle);
+        }
+
+        private void HandleWorldShakeRequested(float amount)
+        {
+            if (_world != null)
+            {
+                _world.AddShake(amount, amount);
+            }
+        }
+
+        private void HandleHeroSummoned(BattleUnit unit, int benchIndex, RouletteCell cell)
+        {
+            var sprite = BattleHelper.GetHeroSprite(unit.Hero);
+            if (benchIndex >= 0)
+            {
+                var position = _window.GetBenchPosition(benchIndex);
+                _window.SetBenchHidden(unit, true);
+                _window.PlayFlight(sprite, cell, position, 0f, () =>
+                {
+                    _window.SetBenchHidden(unit, false);
+                    _window.PlayLandEffect(position);
+                });
+                return;
+            }
+
+            _world.SetUnitHidden(unit);
+            _window.PlayFlight(sprite, cell, _world.ToWorld(unit.X, unit.Y), 0f, () =>
+            {
+                if (_world != null)
+                {
+                    _world.RevealUnit(unit);
+                }
+            });
+        }
+
+        private void HandleRewardOffered(BattleRewardOffer offer)
+        {
+            GetWindow(RewardPopup.Key).Open(offer);
+        }
+
+        private void HandleEnded(bool isClear, int gem)
+        {
+            ClearSelection();
+            if (isClear)
+            {
+                Tween.Delay(ClearResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id), gem.ToString(), true)).SetLink(this);
+                return;
+            }
+            Tween.Delay(DefeatResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_DefeatTitle),
+                Localization.GetString(LocalKey.Result_DefeatDescription, _manager.Stage.Id, _manager.WaveIndex + 1, _manager.WaveCount), false)).SetLink(this);
+        }
+
+        private void ShowResult(string title, string description, bool showGem)
+        {
+            GetWindow(MessagePopup.Key).Open(title, description, showGem, Localization.GetString(LocalKey.Result_ToLobby), LeaveBattle, null, null);
+        }
+    }
+}

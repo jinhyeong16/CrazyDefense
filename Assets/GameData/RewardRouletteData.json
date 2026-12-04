@@ -1,0 +1,26 @@
+[
+    {
+        "Id": 1,
+        "Name": "영웅 룰렛",
+        "GradeType": "Epic",
+        "WinRate": 0.35,
+        "FilePath": "Roulette/RewardRouletteData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 2,
+        "Name": "전설 룰렛",
+        "GradeType": "Legendary",
+        "WinRate": 0.15,
+        "FilePath": "Roulette/RewardRouletteData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 3,
+        "Name": "신화 룰렛",
+        "GradeType": "Mythic",
+        "WinRate": 0.05,
+        "FilePath": "Roulette/RewardRouletteData",
+        "FolderPath": "Roulette"
+    }
+]

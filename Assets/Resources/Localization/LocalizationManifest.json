@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "bundleVersion": "20261204-123354",
+  "createdUtc": "2026-12-04T12:33:54Z",
+  "sourceLabel": "excel:C:\\Project\\CrazyDefense\\_DataExporter\\Localization",
+  "sourceLanguage": "Korean",
+  "fallbackBaked": true,
+  "languages": [
+    {
+      "id": "Korean",
+      "displayName": "한국어",
+      "bcp47": "ko",
+      "fallbackId": null,
+      "fontAddress": null,
+      "file": "Korean.json",
+      "entryCount": 84,
+      "hash": "52cf71198ae551e68cfea68b0b521463bb9ec432aaf0e59c9ab320890dc0aa35"
+    },
+    {
+      "id": "English",
+      "displayName": "English",
+      "bcp47": "en",
+      "fallbackId": "Korean",
+      "fontAddress": null,
+      "file": "English.json",
+      "entryCount": 84,
+      "hash": "a17226dd3984b6213001b07c51b6c8e84034b6ca28f3edce17418207373e7149"
+    }
+  ],
+  "tables": []
+}

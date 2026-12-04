@@ -1,0 +1,47 @@
+[
+    {
+        "Id": 1,
+        "RaceType": "Human",
+        "Name": "인간",
+        "Color": "#c9d3e0",
+        "ProjectileType": "Bullet",
+        "FilePath": "Hero/RaceData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 2,
+        "RaceType": "Spirit",
+        "Name": "정령",
+        "Color": "#3fd0e0",
+        "ProjectileType": "Sphere",
+        "FilePath": "Hero/RaceData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 3,
+        "RaceType": "Robot",
+        "Name": "로봇",
+        "Color": "#9aa0a8",
+        "ProjectileType": "Rocket",
+        "FilePath": "Hero/RaceData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 4,
+        "RaceType": "Demon",
+        "Name": "악마",
+        "Color": "#ff5a7a",
+        "ProjectileType": "Bomb",
+        "FilePath": "Hero/RaceData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5,
+        "RaceType": "Animal",
+        "Name": "동물",
+        "Color": "#e0b070",
+        "ProjectileType": "Arrow",
+        "FilePath": "Hero/RaceData",
+        "FolderPath": "Hero"
+    }
+]

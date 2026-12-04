@@ -1,0 +1,19 @@
+[
+    {
+        "Id": 1,
+        "SpinCost": 2,
+        "SpinCostIncreaseEvery": 4,
+        "FailStep": 0.2,
+        "FailCap": 0.85,
+        "CoinWeight": 4,
+        "WildWeight": 2,
+        "JackpotHeroCount": 10,
+        "JackpotCoinMultiplier": 3,
+        "LuckMaxLevel": 12,
+        "LuckBaseCost": 6,
+        "LuckCostGrowth": 0.3,
+        "ReachMissRate": 0.3,
+        "FilePath": "Roulette/RouletteConfigData",
+        "FolderPath": "Roulette"
+    }
+]

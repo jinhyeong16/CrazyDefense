@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: c78f11affb5f5ff44b9483b68d0b1e6a
+  m_SerializeEntries:
+  - m_GUID: 18573cadc15315743824264bc404e129
+    m_Address: HeroData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d0985dc02ad2804ea58f92d8e9271d9
+    m_Address: Art
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_sprite
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2586c8d37ef0bbe43ac1fd3965725a87
+    m_Address: RouletteLineData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3a7c609951e3b1d428335f2eb2d570b0
+    m_Address: HeroConfigData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3feaa85acbc62ef45957666cd938eacd
+    m_Address: UpgradeData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64df82511e768aa4e89a68ef8a94fd1a
+    m_Address: WaveData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6695221abe6a8694e959e0cba71cd416
+    m_Address: EnemyData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78ff08e0793e8074aa353d75f093ebc7
+    m_Address: RewardRouletteData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c76533a25aedfb4288d317e6b620fb3
+    m_Address: GradeData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94612789fcb598841bd618ea0610ce0f
+    m_Address: WaveGroupData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 952fd274370690b4fa4d3d5e1b8a7215
+    m_Address: GreatHeroConfigData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2498fd7f6b9390499a16ac45c210f1d
+    m_Address: ProjectileData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4e6f1538b5f87644acd6f5d0690e632
+    m_Address: RaceData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c281b6913505d60479a09c228d139b6d
+    m_Address: StageData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e40adafa390e53e48b10807571d8e13f
+    m_Address: RouletteConfigData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5931f18ed7b078439757ff5c4cb8f66
+    m_Address: BattleConfigData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 9fa020486a96b9441bd9968297c185b4, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1ae0339846dcc2948a2e2c26ca3dcfc2, type: 2}
+    - {fileID: 11400000, guid: 840200901a500974194255f65db340cf, type: 2}

@@ -1,0 +1,19 @@
+[
+    {
+        "Id": 1,
+        "AttackScale": 4,
+        "AttackBase": 100,
+        "AttackExponent": 0.4,
+        "MeleeHealthMultiplier": 10,
+        "RangedHealthMultiplier": 5,
+        "MinimumCooldown": 0.3,
+        "Radius": 13,
+        "MythicRadius": 20,
+        "MergeCount": 3,
+        "FirstCooldown": 0.3,
+        "MoveSpeedJitterMinimum": -5,
+        "MoveSpeedJitterMaximum": 10,
+        "FilePath": "Hero/HeroConfigData",
+        "FolderPath": "Hero"
+    }
+]

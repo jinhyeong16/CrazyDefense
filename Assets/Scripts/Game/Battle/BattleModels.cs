@@ -1,0 +1,112 @@
+using System.Collections.Generic;
+using Game.DataLoader;
+
+namespace Game.Battle
+{
+    public enum BattlePhaseType
+    {
+        None,
+        Prepare,
+        Wave,
+        Reward,
+        Ended,
+    }
+
+    public enum FloatTextType
+    {
+        EnemyDamage,
+        AllyDamage,
+        Coin,
+        Heal,
+        Notice,
+        Warning,
+    }
+
+    public struct BattleFloatText
+    {
+        public double X;
+        public double Y;
+        public string Text;
+        public FloatTextType Type;
+    }
+
+    public struct FieldCell
+    {
+        public double X;
+        public double Y;
+        public double Radius;
+    }
+
+    public struct BattleSpawn
+    {
+        public EnemyData Enemy;
+        public double Gap;
+    }
+
+    public struct CraftMaterialEntry
+    {
+        public HeroData Hero;
+        public int HaveCount;
+        public int NeedCount;
+    }
+
+    public class CraftEntry
+    {
+        public HeroData Hero;
+        public bool IsMerge;
+        public bool IsReady;
+        public List<CraftMaterialEntry> MaterialList = new List<CraftMaterialEntry>(4);
+    }
+
+    public class BattleRewardOffer
+    {
+        public List<HeroData> HeroList = new List<HeroData>(2);
+        public RewardRouletteData Roulette;
+    }
+
+    public class BattleUnit
+    {
+        public int Uid;
+        public HeroData Hero;
+        public EnemyData Enemy;
+        public double X;
+        public double Y;
+        public double Health;
+        public double MaxHealth;
+        public double Radius;
+        public double Range;
+        public double MoveSpeed;
+        public double Attack;
+        public double AttackInterval;
+        public double Cooldown;
+        public double AttackMotionSeconds;
+        public double HitFlashSeconds;
+        public ProjectileData HitProjectile;
+        public int CellIndex = -1;
+        public int Coin;
+        public bool IsDead;
+        public bool IsMoving;
+
+        public bool IsEnemy => Enemy != null;
+        public bool IsMythic => Hero != null && Hero.GradeType == GradeType.Mythic;
+        public bool IsBoss => Enemy != null && Enemy.EnemyType == EnemyType.Boss;
+        public bool IsHealer => Hero != null && Hero.HealTargetCount > 0;
+    }
+
+    public class BattleProjectile
+    {
+        public ProjectileData Data;
+        public BattleUnit Target;
+        public bool IsEnemy;
+        public bool IsMythic;
+        public bool TargetsGreatHero;
+        public bool IsDone;
+        public double X;
+        public double Y;
+        public double TargetX;
+        public double TargetY;
+        public double DirectionX;
+        public double DirectionY;
+        public double Damage;
+    }
+}

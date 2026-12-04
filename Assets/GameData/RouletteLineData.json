@@ -1,0 +1,42 @@
+[
+    {
+        "Id": 1,
+        "RouletteLineType": "Horizontal3",
+        "HeroCount": 1,
+        "CoinCount": 2,
+        "FilePath": "Roulette/RouletteLineData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 2,
+        "RouletteLineType": "Horizontal4",
+        "HeroCount": 3,
+        "CoinCount": 4,
+        "FilePath": "Roulette/RouletteLineData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 3,
+        "RouletteLineType": "Horizontal5",
+        "HeroCount": 9,
+        "CoinCount": 8,
+        "FilePath": "Roulette/RouletteLineData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 4,
+        "RouletteLineType": "Vertical",
+        "HeroCount": 1,
+        "CoinCount": 2,
+        "FilePath": "Roulette/RouletteLineData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 5,
+        "RouletteLineType": "Diagonal",
+        "HeroCount": 1,
+        "CoinCount": 2,
+        "FilePath": "Roulette/RouletteLineData",
+        "FolderPath": "Roulette"
+    }
+]

@@ -1,0 +1,272 @@
+[
+    {
+        "Id": 1,
+        "WaveId": 1,
+        "EnemyId": 1,
+        "Count": 4,
+        "SpawnInterval": 2.2,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 2,
+        "WaveId": 2,
+        "EnemyId": 1,
+        "Count": 3,
+        "SpawnInterval": 1.8,
+        "RestSeconds": 2,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 3,
+        "WaveId": 2,
+        "EnemyId": 6,
+        "Count": 3,
+        "SpawnInterval": 0.45,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 4,
+        "WaveId": 3,
+        "EnemyId": 2,
+        "Count": 3,
+        "SpawnInterval": 1.8,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 5,
+        "WaveId": 3,
+        "EnemyId": 1,
+        "Count": 4,
+        "SpawnInterval": 1.4,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 6,
+        "WaveId": 4,
+        "EnemyId": 1,
+        "Count": 3,
+        "SpawnInterval": 1.4,
+        "RestSeconds": 2.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 7,
+        "WaveId": 4,
+        "EnemyId": 6,
+        "Count": 7,
+        "SpawnInterval": 0.4,
+        "RestSeconds": 2,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 8,
+        "WaveId": 4,
+        "EnemyId": 3,
+        "Count": 2,
+        "SpawnInterval": 2,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 9,
+        "WaveId": 5,
+        "EnemyId": 1,
+        "Count": 4,
+        "SpawnInterval": 1.2,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 10,
+        "WaveId": 5,
+        "EnemyId": 7,
+        "Count": 2,
+        "SpawnInterval": 2.2,
+        "RestSeconds": 2,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 11,
+        "WaveId": 5,
+        "EnemyId": 3,
+        "Count": 2,
+        "SpawnInterval": 2,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 12,
+        "WaveId": 6,
+        "EnemyId": 6,
+        "Count": 5,
+        "SpawnInterval": 0.4,
+        "RestSeconds": 2,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 13,
+        "WaveId": 6,
+        "EnemyId": 2,
+        "Count": 3,
+        "SpawnInterval": 1.5,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 14,
+        "WaveId": 6,
+        "EnemyId": 7,
+        "Count": 3,
+        "SpawnInterval": 1.8,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 15,
+        "WaveId": 7,
+        "EnemyId": 3,
+        "Count": 3,
+        "SpawnInterval": 2,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 16,
+        "WaveId": 7,
+        "EnemyId": 2,
+        "Count": 4,
+        "SpawnInterval": 1.2,
+        "RestSeconds": 1,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 17,
+        "WaveId": 7,
+        "EnemyId": 6,
+        "Count": 7,
+        "SpawnInterval": 0.35,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 18,
+        "WaveId": 8,
+        "EnemyId": 1,
+        "Count": 6,
+        "SpawnInterval": 0.9,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 19,
+        "WaveId": 8,
+        "EnemyId": 7,
+        "Count": 4,
+        "SpawnInterval": 1.6,
+        "RestSeconds": 2,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 20,
+        "WaveId": 8,
+        "EnemyId": 4,
+        "Count": 2,
+        "SpawnInterval": 2.5,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 21,
+        "WaveId": 9,
+        "EnemyId": 6,
+        "Count": 9,
+        "SpawnInterval": 0.35,
+        "RestSeconds": 2.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 22,
+        "WaveId": 9,
+        "EnemyId": 3,
+        "Count": 4,
+        "SpawnInterval": 1.6,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 23,
+        "WaveId": 9,
+        "EnemyId": 7,
+        "Count": 3,
+        "SpawnInterval": 1.8,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 24,
+        "WaveId": 10,
+        "EnemyId": 1,
+        "Count": 5,
+        "SpawnInterval": 1,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 25,
+        "WaveId": 10,
+        "EnemyId": 7,
+        "Count": 3,
+        "SpawnInterval": 1.6,
+        "RestSeconds": 1.5,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 26,
+        "WaveId": 10,
+        "EnemyId": 6,
+        "Count": 8,
+        "SpawnInterval": 0.35,
+        "RestSeconds": 2,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 27,
+        "WaveId": 10,
+        "EnemyId": 5,
+        "Count": 2,
+        "SpawnInterval": 2.2,
+        "RestSeconds": 0,
+        "FilePath": "Stage/WaveGroupData",
+        "FolderPath": "Stage"
+    }
+]

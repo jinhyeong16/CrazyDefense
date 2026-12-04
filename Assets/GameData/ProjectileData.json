@@ -1,0 +1,68 @@
+[
+    {
+        "Id": 1,
+        "ProjectileType": "Arrow",
+        "Speed": 620,
+        "SplashRadius": null,
+        "MythicSplashRadius": null,
+        "SplashDamageRate": null,
+        "IconPath": "Projectile/projectile_arrow",
+        "FilePath": "Hero/ProjectileData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 2,
+        "ProjectileType": "Bullet",
+        "Speed": 900,
+        "SplashRadius": null,
+        "MythicSplashRadius": null,
+        "SplashDamageRate": null,
+        "IconPath": "Projectile/projectile_bullet",
+        "FilePath": "Hero/ProjectileData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 3,
+        "ProjectileType": "Rocket",
+        "Speed": 470,
+        "SplashRadius": null,
+        "MythicSplashRadius": null,
+        "SplashDamageRate": null,
+        "IconPath": "Projectile/projectile_rocket",
+        "FilePath": "Hero/ProjectileData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 4,
+        "ProjectileType": "Bomb",
+        "Speed": 300,
+        "SplashRadius": 36,
+        "MythicSplashRadius": 60,
+        "SplashDamageRate": 0.6,
+        "IconPath": "Projectile/projectile_bomb",
+        "FilePath": "Hero/ProjectileData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5,
+        "ProjectileType": "Sphere",
+        "Speed": 380,
+        "SplashRadius": 36,
+        "MythicSplashRadius": 60,
+        "SplashDamageRate": 0.6,
+        "IconPath": "Projectile/projectile_sphere",
+        "FilePath": "Hero/ProjectileData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 6,
+        "ProjectileType": "Dark",
+        "Speed": 300,
+        "SplashRadius": null,
+        "MythicSplashRadius": null,
+        "SplashDamageRate": null,
+        "IconPath": "Projectile/projectile_dark",
+        "FilePath": "Hero/ProjectileData",
+        "FolderPath": "Hero"
+    }
+]

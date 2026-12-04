@@ -1,0 +1,55 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "board-defense",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\보드 디펜스"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "merge-fight",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--directory",
+        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\신작Html5모음\\머지싸움"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "dust-recycle-house",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8768",
+        "--directory",
+        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\신작Html5모음\\먼지 리사이클 하우스\\프로토타입"
+      ],
+      "port": 8768
+    },
+    {
+      "name": "roulette-dagul",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\신작Html5모음\\돌았냐"
+      ],
+      "port": 8791
+    }
+  ]
+}

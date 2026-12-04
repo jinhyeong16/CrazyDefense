@@ -1,0 +1,24 @@
+namespace Game.DataLoader
+{
+    public static class ContainerRegister
+    {
+        public static void Register(DataManager manager)
+        {
+            manager.Register(new BattleConfigDataContainer());
+            manager.Register(new EnemyDataContainer());
+            manager.Register(new GradeDataContainer());
+            manager.Register(new GreatHeroConfigDataContainer());
+            manager.Register(new HeroConfigDataContainer());
+            manager.Register(new HeroDataContainer());
+            manager.Register(new ProjectileDataContainer());
+            manager.Register(new RaceDataContainer());
+            manager.Register(new RewardRouletteDataContainer());
+            manager.Register(new RouletteConfigDataContainer());
+            manager.Register(new RouletteLineDataContainer());
+            manager.Register(new StageDataContainer());
+            manager.Register(new UpgradeDataContainer());
+            manager.Register(new WaveDataContainer());
+            manager.Register(new WaveGroupDataContainer());
+        }
+    }
+}

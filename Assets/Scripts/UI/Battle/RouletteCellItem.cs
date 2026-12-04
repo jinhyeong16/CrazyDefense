@@ -1,0 +1,68 @@
+using UnityEngine;
+using UnityEngine.UI;
+using Game.UIFramework;
+using Game.Utility;
+
+namespace Game.UI
+{
+    public class RouletteCellItem : BaseComponent
+    {
+        [SerializeField] private Image _icon;
+        [SerializeField] private GameObject _winMark;
+        [SerializeField] private GameObject _hotMark;
+        [SerializeField] private CanvasGroup _group;
+        [SerializeField] private float _loseAlpha = 0.4f;
+        [SerializeField] private float _popScale = 0.8f;
+        [SerializeField] private float _winScale = 1.05f;
+        [SerializeField] private float _popSeconds = 0.5f;
+        [SerializeField] private float _hotPulseSeconds = 0.32f;
+        [SerializeField] private float _hotPulseScale = 1.06f;
+        [SerializeField] private float _blurStretch = 1.5f;
+        [SerializeField] private float _blurAlpha = 0.6f;
+
+        private bool _isBlur;
+
+        public void SetSymbol(Sprite sprite)
+        {
+            _icon.sprite = sprite;
+        }
+
+        public void SetBlur(bool isBlur)
+        {
+            if (_isBlur == isBlur)
+            {
+                return;
+            }
+            _isBlur = isBlur;
+            _icon.rectTransform.localScale = new Vector3(1f, isBlur ? _blurStretch : 1f, 1f);
+            _icon.canvasRenderer.SetAlpha(isBlur ? _blurAlpha : 1f);
+        }
+
+        public void SetState(bool isWin, bool isHot, bool isLose)
+        {
+            Tween.Kill(this);
+            RectTransform.localScale = Vector3.one;
+            _winMark.SetActive(isWin);
+            _hotMark.SetActive(isHot);
+            _group.alpha = isLose ? _loseAlpha : 1f;
+            if (isWin)
+            {
+                Tween.Value(_popScale, _winScale, _popSeconds, HandleScale).SetEase(EaseType.OutBack).SetLink(this);
+            }
+            if (isHot)
+            {
+                Tween.Loop(HandleHotPulse).SetLink(this);
+            }
+        }
+
+        private void HandleScale(float scale)
+        {
+            RectTransform.localScale = Vector3.one * scale;
+        }
+
+        private void HandleHotPulse(float elapsed)
+        {
+            RectTransform.localScale = Vector3.one * Mathf.Lerp(1f, _hotPulseScale, Mathf.PingPong(elapsed / _hotPulseSeconds, 1f));
+        }
+    }
+}

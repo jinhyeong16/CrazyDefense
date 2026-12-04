@@ -1,0 +1,61 @@
+{
+  "sourceLanguage": "Korean",
+  "languages": [
+    {
+      "id": "Korean",
+      "displayName": "한국어",
+      "bcp47": "ko"
+    },
+    {
+      "id": "English",
+      "displayName": "English",
+      "bcp47": "en",
+      "fallbackId": "Korean"
+    }
+  ],
+  "keyCodec": {
+    "kind": "translationKey",
+    "keyColumn": "TranslationKey",
+    "idColumn": "Id",
+    "separator": "_"
+  },
+  "keyCodecs": {
+    "LocalizationData": {
+      "kind": "flat",
+      "keyColumn": "LocalKey",
+      "separator": "_"
+    }
+  },
+  "naming": {
+    "translationSheetName": "",
+    "translationSheetPrefix": "",
+    "standaloneSheetName": "LocalizationData",
+    "dataRowOffset": 1
+  },
+  "gameData": {
+    "type": "json",
+    "path": "../../Assets/GameData"
+  },
+  "translations": {
+    "type": "excel",
+    "path": "../Localization"
+  },
+  "output": {
+    "directory": "../../Assets/Resources/Localization",
+    "compression": "none",
+    "bakeFallback": true,
+    "indentJson": true,
+    "fileExtension": ".json",
+    "manifestFileName": "LocalizationManifest.json"
+  },
+  "script": {
+    "directory": "../../Assets/Scripts/Localization",
+    "namespace": "Game"
+  },
+  "targets": [
+    {
+      "table": "",
+      "sheet": "LocalizationData"
+    }
+  ]
+}

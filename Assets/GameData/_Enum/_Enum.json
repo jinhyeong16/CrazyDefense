@@ -1,0 +1,130 @@
+[
+    {
+        "Enum": "AttackType",
+        "Value": "Melee"
+    },
+    {
+        "Enum": "AttackType",
+        "Value": "Ranged"
+    },
+    {
+        "Enum": "AttackType",
+        "Value": "Healer"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Apprentice"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Lesser"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Middle"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Greater"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Supreme"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Rush"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Sniper"
+    },
+    {
+        "Enum": "EnemyType",
+        "Value": "Boss"
+    },
+    {
+        "Enum": "GradeType",
+        "Value": "Normal"
+    },
+    {
+        "Enum": "GradeType",
+        "Value": "Rare"
+    },
+    {
+        "Enum": "GradeType",
+        "Value": "Epic"
+    },
+    {
+        "Enum": "GradeType",
+        "Value": "Legendary"
+    },
+    {
+        "Enum": "GradeType",
+        "Value": "Mythic"
+    },
+    {
+        "Enum": "ProjectileType",
+        "Value": "Arrow"
+    },
+    {
+        "Enum": "ProjectileType",
+        "Value": "Bullet"
+    },
+    {
+        "Enum": "ProjectileType",
+        "Value": "Rocket"
+    },
+    {
+        "Enum": "ProjectileType",
+        "Value": "Bomb"
+    },
+    {
+        "Enum": "ProjectileType",
+        "Value": "Sphere"
+    },
+    {
+        "Enum": "ProjectileType",
+        "Value": "Dark"
+    },
+    {
+        "Enum": "RaceType",
+        "Value": "Human"
+    },
+    {
+        "Enum": "RaceType",
+        "Value": "Spirit"
+    },
+    {
+        "Enum": "RaceType",
+        "Value": "Robot"
+    },
+    {
+        "Enum": "RaceType",
+        "Value": "Demon"
+    },
+    {
+        "Enum": "RaceType",
+        "Value": "Animal"
+    },
+    {
+        "Enum": "RouletteLineType",
+        "Value": "Horizontal3"
+    },
+    {
+        "Enum": "RouletteLineType",
+        "Value": "Horizontal4"
+    },
+    {
+        "Enum": "RouletteLineType",
+        "Value": "Horizontal5"
+    },
+    {
+        "Enum": "RouletteLineType",
+        "Value": "Vertical"
+    },
+    {
+        "Enum": "RouletteLineType",
+        "Value": "Diagonal"
+    }
+]

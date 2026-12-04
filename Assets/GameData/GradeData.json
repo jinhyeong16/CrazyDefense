@@ -1,0 +1,62 @@
+[
+    {
+        "Id": 1,
+        "GradeType": "Normal",
+        "Name": "일반",
+        "Color": "#9aa0a8",
+        "UpgradeId": 1,
+        "MergeResultGradeId": 2,
+        "LuckRateMinimum": 97.47,
+        "LuckRateMaximum": 51.28,
+        "FilePath": "Hero/GradeData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 2,
+        "GradeType": "Rare",
+        "Name": "희귀",
+        "Color": "#4cc95a",
+        "UpgradeId": 1,
+        "MergeResultGradeId": 3,
+        "LuckRateMinimum": 1.95,
+        "LuckRateMaximum": 34.87,
+        "FilePath": "Hero/GradeData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 3,
+        "GradeType": "Epic",
+        "Name": "영웅",
+        "Color": "#b45cff",
+        "UpgradeId": 2,
+        "MergeResultGradeId": 4,
+        "LuckRateMinimum": 0.49,
+        "LuckRateMaximum": 11.54,
+        "FilePath": "Hero/GradeData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 4,
+        "GradeType": "Legendary",
+        "Name": "전설",
+        "Color": "#ffd23a",
+        "UpgradeId": 3,
+        "MergeResultGradeId": null,
+        "LuckRateMinimum": 0.1,
+        "LuckRateMaximum": 2.31,
+        "FilePath": "Hero/GradeData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5,
+        "GradeType": "Mythic",
+        "Name": "신화",
+        "Color": "#ff7a2a",
+        "UpgradeId": 3,
+        "MergeResultGradeId": null,
+        "LuckRateMinimum": null,
+        "LuckRateMaximum": null,
+        "FilePath": "Hero/GradeData",
+        "FolderPath": "Hero"
+    }
+]

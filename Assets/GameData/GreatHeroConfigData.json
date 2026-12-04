@@ -1,0 +1,20 @@
+[
+    {
+        "Id": 1,
+        "Name": "대영웅",
+        "Health": 600,
+        "Attack": 5,
+        "Cooldown": 1,
+        "Range": 200,
+        "UltimateName": "심판",
+        "UltimateDamage": 70,
+        "UltimateRange": 230,
+        "UltimateCooldown": 9,
+        "UltimateStartCooldown": 4,
+        "Radius": 20,
+        "ProjectileType": "Arrow",
+        "IconPath": "Hero/great_hero",
+        "FilePath": "Hero/GreatHeroConfigData",
+        "FolderPath": "Hero"
+    }
+]

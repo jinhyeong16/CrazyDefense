@@ -1,0 +1,2 @@
+C:\Project\Jinhyeong\_DataExporter\Translation\bin\publish\translation.pdb
+C:\Project\Jinhyeong\_DataExporter\Translation\bin\publish\translation.exe

@@ -1,0 +1,27 @@
+using TMPro;
+using UnityEngine;
+using Game.Battle;
+using Game.UI;
+using Game.UIFramework;
+using Game.Utility;
+
+namespace Game.World
+{
+    public class FieldCellVisual : BaseComponent
+    {
+        public const string Path = "World/FieldCellVisual";
+
+        [SerializeField] private SpriteRenderer _renderer;
+
+        public void Place(FieldCell cell)
+        {
+            CachedTransform.localPosition = new Vector3((float)cell.X, -(float)cell.Y, 0f);
+            CachedTransform.localScale = Vector3.one * ((float)cell.Radius * 2f / _renderer.sprite.bounds.size.x);
+        }
+
+        public void SetColor(Color color)
+        {
+            _renderer.color = color;
+        }
+    }
+}

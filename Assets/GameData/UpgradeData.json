@@ -1,0 +1,32 @@
+[
+    {
+        "Id": 1,
+        "Name": "일반~희귀",
+        "MaxLevel": 50,
+        "BaseCost": 2,
+        "CostGrowth": 0.3,
+        "StatStep": 0.04,
+        "FilePath": "Roulette/UpgradeData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 2,
+        "Name": "영웅",
+        "MaxLevel": 30,
+        "BaseCost": 4,
+        "CostGrowth": 0.3,
+        "StatStep": 0.07,
+        "FilePath": "Roulette/UpgradeData",
+        "FolderPath": "Roulette"
+    },
+    {
+        "Id": 3,
+        "Name": "전설~신화",
+        "MaxLevel": 10,
+        "BaseCost": 8,
+        "CostGrowth": 0.3,
+        "StatStep": 0.2,
+        "FilePath": "Roulette/UpgradeData",
+        "FolderPath": "Roulette"
+    }
+]

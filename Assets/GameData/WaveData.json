@@ -1,0 +1,62 @@
+[
+    {
+        "Id": 1,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 2,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 3,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 4,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 5,
+        "HasBoss": true,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 6,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 7,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 8,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 9,
+        "HasBoss": null,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 10,
+        "HasBoss": true,
+        "FilePath": "Stage/WaveData",
+        "FolderPath": "Stage"
+    }
+]

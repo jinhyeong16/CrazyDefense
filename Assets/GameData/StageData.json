@@ -1,0 +1,29 @@
+[
+    {
+        "Id": 1,
+        "Name": "악마의 문턱",
+        "EnemyGradeCount": 3,
+        "BossEnemyId": 8,
+        "ClearGem": 100,
+        "FilePath": "Stage/StageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 2,
+        "Name": "불타는 성채",
+        "EnemyGradeCount": 4,
+        "BossEnemyId": 9,
+        "ClearGem": 200,
+        "FilePath": "Stage/StageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 3,
+        "Name": "마왕성",
+        "EnemyGradeCount": 5,
+        "BossEnemyId": 10,
+        "ClearGem": 300,
+        "FilePath": "Stage/StageData",
+        "FolderPath": "Stage"
+    }
+]

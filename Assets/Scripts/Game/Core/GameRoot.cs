@@ -1,0 +1,43 @@
+using Game.DataLoader;
+
+namespace Game.Core
+{
+    public sealed class GameRoot
+    {
+        private static GameRoot _instance;
+
+        public BattleConfigDataContainer BattleConfigDataContainer => GetContainer<BattleConfigDataContainer>();
+        public EnemyDataContainer EnemyDataContainer => GetContainer<EnemyDataContainer>();
+        public GradeDataContainer GradeDataContainer => GetContainer<GradeDataContainer>();
+        public GreatHeroConfigDataContainer GreatHeroConfigDataContainer => GetContainer<GreatHeroConfigDataContainer>();
+        public HeroConfigDataContainer HeroConfigDataContainer => GetContainer<HeroConfigDataContainer>();
+        public HeroDataContainer HeroDataContainer => GetContainer<HeroDataContainer>();
+        public ProjectileDataContainer ProjectileDataContainer => GetContainer<ProjectileDataContainer>();
+        public RaceDataContainer RaceDataContainer => GetContainer<RaceDataContainer>();
+        public RewardRouletteDataContainer RewardRouletteDataContainer => GetContainer<RewardRouletteDataContainer>();
+        public RouletteConfigDataContainer RouletteConfigDataContainer => GetContainer<RouletteConfigDataContainer>();
+        public RouletteLineDataContainer RouletteLineDataContainer => GetContainer<RouletteLineDataContainer>();
+        public StageDataContainer StageDataContainer => GetContainer<StageDataContainer>();
+        public UpgradeDataContainer UpgradeDataContainer => GetContainer<UpgradeDataContainer>();
+        public WaveDataContainer WaveDataContainer => GetContainer<WaveDataContainer>();
+        public WaveGroupDataContainer WaveGroupDataContainer => GetContainer<WaveGroupDataContainer>();
+
+        public static GameRoot Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = new GameRoot();
+                }
+                return _instance;
+            }
+        }
+
+        private GameRoot()
+        {
+        }
+
+        private T GetContainer<T>() where T : class, IDataContainer => DataManager.Instance.GetContainer<T>();
+    }
+}
