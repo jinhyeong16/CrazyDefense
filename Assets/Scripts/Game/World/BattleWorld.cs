@@ -39,6 +39,10 @@ namespace Game.World
         [SerializeField] private float _bossDeathEffectRate = 6f;
         [SerializeField] private float _summonEffectRate = 5f;
         [SerializeField] private float _splashEffectRate = 2.4f;
+        [SerializeField] private float _healEffectRate = 3.4f;
+        [SerializeField] private float _castEffectRate = 3.2f;
+        [SerializeField] private float _muzzleEffectSize = 16f;
+        [SerializeField] private float _muzzleOffset = 14f;
         [SerializeField] private float _shakeDecay = 45f;
         [SerializeField] private float _deathShake = 1.2f;
         [SerializeField] private float _deathShakeLimit = 10f;
@@ -81,6 +85,7 @@ namespace Game.World
             _manager.UnitSpawned += HandleUnitSpawned;
             _manager.UnitRemoved += HandleUnitRemoved;
             _manager.UnitAttacked += HandleUnitAttacked;
+            _manager.UnitHealed += HandleUnitHealed;
             _manager.ProjectileSpawned += HandleProjectileSpawned;
             _manager.FloatTextRaised += HandleFloatTextRaised;
             _manager.GreatHeroDamaged += HandleGreatHeroDamaged;
@@ -109,6 +114,7 @@ namespace Game.World
             _manager.UnitSpawned -= HandleUnitSpawned;
             _manager.UnitRemoved -= HandleUnitRemoved;
             _manager.UnitAttacked -= HandleUnitAttacked;
+            _manager.UnitHealed -= HandleUnitHealed;
             _manager.ProjectileSpawned -= HandleProjectileSpawned;
             _manager.FloatTextRaised -= HandleFloatTextRaised;
             _manager.GreatHeroDamaged -= HandleGreatHeroDamaged;
@@ -201,7 +207,7 @@ namespace Game.World
                 {
                     continue;
                 }
-                var hitPath = EffectHelper.GetHitPath(pair.Key.HitProjectile);
+                var hitPath = EffectHelper.GetHitPath(pair.Key.HitStyle, pair.Key.HitProjectile);
                 if (hitPath != null)
                 {
                     PlayEffect(hitPath, pair.Key.X, pair.Key.Y, pair.Key.Radius * _hitEffectRate);
@@ -219,7 +225,7 @@ namespace Game.World
                 {
                     if (projectile.SplashRadius > 0f)
                     {
-                        PlayEffect(projectile.IsMagic ? EffectHelper.WorldHitMagic : EffectHelper.WorldExplosion, projectile.X, projectile.Y, projectile.SplashRadius * _splashEffectRate);
+                        PlayEffect(projectile.SplashEffectPath, projectile.X, projectile.Y, projectile.SplashRadius * _splashEffectRate);
                         AddShake(_splashShake, _splashShakeLimit);
                     }
                     PrefabLoader.Release(projectile);
@@ -293,6 +299,27 @@ namespace Game.World
         private void HandleUnitAttacked(BattleUnit unit)
         {
             _unitVisualDict[unit].PlayAttack();
+            if (unit.IsEnemy)
+            {
+                return;
+            }
+            var castPath = HeroHelper.GetAttackStyle(unit.Hero).CastEffectPath;
+            if (string.IsNullOrEmpty(castPath) == false)
+            {
+                PlayEffect(castPath, unit.X, unit.Y, unit.Radius * _castEffectRate);
+            }
+        }
+
+        private void HandleUnitHealed(BattleUnit healer, BattleUnit target)
+        {
+            if (_unitVisualDict.TryGetValue(target, out var visual) == false)
+            {
+                return;
+            }
+            var position = new Vector3((float)target.X, -(float)target.Y, 0f);
+            var size = (float)target.Radius * _healEffectRate;
+            EffectHelper.PlayWorld(EffectHelper.WorldHealGround, _unitRoot, position, size, visual.CachedTransform);
+            EffectHelper.PlayWorld(HeroHelper.GetAttackStyle(healer.Hero).HitEffectPath, _unitRoot, position, size, visual.CachedTransform);
         }
 
         private void HandleProjectileSpawned(BattleProjectile projectile)
@@ -302,6 +329,7 @@ namespace Game.World
             visual.gameObject.SetActive(true);
             visual.Bind(projectile);
             _projectileList.Add(visual);
+            PlayEffect(EffectHelper.WorldHit, projectile.X + projectile.DirectionX * _muzzleOffset, projectile.Y + projectile.DirectionY * _muzzleOffset, _muzzleEffectSize);
         }
 
         private void HandleFloatTextRaised(BattleFloatText floatText)

@@ -4,6 +4,7 @@ namespace Game.DataLoader
     {
         public static void Register(DataManager manager)
         {
+            manager.Register(new AttackStyleDataContainer());
             manager.Register(new BattleConfigDataContainer());
             manager.Register(new EnemyDataContainer());
             manager.Register(new GradeDataContainer());

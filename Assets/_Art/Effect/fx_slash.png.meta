@@ -158,6 +158,94 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aa6c9d86d3cca544a7f3e9e25ae1d9e
+      internalID: 532400830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_slash_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dbbe53c6857fca4cafa50865a8ffe8d
+      internalID: 1263845048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_slash_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69e4e6fc2bdb7364c9570dd4d275dd50
+      internalID: 1361178550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_slash_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f23b384d0c328846b25c1e64b974911
+      internalID: -1246931122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_slash_04
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 128
         width: 128
         height: 128
@@ -169,14 +257,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85628f88fd95c90418798fb7c8d4ee96
-      internalID: 532400830
+      spriteID: 9326c8fd593eeda45bf5d261739e202b
+      internalID: -1519773813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_slash_01
+      name: fx_slash_05
       rect:
         serializedVersion: 2
         x: 128
@@ -191,14 +279,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90ac3a44ccdacb341b981188c79d991d
-      internalID: 1263845048
+      spriteID: a6af911814a409546bd12397a0ed6a1e
+      internalID: 815105661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_slash_02
+      name: fx_slash_06
       rect:
         serializedVersion: 2
         x: 256
@@ -213,14 +301,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab989fefb450b6a4a89bfd6751023837
-      internalID: 1361178550
+      spriteID: 954c21e01b3c5994c821a674ea794e10
+      internalID: -1947837989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_slash_03
+      name: fx_slash_07
       rect:
         serializedVersion: 2
         x: 384
@@ -235,14 +323,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b9e0c4eaf16a62458c07c883735ae33
-      internalID: -1246931122
+      spriteID: 1d51687d4a0a9a14c8bf101a24a24721
+      internalID: 113355927
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_slash_04
+      name: fx_slash_08
       rect:
         serializedVersion: 2
         x: 0
@@ -257,14 +345,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30d1d7754fff0fb4c9cbd19c4272afc6
-      internalID: -1519773813
+      spriteID: 5d6cc7c3d306f0c4fb4812483dc1cd36
+      internalID: -472288844
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_slash_05
+      name: fx_slash_09
       rect:
         serializedVersion: 2
         x: 128
@@ -279,30 +367,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 322b024ddc3d993469787eb89f120af8
-      internalID: 815105661
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fx_slash_06
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a12c3d228dc60b64a8a62196339750e0
-      internalID: -1947837989
+      spriteID: 66a6945c160b68243ae4c6126781ecbf
+      internalID: -241492522
       vertices: []
       indices: 
       edges: []
@@ -329,6 +395,9 @@ TextureImporter:
       fx_slash_04: -1519773813
       fx_slash_05: 815105661
       fx_slash_06: -1947837989
+      fx_slash_07: 113355927
+      fx_slash_08: -472288844
+      fx_slash_09: -241492522
       fx_slash_1: 5263013509556500576
       fx_slash_2: -1594163463897899151
       fx_slash_3: -6482762757358723641

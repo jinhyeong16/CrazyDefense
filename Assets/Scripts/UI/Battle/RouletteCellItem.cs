@@ -7,6 +7,8 @@ namespace Game.UI
 {
     public class RouletteCellItem : BaseComponent
     {
+        public static readonly PrefabAuto<RouletteCellItem> Auto = PrefabAuto.Get<RouletteCellItem>("UI/Components/RouletteCellItem");
+
         [SerializeField] private Image _icon;
         [SerializeField] private GameObject _winMark;
         [SerializeField] private GameObject _hotMark;

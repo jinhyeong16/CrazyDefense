@@ -179,7 +179,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 256
+        y: 384
         width: 128
         height: 128
       alignment: 0
@@ -190,7 +190,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bba30bd053f0ba9488f61ea883041aa3
+      spriteID: 67216d1aaf1731741bc163fef706798f
       internalID: -1193133190
       vertices: []
       indices: 
@@ -201,7 +201,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 256
+        y: 384
         width: 128
         height: 128
       alignment: 0
@@ -212,7 +212,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 867a094aba7c6a542ac5f01d725d55f1
+      spriteID: ec0e3d75a58fb3647b5a80bff9b337e7
       internalID: -357395514
       vertices: []
       indices: 
@@ -223,6 +223,50 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9065f116caad9438d98debaf7e5169
+      internalID: 1105954474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_poof_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88d0bdaebe9eec040bb43c1684ea4457
+      internalID: 218231427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_poof_04
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 256
         width: 128
         height: 128
@@ -234,14 +278,58 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5eec03881313ad40a4e527fe1c9e9dc
-      internalID: 1105954474
+      spriteID: 14f3da25a7914a944813ceb52a8fb928
+      internalID: 2004856136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_03
+      name: fx_poof_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8310d150490308e4f8a3f4f0cfa39ea1
+      internalID: -766548696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_poof_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 679bcb925011f564c83108636755beac
+      internalID: 222600855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_poof_07
       rect:
         serializedVersion: 2
         x: 384
@@ -256,14 +344,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 199bde749811a474ebf9a64613af667d
-      internalID: 218231427
+      spriteID: ce7b73b94d2c2284991974815724598c
+      internalID: 167715429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_04
+      name: fx_poof_08
       rect:
         serializedVersion: 2
         x: 0
@@ -278,14 +366,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8cefa9284256d074897ac0dbc7b7ccb5
-      internalID: 2004856136
+      spriteID: 5d7c0d38b004e8c418f82e5f3f569210
+      internalID: -1360613402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_05
+      name: fx_poof_09
       rect:
         serializedVersion: 2
         x: 128
@@ -300,14 +388,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63ff7f7a01155044c9261f4cae16c470
-      internalID: -766548696
+      spriteID: 844eb4aa369a59649a9b341cd44ac22d
+      internalID: -1919644716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_06
+      name: fx_poof_10
       rect:
         serializedVersion: 2
         x: 256
@@ -322,14 +410,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f383b8be127ed8419c2f9a3796b85ce
-      internalID: 222600855
+      spriteID: 44d2282a044a48742a564c0790fdd5a4
+      internalID: 6096830979753139523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_07
+      name: fx_poof_11
       rect:
         serializedVersion: 2
         x: 384
@@ -344,14 +432,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4d9d44b1223a374ebcca7850819eff3
-      internalID: 167715429
+      spriteID: f328d09ada265644b909bf2d1255c415
+      internalID: -7988969066598313579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_08
+      name: fx_poof_12
       rect:
         serializedVersion: 2
         x: 0
@@ -366,14 +454,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae0a8d822d0d3194782becb2deabd9f1
-      internalID: -1360613402
+      spriteID: 33a9339bcb8726640b4f12523baf0e9d
+      internalID: -5257211686876463294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_poof_09
+      name: fx_poof_13
       rect:
         serializedVersion: 2
         x: 128
@@ -388,8 +476,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d95a5c2ae970ca844890f6c57e728d25
-      internalID: -1919644716
+      spriteID: 4a810e936efe9d746ab76b996194ffd7
+      internalID: 1723256234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_poof_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e468096b327296d45ba2ac426a3ecfd9
+      internalID: 1002322226
       vertices: []
       indices: 
       edges: []
@@ -423,6 +533,8 @@ TextureImporter:
       fx_poof_10: 6096830979753139523
       fx_poof_11: -7988969066598313579
       fx_poof_12: -5257211686876463294
+      fx_poof_13: 1723256234
+      fx_poof_14: 1002322226
       fx_poof_2: -7944356419312312489
       fx_poof_3: -3397578499727044073
       fx_poof_4: 314490969011071392

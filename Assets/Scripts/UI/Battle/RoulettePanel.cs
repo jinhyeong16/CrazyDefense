@@ -10,7 +10,8 @@ namespace Game.UI
 {
     public class RoulettePanel : BaseComponent
     {
-        [SerializeField] private RouletteReel[] _reelArray;
+        [SerializeField] private Transform _reelRoot;
+        [SerializeField] private float _reelPitch = 198f;
         [SerializeField] private TextMeshProUGUI _noticeText;
         [SerializeField] private CanvasGroup _noticeGroup;
         [SerializeField] private GameObject _shutterRoot;
@@ -40,6 +41,7 @@ namespace Game.UI
         [SerializeField] private float _noticePopScale = 0.2f;
         [SerializeField] private float _shutterSeconds = 0.7f;
 
+        private RouletteReel[] _reelArray = new RouletteReel[RouletteEvaluator.ColumnCount];
         private Sprite[] _spriteArray = new Sprite[RouletteEvaluator.RowCount];
         private Func<Sprite> _rollFiller;
         private TweenHandle _spinHandle;
@@ -137,6 +139,11 @@ namespace Game.UI
         {
             base.Awake();
             _rollFiller = RollFiller;
+            for(int column = 0; column < _reelArray.Length; ++column)
+            {
+                _reelArray[column] = RouletteReel.Auto.CreateForUI(_reelRoot);
+                _reelArray[column].RectTransform.anchoredPosition = new Vector2((column - (_reelArray.Length - 1) / 2f) * _reelPitch, 0f);
+            }
         }
 
         private void FillColumn(int column)

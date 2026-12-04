@@ -224,6 +224,94 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c777ea2be070614599e403c1bf64128
+      internalID: 765697172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_dark_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a848c8c8649de4a439ef5a000f6a2f76
+      internalID: 937083812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_dark_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57ec2d91dc3615549a6e14c441ed41e0
+      internalID: 1046398258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_dark_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0486b9a887d8846b5262b26b1e385e
+      internalID: 623863816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_dark_04
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 128
         width: 128
         height: 128
@@ -235,14 +323,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cd87e85f3c9b0d4eb1a2bf737514f41
-      internalID: 765697172
+      spriteID: 76fca06207eeb3642b21f5e121389104
+      internalID: -1630678958
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_01
+      name: fx_hit_dark_05
       rect:
         serializedVersion: 2
         x: 128
@@ -257,14 +345,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0dacc23e55657647ae48bcf787f4594
-      internalID: 937083812
+      spriteID: bd4b8f5460ecc3841a966589878c16d4
+      internalID: -163910503
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_02
+      name: fx_hit_dark_06
       rect:
         serializedVersion: 2
         x: 256
@@ -279,14 +367,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7ad34e503d1fd3448a998da22189d6f9
-      internalID: 1046398258
+      spriteID: d57fcbb71b1d1514e99e97845dfb3ff9
+      internalID: -1234759335
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_03
+      name: fx_hit_dark_07
       rect:
         serializedVersion: 2
         x: 384
@@ -301,14 +389,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50ac0898d8a642549b5d30309a9107f4
-      internalID: 623863816
+      spriteID: 4a16c94acb473154f99ec79a4c231e63
+      internalID: 70930991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_04
+      name: fx_hit_dark_08
       rect:
         serializedVersion: 2
         x: 0
@@ -323,14 +411,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ed4e2a9e05a1214cabefba41d82f6ea
-      internalID: -1630678958
+      spriteID: a1aba9992946c70418673c6890f5f65a
+      internalID: -1145481532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_05
+      name: fx_hit_dark_09
       rect:
         serializedVersion: 2
         x: 128
@@ -345,14 +433,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: be9e61c8d10a1954d9e8de2f2719b54b
-      internalID: -163910503
+      spriteID: 4c2b42677c29d4b49819753af4451fda
+      internalID: 1644481609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_06
+      name: fx_hit_dark_10
       rect:
         serializedVersion: 2
         x: 256
@@ -367,14 +455,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d3190bf3a4a24a4987ca6f64f70d2ff
-      internalID: -1234759335
+      spriteID: 4e8d0621b793c61419374418f8cb60e9
+      internalID: 3173707073573756803
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_dark_07
+      name: fx_hit_dark_11
       rect:
         serializedVersion: 2
         x: 384
@@ -389,8 +477,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 095533717e99e05459748d599eececc9
-      internalID: 70930991
+      spriteID: 82b2524410226fa459f133a7c83489a2
+      internalID: 3787428856355455596
       vertices: []
       indices: 
       edges: []
@@ -418,6 +506,8 @@ TextureImporter:
       fx_hit_dark_05: -163910503
       fx_hit_dark_06: -1234759335
       fx_hit_dark_07: 70930991
+      fx_hit_dark_08: -1145481532
+      fx_hit_dark_09: 1644481609
       fx_hit_dark_1: 6829641763792307378
       fx_hit_dark_10: 3173707073573756803
       fx_hit_dark_11: 3787428856355455596

@@ -10,6 +10,30 @@ namespace Game
         Healer
     }
 
+    public enum AttackStyleType
+    {
+        Slash,
+        Punch,
+        Claw,
+        Shock,
+        Coin,
+        Arrow,
+        Bullet,
+        Bomb,
+        Rocket,
+        Magic,
+        Ice,
+        Fire,
+        Dark,
+        Wind,
+        Laser,
+        Smoke,
+        Leaf,
+        Dagger,
+        Gem,
+        Heal
+    }
+
     public enum EnemyType
     {
         Apprentice,

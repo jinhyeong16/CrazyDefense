@@ -3,6 +3,12 @@
 
 namespace Game.DataLoader
 {
+    public abstract class AttackStyleDataDictionaryContainer
+        : DictionaryContainer<int, AttackStyleData>
+    {
+        public override string Name => "AttackStyleData";
+    }
+
     public abstract class BattleConfigDataSingleContainer
         : SingleContainer<int, BattleConfigData>
     {

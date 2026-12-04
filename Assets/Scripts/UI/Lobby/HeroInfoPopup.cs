@@ -11,8 +11,7 @@ namespace Game.UI
     {
         public static readonly WindowKey<HeroInfoPopup> Key = new WindowKey<HeroInfoPopup>("UI/Popup/HeroInfoPopup");
 
-        [SerializeField] private Image _icon;
-        [SerializeField] private Image _frame;
+        [SerializeField] private IconTile _portraitTile;
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private Image _gradeChip;
         [SerializeField] private TextMeshProUGUI _gradeText;
@@ -32,8 +31,7 @@ namespace Game.UI
 
             var root = GameRoot.Instance;
             var color = HeroHelper.GetGradeColor(hero);
-            _icon.sprite = BattleHelper.GetHeroSprite(hero);
-            _frame.color = color;
+            _portraitTile.SetHero(hero);
             _gradeChip.color = color;
             _nameText.text = hero.Name;
             _gradeText.text = HeroHelper.GetGrade(hero).Name;
@@ -54,8 +52,7 @@ namespace Game.UI
             var root = GameRoot.Instance;
             var config = root.GreatHeroConfigDataContainer.Data;
             var color = HeroHelper.ParseColor(root.GradeDataContainer.Get(GradeType.Legendary).Color);
-            _icon.sprite = BattleHelper.GetGreatHeroSprite();
-            _frame.color = color;
+            _portraitTile.SetGreatHero();
             _gradeChip.color = color;
             _nameText.text = config.Name;
             _gradeText.text = config.Name;

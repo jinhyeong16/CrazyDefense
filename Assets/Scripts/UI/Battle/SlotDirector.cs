@@ -15,7 +15,9 @@ namespace Game.UI
         [SerializeField] private RectTransform _machine;
         [SerializeField] private CanvasGroup _flashGroup;
         [SerializeField] private CanvasGroup _dimGroup;
-        [SerializeField] private Image[] _bulbArray;
+        [SerializeField] private RectTransform _bulbRoot;
+        [SerializeField] private int _bulbRowCount = 14;
+        [SerializeField] private Vector2 _bulbMargin = new Vector2(26f, 9f);
         [Header("Shake")]
         [SerializeField] private float _smallShakeSeconds = 0.18f;
         [SerializeField] private float _smallShakeDistance = 12f;
@@ -38,6 +40,7 @@ namespace Game.UI
         [SerializeField] private float _bulbOffAlpha = 0.2f;
         [SerializeField] private float _bulbOffDelaySeconds = 0.9f;
 
+        private SlotBulb[] _bulbArray;
         private TweenHandle _bulbHandle;
         private Vector2 _origin;
         private float _shakeDistance;
@@ -111,6 +114,17 @@ namespace Game.UI
         {
             base.Awake();
             _origin = _machine.anchoredPosition;
+
+            // 윗줄은 왼쪽에서 오른쪽, 아랫줄은 오른쪽에서 왼쪽으로 놓아 불빛이 한 바퀴 돈다.
+            var half = _bulbRoot.rect.size / 2f - _bulbMargin;
+            _bulbArray = new SlotBulb[_bulbRowCount * 2];
+            for(int i = 0; i < _bulbArray.Length; ++i)
+            {
+                var isTop = i < _bulbRowCount;
+                var rate = (isTop ? i : _bulbArray.Length - 1 - i) / (float)(_bulbRowCount - 1);
+                _bulbArray[i] = SlotBulb.Auto.CreateForUI(_bulbRoot);
+                _bulbArray[i].RectTransform.anchoredPosition = new Vector2(Mathf.Lerp(-half.x, half.x, rate), isTop ? half.y : -half.y);
+            }
         }
 
         private void SetFocus(float scale, float dimAlpha)
@@ -132,7 +146,7 @@ namespace Game.UI
             for(int i = 0; i < _bulbArray.Length; ++i)
             {
                 var rate = Mathf.Repeat(phase + i / (float)_bulbArray.Length * 2f, 1f);
-                _bulbArray[i].canvasRenderer.SetAlpha(isOn && rate < _bulbOnRate ? 1f : _bulbOffAlpha);
+                _bulbArray[i].SetAlpha(isOn && rate < _bulbOnRate ? 1f : _bulbOffAlpha);
             }
         }
 

@@ -5,6 +5,7 @@ import bpy, math, os, random
 OUT_DIR = os.environ.get("FX_OUT_DIR", r"C:\Project\CrazyDefense\_ArtSource\Effect\frames")
 BLEND_PATH = os.path.join(os.path.dirname(OUT_DIR), "effects.blend")
 ONLY = os.environ.get("FX_ONLY", "")
+FRAME_SCALE = 1.5
 
 
 def lin(c):
@@ -130,7 +131,8 @@ def quad_mesh():
 class Effect:
     def __init__(self, name, frames, size):
         self.name = name
-        self.frames = frames
+        self.frames = frames if frames == 1 else int(round(frames * FRAME_SCALE))
+        frames = self.frames
         self.size = size
         self.tracks = []
         old = bpy.data.scenes.get(name)
@@ -159,8 +161,28 @@ class Effect:
         self.scene.frame_end = frames
         self.depth = 0.0
 
-    def add(self, mesh_data, soft, fn):
-        """fn(t) -> dict(x, y, sx, sy, rot, color, alpha). t 는 0..1"""
+    def add(self, mesh_data, soft, fn, outline=0.0):
+        """fn(t) -> dict(x, y, sx, sy, rot, color, alpha). t 는 0..1. outline 은 캐릭터 그림처럼 두르는 어두운 테두리 두께"""
+        if outline > 0.0:
+            spike = mesh_data.name == "fx_spike"
+
+            def rim(t):
+                v = dict(fn(t))
+                sx = v.get("sx", v.get("s", 1.0))
+                sy = v.get("sy", v.get("s", 1.0))
+                if abs(sx) < 0.001 or abs(sy) < 0.001:
+                    return v
+                grow = outline * 2 if spike else outline
+                v.pop("s", None)
+                v["sx"] = sx + math.copysign(grow, sx)
+                v["sy"] = sy + math.copysign(grow, sy)
+                if spike:
+                    rot = v.get("rot", 0.0)
+                    v["x"] = v.get("x", 0.0) - math.cos(rot) * outline
+                    v["y"] = v.get("y", 0.0) - math.sin(rot) * outline
+                v["color"] = OUTLINE
+                return v
+            self.add(mesh_data, False, rim)
         self.depth += 0.01
         o = bpy.data.objects.new("%s_%02d" % (self.name, len(self.tracks)), mesh_data)
         if len(mesh_data.materials) == 0:
@@ -198,6 +220,7 @@ class Effect:
 
 
 WHITE = rgb("#ffffff")
+OUTLINE = rgb("#1d1626")
 CREAM = rgb("#fff3b0")
 GOLD = rgb("#ffd34d")
 ORANGE = rgb("#ff8a2a")
@@ -237,7 +260,7 @@ PURPLE_DEEP = rgb("#4a1f7a")
 def make_slash():
     e = Effect("fx_slash", 7, 128)
     e.add(crescent_mesh(), False, lambda t: dict(s=lerp(0.7, 0.95, out_cubic(t)), rot=lerp(1.1, -0.5, out_cubic(t)),
-                                                 alpha=1 - seg(t, 0.45, 1.0), color=mix(WHITE, CREAM, t)))
+                                                 alpha=1 - seg(t, 0.45, 1.0), color=mix(WHITE, CREAM, t)), outline=0.035)
     e.add(crescent_mesh(), False, lambda t: dict(s=lerp(0.5, 0.78, out_cubic(t)), rot=lerp(1.5, -0.2, out_cubic(t)),
                                                  alpha=0.7 * (1 - seg(t, 0.3, 0.85)), color=CREAM))
     e.add(star_mesh(4, 0.14), False, lambda t: dict(x=0.45, y=0.0, s=lerp(0.5, 0.0, seg(t, 0.1, 0.7)), rot=0.5, color=WHITE))
@@ -300,8 +323,8 @@ def make_hit_dark():
     return e
 
 
-def make_poof():
-    e = Effect("fx_poof", 10, 128)
+def poof(name, dark, light):
+    e = Effect(name, 10, 128)
     rnd = random.Random(2)
     puffs = [(0.0, 0.0, 0.42)]
     for i in range(6):
@@ -314,10 +337,18 @@ def make_poof():
                 grow = lerp(0.5, 1.0, out_cubic(seg(t, 0.0, 0.35))) * (1 - seg(t, 0.45, 1.0) ** 2)
                 s = size * grow
                 if layer == 0:
-                    return dict(x=dx * d, y=dy * d, s=s + 0.035 * min(1.0, grow * 3), color=SMOKE_DARK, alpha=1 - seg(t, 0.8, 1.0))
-                return dict(x=dx * d - s * 0.12, y=dy * d + s * 0.14, s=s * 0.86, color=mix(WHITE, SMOKE, t), alpha=1 - seg(t, 0.8, 1.0))
+                    return dict(x=dx * d, y=dy * d, s=s + 0.035 * min(1.0, grow * 3), color=dark, alpha=1 - seg(t, 0.8, 1.0))
+                return dict(x=dx * d - s * 0.12, y=dy * d + s * 0.14, s=s * 0.86, color=mix(WHITE, light, t), alpha=1 - seg(t, 0.8, 1.0))
             e.add(disc_mesh(), False, fn)
     return e
+
+
+def make_poof():
+    return poof("fx_poof", SMOKE_DARK, SMOKE)
+
+
+def make_hit_smoke():
+    return poof("fx_hit_smoke", rgb("#4f7f45"), rgb("#9bd27a"))
 
 
 def make_explosion():
@@ -332,11 +363,11 @@ def make_explosion():
                         color=mix(DARK, SMOKE_DARK, u), alpha=0.9 * (1 - seg(t, 0.85, 1.0)) if u > 0 else 0.0)
         e.add(disc_mesh(), False, smoke)
     e.add(ring_mesh(0.86), False, lambda t: dict(s=lerp(0.2, 0.98, out_cubic(t)), alpha=1 - seg(t, 0.3, 0.9), color=CREAM))
-    e.add(disc_mesh(), False, lambda t: dict(s=lerp(0.35, 0.85, out_cubic(seg(t, 0, 0.4))) * (1 - seg(t, 0.5, 0.85) ** 2),
-                                               color=mix(ORANGE, RED, seg(t, 0.2, 0.8))))
-    e.add(disc_mesh(), False, lambda t: dict(s=lerp(0.3, 0.66, out_cubic(seg(t, 0, 0.35))) * (1 - seg(t, 0.35, 0.7) ** 2),
+    e.add(disc_mesh(), False, lambda t: dict(s=lerp(0.35, 0.85, out_cubic(seg(t, 0, 0.4))) * (1 - seg(t, 0.3, 0.62) ** 2),
+                                               color=mix(ORANGE, RED, seg(t, 0.2, 0.8))), outline=0.035)
+    e.add(disc_mesh(), False, lambda t: dict(s=lerp(0.3, 0.66, out_cubic(seg(t, 0, 0.35))) * (1 - seg(t, 0.25, 0.55) ** 2),
                                                x=-0.03, y=0.04, color=mix(GOLD, ORANGE, seg(t, 0.2, 0.7))))
-    e.add(disc_mesh(), False, lambda t: dict(s=lerp(0.3, 0.45, seg(t, 0, 0.2)) * (1 - seg(t, 0.2, 0.5)), x=-0.05, y=0.07, color=WHITE))
+    e.add(disc_mesh(), False, lambda t: dict(s=lerp(0.3, 0.45, seg(t, 0, 0.2)) * (1 - seg(t, 0.2, 0.45)), x=-0.05, y=0.07, color=WHITE))
     for i in range(10):
         a = i / 10 * math.tau + rnd.uniform(-0.15, 0.15)
 
@@ -416,14 +447,232 @@ def make_glow():
     return e
 
 
+ICE = rgb("#8fdcff")
+ICE_PALE = rgb("#f0fbff")
+BLUE = rgb("#3a8dde")
+MINT = rgb("#bff5e0")
+LEAF = rgb("#2f8f4a")
+VOLT = rgb("#fff06a")
+BRONZE = rgb("#c98a1a")
+BLOOD = rgb("#ff4a3a")
+PINK = rgb("#ff6ad5")
+STEEL = rgb("#dfe6ee")
+WOOD = rgb("#7a4a2a")
+GEMS = [PINK, CYAN, GOLD, GREEN, PURPLE, WHITE]
+
+
+def bolt_mesh():
+    pts = [(0.0, 0.0), (0.22, 0.13), (0.42, -0.1), (0.63, 0.1), (0.82, -0.06), (1.0, 0.0)]
+    verts = []
+    for i, (x, y) in enumerate(pts):
+        w = 0.055 * (1 - i / (len(pts) - 1)) + 0.012
+        verts.append((x, y + w))
+        verts.append((x, y - w))
+    return mesh("fx_bolt", verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(len(pts) - 1)])
+
+
+def plus_mesh():
+    a, b = 0.32, 1.0
+    verts = [(-a, -b), (a, -b), (a, -a), (b, -a), (b, a), (a, a), (a, b), (-a, b), (-a, a), (-b, a), (-b, -a), (-a, -a)]
+    return mesh("fx_plus", verts, [(0, 1, 6, 7), (10, 3, 4, 9)])
+
+
+def burst(e, mesh_data, count, seed, colors, size, far, spin=0.0, gravity=0.0, squash=False, thin=1.0, outline=0.0):
+    rnd = random.Random(seed)
+    for i in range(count):
+        a = i / count * math.tau + rnd.uniform(-0.3, 0.3)
+
+        def fn(t, a=a, far=far * rnd.uniform(0.7, 1.0), size=size * rnd.uniform(0.75, 1.15), turn=rnd.uniform(-1, 1) * spin, color=colors[i % len(colors)]):
+            d = lerp(0.1, far, out_cubic(t))
+            s = size * math.sin(clamp01(t * 0.85 + 0.15) * math.pi) ** 0.5
+            return dict(x=math.cos(a) * d, y=math.sin(a) * d - gravity * t * t, sx=s * (abs(math.cos(t * 9 + a)) * 0.8 + 0.2 if squash else 1.0), sy=s * thin,
+                        rot=(a if spin == 0.0 else turn * t * 6), color=color, alpha=1 - seg(t, 0.8, 1.0))
+        e.add(mesh_data, False, fn, outline=outline)
+
+
+def make_hit_punch():
+    e = Effect("fx_hit_punch", 7, 128)
+    e.add(star_mesh(6, 0.55), False, lambda t: dict(s=lerp(0.45, 0.95, out_cubic(seg(t, 0, 0.5))) * (1 - seg(t, 0.5, 1.0) ** 2), rot=0.3, color=mix(GOLD, ORANGE, t)), outline=0.04)
+    e.add(star_mesh(6, 0.55), False, lambda t: dict(s=lerp(0.3, 0.7, out_cubic(seg(t, 0, 0.5))) * (1 - seg(t, 0.4, 0.9) ** 2), rot=0.3, color=mix(WHITE, CREAM, t)))
+    e.add(ring_mesh(0.8), False, lambda t: dict(s=lerp(0.3, 0.98, out_cubic(t)), alpha=1 - seg(t, 0.3, 0.9), color=WHITE))
+    return e
+
+
+def make_hit_claw():
+    e = Effect("fx_hit_claw", 7, 128)
+    a = -2.25
+    dx, dy = math.cos(a), math.sin(a)
+    for color, width in ((BLOOD, 0.2), (WHITE, 0.09)):
+        for k in (-1, 0, 1):
+            def fn(t, k=k, color=color, width=width):
+                u = seg(t, 0.08 * (k + 1), 0.45 + 0.08 * (k + 1))
+                return dict(x=-dx * 0.8 - dy * k * 0.3, y=-dy * 0.8 + dx * k * 0.3, sx=1.6 * out_cubic(u), sy=width * (1 - seg(t, 0.5, 1.0)), rot=a,
+                            color=color, alpha=1 - seg(t, 0.7, 1.0))
+            e.add(spike_mesh(), False, fn, outline=0.03 if color is BLOOD else 0.0)
+    return e
+
+
+def make_hit_shock():
+    e = Effect("fx_hit_shock", 8, 128)
+    e.add(disc_mesh(), True, lambda t: dict(s=lerp(0.9, 0.4, t), alpha=0.9 * (1 - seg(t, 0.3, 1.0)), color=mix(WHITE, VOLT, t)))
+    rnd = random.Random(11)
+    for i in range(6):
+        def fn(t, a=i / 6 * math.tau, jitter=[rnd.uniform(-0.5, 0.5) for _ in range(8)], length=rnd.uniform(0.7, 0.95), phase=i % 2):
+            f = int(round(t * 7))
+            on = (f + phase) % 2 == 0 or f < 2
+            return dict(sx=length * lerp(0.6, 1.0, out_cubic(t)), sy=1.0 if f % 2 == 0 else -1.0, rot=a + jitter[f], color=mix(WHITE, VOLT, t),
+                        alpha=(1 - seg(t, 0.75, 1.0)) if on else 0.0)
+        e.add(bolt_mesh(), False, fn)
+    e.add(star_mesh(4, 0.2), False, lambda t: dict(s=lerp(0.6, 0.0, seg(t, 0.0, 0.6)), rot=0.3, color=WHITE))
+    return e
+
+
+def make_hit_coin():
+    e = Effect("fx_hit_coin", 9, 128)
+    e.add(star_mesh(4, 0.2), False, lambda t: dict(s=lerp(0.7, 0.0, seg(t, 0.0, 0.5)), color=WHITE))
+    burst(e, disc_mesh(), 7, 13, [BRONZE], 0.2, 0.75, spin=1.0, gravity=0.5, squash=True, outline=0.03)
+    burst(e, disc_mesh(), 7, 13, [GOLD], 0.15, 0.75, spin=1.0, gravity=0.5, squash=True)
+    return e
+
+
+def make_hit_ice():
+    e = Effect("fx_hit_ice", 8, 128)
+    e.add(disc_mesh(), True, lambda t: dict(s=lerp(0.5, 0.95, out_cubic(t)), alpha=0.8 * (1 - seg(t, 0.2, 0.9)), color=mix(ICE_PALE, ICE, t)))
+    burst(e, spike_mesh(), 7, 17, [ICE, ICE_PALE, BLUE], 0.6, 0.4, thin=0.3, outline=0.025)
+    e.add(star_mesh(6, 0.22), False, lambda t: dict(s=lerp(0.75, 0.0, seg(t, 0.1, 0.8)), rot=t, color=WHITE))
+    return e
+
+
+def make_hit_fire():
+    e = Effect("fx_hit_fire", 9, 128)
+    rnd = random.Random(19)
+    for color_a, color_b, scale in ((ORANGE, RED, 1.0), (GOLD, ORANGE, 0.68), (WHITE, GOLD, 0.36)):
+        for i in range(5):
+            def fn(t, x0=(i - 2) * 0.13, rise=rnd.uniform(0.5, 0.95), size=rnd.uniform(0.3, 0.42), sway=rnd.uniform(-0.15, 0.15), color_a=color_a, color_b=color_b, scale=scale):
+                return dict(x=x0 * lerp(1.0, 0.6, t) + sway * t, y=-0.35 + rise * out_cubic(t), sx=size * scale * 0.8 * (1 - seg(t, 0.3, 1.0)),
+                            sy=size * scale * lerp(1.5, 2.0, t) * (1 - seg(t, 0.5, 1.0)), color=mix(color_a, color_b, t))
+            e.add(disc_mesh(), False, fn, outline=0.035 if scale == 1.0 else 0.0)
+    return e
+
+
+def make_hit_wind():
+    e = Effect("fx_hit_wind", 7, 128)
+    for k in range(3):
+        def fn(t, k=k):
+            return dict(s=lerp(0.45, 0.9 - k * 0.12, out_cubic(t)), rot=k * 2.1 - t * 3.2, alpha=(1 - seg(t, 0.5, 1.0)) * (1.0 if k == 0 else 0.75), color=mix(WHITE, MINT, t))
+        e.add(crescent_mesh(), False, fn)
+    return e
+
+
+def make_hit_leaf():
+    e = Effect("fx_hit_leaf", 9, 128)
+    e.add(disc_mesh(), True, lambda t: dict(s=lerp(0.4, 0.8, out_cubic(t)), alpha=0.7 * (1 - seg(t, 0.2, 0.8)), color=GREEN_PALE))
+    burst(e, spike_mesh(), 8, 23, [GREEN, LEAF, GREEN_PALE], 0.4, 0.7, spin=1.0, gravity=0.3, thin=0.5, outline=0.025)
+    return e
+
+
+def make_hit_gem():
+    e = Effect("fx_hit_gem", 8, 128)
+    burst(e, star_mesh(2, 0.6), 7, 29, GEMS, 0.2, 0.75, spin=0.6, outline=0.03)
+    e.add(star_mesh(4, 0.16), False, lambda t: dict(s=lerp(0.85, 0.0, seg(t, 0.0, 0.7)), rot=t, color=WHITE))
+    return e
+
+
+def make_heal():
+    e = Effect("fx_heal", 18, 128)
+    rnd = random.Random(31)
+    for i in range(7):
+        def fn(t, x=(i - 3) * 0.24 + rnd.uniform(-0.06, 0.06), y0=rnd.uniform(-0.55, -0.15), rise=rnd.uniform(0.6, 1.0), size=rnd.uniform(0.11, 0.17), start=i * 0.09):
+            u = seg(t, start, min(1.0, start + 0.5))
+            return dict(x=x + math.sin(u * 5 + i) * 0.03, y=y0 + rise * out_cubic(u), s=size * math.sin(u * math.pi) ** 0.5 if u > 0 else 0.0, color=mix(WHITE, GREEN, seg(u, 0.1, 0.7)))
+        e.add(plus_mesh(), False, fn, outline=0.03)
+    return e
+
+
+def make_heal_ground():
+    e = Effect("fx_heal_ground", 18, 128)
+    flat = 0.42
+    e.add(disc_mesh(), True, lambda t: dict(sx=lerp(0.5, 0.95, out_cubic(seg(t, 0, 0.3))), sy=lerp(0.5, 0.95, out_cubic(seg(t, 0, 0.3))) * flat, y=-0.3,
+                                              alpha=0.75 * (1 - seg(t, 0.6, 1.0)), color=GREEN))
+    for delay in (0.0, 0.35):
+        def fn(t, delay=delay):
+            u = seg(t, delay, delay + 0.6)
+            return dict(sx=lerp(0.35, 0.97, out_cubic(u)), sy=lerp(0.35, 0.97, out_cubic(u)) * flat, y=-0.3, alpha=(1 - seg(u, 0.5, 1.0)) if u > 0 else 0.0, color=GREEN_PALE)
+        e.add(ring_mesh(0.86), False, fn)
+    return e
+
+
+def make_heal_cast():
+    e = Effect("fx_heal_cast", 9, 128)
+    e.add(disc_mesh(), True, lambda t: dict(s=lerp(0.4, 0.95, out_cubic(t)), alpha=0.7 * (1 - seg(t, 0.2, 0.9)), color=mix(GREEN_PALE, GREEN, t)))
+    e.add(ring_mesh(0.86), False, lambda t: dict(s=lerp(0.2, 0.95, out_cubic(t)), alpha=1 - seg(t, 0.4, 1.0), color=GREEN_PALE))
+    e.add(ring_mesh(0.8), False, lambda t: dict(s=lerp(0.1, 0.65, out_cubic(seg(t, 0.25, 1.0))), alpha=seg(t, 0.25, 0.35) * (1 - seg(t, 0.6, 1.0)), color=GREEN))
+    e.add(plus_mesh(), False, lambda t: dict(s=0.3 * math.sin(clamp01(seg(t, 0.0, 0.8)) * math.pi) ** 0.5, y=lerp(0.0, 0.25, t), color=WHITE), outline=0.035)
+    burst(e, plus_mesh(), 6, 37, [GREEN_PALE, GREEN], 0.11, 0.75)
+    return e
+
+
+def still(name, parts):
+    e = Effect(name, 1, 128)
+    for mesh_data, soft, values in parts:
+        e.add(mesh_data, soft, lambda t, values=values: values)
+    return e
+
+
+def make_projectile_ice():
+    return still("projectile_ice", [(spike_mesh(), False, dict(x=-0.9, sx=1.8, sy=0.8, color=BLUE)), (spike_mesh(), False, dict(x=-0.7, sx=1.5, sy=0.55, color=ICE)),
+                                    (spike_mesh(), False, dict(x=-0.2, y=0.05, sx=0.8, sy=0.18, color=ICE_PALE))])
+
+
+def make_projectile_fire():
+    return still("projectile_fire", [(spike_mesh(), False, dict(x=0.4, sx=1.3, sy=1.0, rot=math.pi, color=RED)), (spike_mesh(), False, dict(x=0.45, sx=0.95, sy=0.7, rot=math.pi, color=ORANGE)),
+                                     (disc_mesh(), False, dict(x=0.4, s=0.52, color=ORANGE)), (disc_mesh(), False, dict(x=0.44, s=0.36, color=GOLD)), (disc_mesh(), False, dict(x=0.48, s=0.18, color=WHITE))])
+
+
+def make_projectile_wind():
+    return still("projectile_wind", [(crescent_mesh(), False, dict(x=-0.1, s=0.95, color=MINT)), (crescent_mesh(), False, dict(x=-0.25, s=0.7, color=WHITE, alpha=0.8))])
+
+
+def make_projectile_laser():
+    return still("projectile_laser", [(disc_mesh(), True, dict(sx=0.98, sy=0.3, color=CYAN)), (quad_mesh(), False, dict(sx=0.85, sy=0.1, color=CYAN)),
+                                      (quad_mesh(), False, dict(sx=0.8, sy=0.04, color=WHITE)), (disc_mesh(), True, dict(x=0.75, s=0.25, color=WHITE))])
+
+
+def make_projectile_smoke():
+    dark, light = rgb("#4f7f45"), rgb("#9bd27a")
+    puffs = [(0.25, 0.0, 0.55), (-0.3, 0.2, 0.4), (-0.35, -0.25, 0.34), (-0.7, 0.0, 0.22)]
+    return still("projectile_smoke", [(disc_mesh(), False, dict(x=x, y=y, s=s + 0.05, color=dark)) for x, y, s in puffs]
+                 + [(disc_mesh(), False, dict(x=x - s * 0.1, y=y + s * 0.12, s=s * 0.85, color=light)) for x, y, s in puffs])
+
+
+def make_projectile_leaf():
+    return still("projectile_leaf", [(spike_mesh(), False, dict(x=-0.9, sx=1.8, sy=0.95, color=LEAF)), (spike_mesh(), False, dict(x=-0.75, sx=1.55, sy=0.72, color=GREEN)),
+                                     (quad_mesh(), False, dict(sx=0.6, sy=0.03, color=LEAF))])
+
+
+def make_projectile_dagger():
+    return still("projectile_dagger", [(quad_mesh(), False, dict(x=-0.6, sx=0.28, sy=0.09, color=WOOD)), (quad_mesh(), False, dict(x=-0.28, sx=0.06, sy=0.3, color=GOLD)),
+                                       (spike_mesh(), False, dict(x=-0.5, sx=1.45, sy=0.42, color=STEEL)), (spike_mesh(), False, dict(x=-0.2, y=0.04, sx=1.0, sy=0.1, color=WHITE))])
+
+
+def make_projectile_gem():
+    return still("projectile_gem", [(star_mesh(2, 0.6), False, dict(s=0.92, rot=math.pi / 2, color=rgb("#b03a9a"))), (star_mesh(2, 0.6), False, dict(s=0.74, rot=math.pi / 2, color=PINK)),
+                                    (star_mesh(2, 0.6), False, dict(x=0.1, y=0.12, s=0.3, rot=math.pi / 2, color=WHITE, alpha=0.8)), (star_mesh(4, 0.2), False, dict(x=-0.35, y=0.3, s=0.25, color=WHITE))])
+
+
 def main():
-    makers = [make_hit, make_slash, make_hit_arrow, make_hit_magic, make_hit_dark, make_poof, make_explosion, make_summon, make_win, make_trail, make_confetti, make_glow]
+    makers = [make_hit, make_slash, make_hit_arrow, make_hit_magic, make_hit_dark, make_poof, make_explosion, make_summon, make_win, make_trail, make_confetti, make_glow,
+              make_hit_punch, make_hit_claw, make_hit_shock, make_hit_coin, make_hit_ice, make_hit_fire, make_hit_wind, make_hit_smoke, make_hit_leaf, make_hit_gem, make_heal, make_heal_ground, make_heal_cast,
+              make_projectile_ice, make_projectile_fire, make_projectile_wind, make_projectile_laser, make_projectile_smoke, make_projectile_leaf, make_projectile_dagger, make_projectile_gem]
     done = []
     for maker in makers:
-        name = maker.__name__.replace("make_", "fx_")
+        name = maker.__name__.replace("make_", "")
+        name = name if name.startswith("projectile_") else "fx_" + name
         if ONLY and name not in ONLY.split(","):
             continue
         effect = maker()
+        if name.startswith("fx_hit") or name == "fx_slash":
+            effect.add(disc_mesh(), True, lambda t: dict(s=lerp(0.45, 0.65, t), alpha=0.6 * (1 - seg(t, 0.0, 0.15)), color=WHITE))
         effect.bake()
         effect.render()
         done.append("%s:%d" % (effect.name, effect.frames))

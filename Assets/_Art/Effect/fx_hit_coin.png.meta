@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 8bbc994b21d63a34fa65e1240f44918b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1331867503012136058
+    second: fx_hit_coin_0
+  - first:
+      213: 157188810774051556
+    second: fx_hit_coin_1
+  - first:
+      213: -6786313026687143400
+    second: fx_hit_coin_2
+  - first:
+      213: 3157949658705983061
+    second: fx_hit_coin_3
+  - first:
+      213: 1508259607923262611
+    second: fx_hit_coin_4
+  - first:
+      213: 6977730201379262069
+    second: fx_hit_coin_5
+  - first:
+      213: 6794098955138035552
+    second: fx_hit_coin_6
+  - first:
+      213: 3133568707130998255
+    second: fx_hit_coin_7
+  - first:
+      213: -5841011204641681977
+    second: fx_hit_coin_8
+  - first:
+      213: 2426007996237241894
+    second: fx_hit_coin_9
+  - first:
+      213: -1520134362438590364
+    second: fx_hit_coin_10
+  - first:
+      213: -5579766127119829894
+    second: fx_hit_coin_11
+  - first:
+      213: 6447142475990857567
+    second: fx_hit_coin_12
+  - first:
+      213: -4273147860894190135
+    second: fx_hit_coin_13
+  - first:
+      213: -4830274017590968397
+    second: fx_hit_coin_14
+  - first:
+      213: -4537638377171881519
+    second: fx_hit_coin_15
+  - first:
+      213: 8509764168242344488
+    second: fx_hit_coin_16
+  - first:
+      213: 6944646202834625699
+    second: fx_hit_coin_17
+  - first:
+      213: 6379500396016995113
+    second: fx_hit_coin_18
+  - first:
+      213: 4800018440780669065
+    second: fx_hit_coin_19
+  - first:
+      213: -402604499710175857
+    second: fx_hit_coin_20
+  - first:
+      213: 5181118908764304474
+    second: fx_hit_coin_21
+  - first:
+      213: -4961851618674263016
+    second: fx_hit_coin_22
+  - first:
+      213: -7922498777059175596
+    second: fx_hit_coin_23
+  - first:
+      213: 1555294068143184015
+    second: fx_hit_coin_24
+  - first:
+      213: 5154218932849005111
+    second: fx_hit_coin_25
+  - first:
+      213: -4157129645515298529
+    second: fx_hit_coin_26
+  - first:
+      213: -775731463776203000
+    second: fx_hit_coin_27
+  - first:
+      213: -846303747547017062
+    second: fx_hit_coin_28
+  - first:
+      213: -3407515283207451761
+    second: fx_hit_coin_29
+  - first:
+      213: -8052346249856864323
+    second: fx_hit_coin_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_hit_coin_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5aa2bd28c59401438db843fbb1a624d
+      internalID: 1843879619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 330c29cee0cdb354ead508537ece763b
+      internalID: -1659556347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f065ad52c96f51548a183282c35427ea
+      internalID: -932780326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cd3da1d567a05045a32303a53478303
+      internalID: -1465000460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31f1719d7b6932c46a7b8707961c16a9
+      internalID: 631802371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46aeb58512155ed46af6daa43968f376
+      internalID: -2128653307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc2756e3cd68c8a41ad18c5ac1809c1e
+      internalID: -737450365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6557611ee69329d409a28e2123dff2e7
+      internalID: -1580958353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 990e41de4ab2d424a976e9fc8ce297d2
+      internalID: 1062291719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff0619a053f5fb408d1ff6ee66db444
+      internalID: 1861202417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69b3486896b7b70459aebb296ab735c3
+      internalID: -1520134362438590364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e7372c761dfff4e82f9ea0001ff36b
+      internalID: -5579766127119829894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 831f49d2d415b2640834f841b14ff220
+      internalID: 6447142475990857567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_coin_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcf8804030ff537409b84c43f34b1e37
+      internalID: -4273147860894190135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 96c47c1181f1bef4f9399f0a20038211
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_hit_coin_0: 1331867503012136058
+      fx_hit_coin_00: 1843879619
+      fx_hit_coin_01: -1659556347
+      fx_hit_coin_02: -932780326
+      fx_hit_coin_03: -1465000460
+      fx_hit_coin_04: 631802371
+      fx_hit_coin_05: -2128653307
+      fx_hit_coin_06: -737450365
+      fx_hit_coin_07: -1580958353
+      fx_hit_coin_08: 1062291719
+      fx_hit_coin_09: 1861202417
+      fx_hit_coin_1: 157188810774051556
+      fx_hit_coin_10: -1520134362438590364
+      fx_hit_coin_11: -5579766127119829894
+      fx_hit_coin_12: 6447142475990857567
+      fx_hit_coin_13: -4273147860894190135
+      fx_hit_coin_14: -4830274017590968397
+      fx_hit_coin_15: -4537638377171881519
+      fx_hit_coin_16: 8509764168242344488
+      fx_hit_coin_17: 6944646202834625699
+      fx_hit_coin_18: 6379500396016995113
+      fx_hit_coin_19: 4800018440780669065
+      fx_hit_coin_2: -6786313026687143400
+      fx_hit_coin_20: -402604499710175857
+      fx_hit_coin_21: 5181118908764304474
+      fx_hit_coin_22: -4961851618674263016
+      fx_hit_coin_23: -7922498777059175596
+      fx_hit_coin_24: 1555294068143184015
+      fx_hit_coin_25: 5154218932849005111
+      fx_hit_coin_26: -4157129645515298529
+      fx_hit_coin_27: -775731463776203000
+      fx_hit_coin_28: -846303747547017062
+      fx_hit_coin_29: -3407515283207451761
+      fx_hit_coin_3: 3157949658705983061
+      fx_hit_coin_30: -8052346249856864323
+      fx_hit_coin_4: 1508259607923262611
+      fx_hit_coin_5: 6977730201379262069
+      fx_hit_coin_6: 6794098955138035552
+      fx_hit_coin_7: 3133568707130998255
+      fx_hit_coin_8: -5841011204641681977
+      fx_hit_coin_9: 2426007996237241894
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

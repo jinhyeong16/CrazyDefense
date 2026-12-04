@@ -119,4 +119,10 @@ MonoBehaviour:
   - {fileID: -1569919225, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
   - {fileID: -124996410, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
   - {fileID: 49410980, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
-  _frameSeconds: 0.04
+  - {fileID: 137526095, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: -936615975, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: -1934362324, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: -1407212873, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: -2099176054, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: 107758936, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  _frameSeconds: 0.027

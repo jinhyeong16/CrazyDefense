@@ -9,6 +9,8 @@ namespace Game.UI
 {
     public class BenchSlot : BaseComponent, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+        public static readonly PrefabAuto<BenchSlot> Auto = PrefabAuto.Get<BenchSlot>("UI/Components/BenchSlot");
+
         [SerializeField] private Image _frame;
         [SerializeField] private Image _icon;
         [SerializeField] private Image _healthFill;

@@ -82,6 +82,7 @@ namespace Game.Battle
         public double AttackMotionSeconds;
         public double HitFlashSeconds;
         public ProjectileData HitProjectile;
+        public AttackStyleData HitStyle;
         public int CellIndex = -1;
         public int Coin;
         public bool IsDead;
@@ -96,6 +97,7 @@ namespace Game.Battle
     public class BattleProjectile
     {
         public ProjectileData Data;
+        public AttackStyleData Style;
         public BattleUnit Target;
         public bool IsEnemy;
         public bool IsMythic;

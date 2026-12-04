@@ -55,6 +55,7 @@ namespace Game.Battle
         public event Action<BattleUnit> UnitSpawned;
         public event Action<BattleUnit> UnitRemoved;
         public event Action<BattleUnit> UnitAttacked;
+        public event Action<BattleUnit, BattleUnit> UnitHealed;
         public event Action<BattleProjectile> ProjectileSpawned;
         public event Action<BattleFloatText> FloatTextRaised;
         public event Action<string, string> BannerRaised;

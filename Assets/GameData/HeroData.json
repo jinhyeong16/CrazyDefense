@@ -15,12 +15,13 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
         "IconPath": "Hero/hero_mercenary",
+        "AttackStyleType": "Slash",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 2,
-        "Name": "닥터",
+        "Name": "엘프",
         "GradeType": "Normal",
         "AttackType": "Healer",
         "RaceType": "Spirit",
@@ -33,7 +34,8 @@
         "HealRate": 0.25,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_doctor",
+        "IconPath": "Hero/hero_elf",
+        "AttackStyleType": "Heal",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -53,6 +55,7 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
         "IconPath": "Hero/hero_barbarian",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -72,6 +75,7 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
         "IconPath": "Hero/hero_thrower",
+        "AttackStyleType": "Bomb",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -91,12 +95,13 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
         "IconPath": "Hero/hero_archer",
+        "AttackStyleType": "Arrow",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 6,
-        "Name": "악마병사",
+        "Name": "임프",
         "GradeType": "Rare",
         "AttackType": "Melee",
         "RaceType": "Demon",
@@ -109,13 +114,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_demon_soldier",
+        "IconPath": "Hero/hero_imp",
+        "AttackStyleType": "Claw",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 7,
-        "Name": "전문의",
+        "Name": "연꽃개구리",
         "GradeType": "Rare",
         "AttackType": "Healer",
         "RaceType": "Animal",
@@ -128,7 +134,8 @@
         "HealRate": 0.1,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_specialist",
+        "IconPath": "Hero/hero_lotus_frog",
+        "AttackStyleType": "Heal",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -148,12 +155,13 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
         "IconPath": "Hero/hero_paladin",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 9,
-        "Name": "충격로봇",
+        "Name": "고철덩어리",
         "GradeType": "Rare",
         "AttackType": "Ranged",
         "RaceType": "Robot",
@@ -166,7 +174,8 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_shock_robot",
+        "IconPath": "Hero/hero_scrap_robot",
+        "AttackStyleType": "Rocket",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -186,12 +195,13 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
         "IconPath": "Hero/hero_ranger",
+        "AttackStyleType": "Arrow",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 11,
-        "Name": "늑대인간",
+        "Name": "라이칸",
         "GradeType": "Epic",
         "AttackType": "Melee",
         "RaceType": "Animal",
@@ -204,13 +214,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_werewolf",
+        "IconPath": "Hero/hero_lycan",
+        "AttackStyleType": "Claw",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 12,
-        "Name": "독수리장군",
+        "Name": "매특공대장",
         "GradeType": "Epic",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -223,13 +234,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_eagle_general",
+        "IconPath": "Hero/hero_hawk_captain",
+        "AttackStyleType": "Bullet",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 13,
-        "Name": "사냥꾼",
+        "Name": "유령사냥꾼",
         "GradeType": "Epic",
         "AttackType": "Melee",
         "RaceType": "Human",
@@ -242,13 +254,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_hunter",
+        "IconPath": "Hero/hero_ghost_hunter",
+        "AttackStyleType": "Bullet",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 14,
-        "Name": "병원장",
+        "Name": "세계수정령",
         "GradeType": "Epic",
         "AttackType": "Healer",
         "RaceType": "Spirit",
@@ -261,13 +274,14 @@
         "HealRate": 0.05,
         "IsHealAround": true,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_hospital_director",
+        "IconPath": "Hero/hero_world_tree_spirit",
+        "AttackStyleType": "Heal",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 15,
-        "Name": "전기로봇",
+        "Name": "태권G",
         "GradeType": "Epic",
         "AttackType": "Melee",
         "RaceType": "Robot",
@@ -280,13 +294,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_electric_robot",
+        "IconPath": "Hero/hero_taekwon_g",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 16,
-        "Name": "보안관",
+        "Name": "무법자",
         "GradeType": "Legendary",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -299,13 +314,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_sheriff",
+        "IconPath": "Hero/hero_outlaw",
+        "AttackStyleType": "Bullet",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 17,
-        "Name": "폭풍거인",
+        "Name": "예티",
         "GradeType": "Legendary",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -318,13 +334,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_storm_giant",
+        "IconPath": "Hero/hero_yeti",
+        "AttackStyleType": "Ice",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 18,
-        "Name": "호랑이사부",
+        "Name": "쿵푸마스터",
         "GradeType": "Legendary",
         "AttackType": "Melee",
         "RaceType": "Animal",
@@ -337,13 +354,14 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_tiger_master",
+        "IconPath": "Hero/hero_kungfu_master",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 19,
-        "Name": "워머신",
+        "Name": "메카로봇",
         "GradeType": "Legendary",
         "AttackType": "Melee",
         "RaceType": "Robot",
@@ -356,7 +374,8 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_war_machine",
+        "IconPath": "Hero/hero_mecha_robot",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -380,12 +399,13 @@
             6
         ],
         "IconPath": "Hero/hero_assassin",
+        "AttackStyleType": "Dagger",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 21,
-        "Name": "앙마",
+        "Name": "낫-데빌맨",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Demon",
@@ -402,13 +422,14 @@
             12,
             1
         ],
-        "IconPath": "Hero/hero_angma",
+        "IconPath": "Hero/hero_not_devilman",
+        "AttackStyleType": "Slash",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 22,
-        "Name": "싹쓸이",
+        "Name": "블랙홀청소기",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Robot",
@@ -426,13 +447,14 @@
             4,
             4
         ],
-        "IconPath": "Hero/hero_sweeper",
+        "IconPath": "Hero/hero_blackhole_cleaner",
+        "AttackStyleType": "Dark",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 23,
-        "Name": "돌팔이",
+        "Name": "너구리신선",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -450,13 +472,14 @@
             2,
             2
         ],
-        "IconPath": "Hero/hero_quack",
+        "IconPath": "Hero/hero_raccoon_sage",
+        "AttackStyleType": "Smoke",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 24,
-        "Name": "보조배터리",
+        "Name": "EVA",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Robot",
@@ -474,7 +497,8 @@
             5,
             5
         ],
-        "IconPath": "Hero/hero_power_bank",
+        "IconPath": "Hero/hero_eva",
+        "AttackStyleType": "Laser",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -498,12 +522,13 @@
             2
         ],
         "IconPath": "Hero/hero_dragon",
+        "AttackStyleType": "Fire",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 26,
-        "Name": "3대 500",
+        "Name": "3대1000",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Human",
@@ -521,12 +546,13 @@
             3
         ],
         "IconPath": "Hero/hero_lifter",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 27,
-        "Name": "얼음땡",
+        "Name": "눈의 여왕",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Spirit",
@@ -543,13 +569,14 @@
             7,
             2
         ],
-        "IconPath": "Hero/hero_freeze_tag",
+        "IconPath": "Hero/hero_snow_queen",
+        "AttackStyleType": "Ice",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 28,
-        "Name": "무친기사",
+        "Name": "그람",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Human",
@@ -566,13 +593,14 @@
             13,
             8
         ],
-        "IconPath": "Hero/hero_mad_knight",
+        "IconPath": "Hero/hero_gram",
+        "AttackStyleType": "Slash",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 29,
-        "Name": "아이언맨이냥",
+        "Name": "미아우크-85",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Robot",
@@ -589,13 +617,14 @@
             1,
             1
         ],
-        "IconPath": "Hero/hero_iron_cat",
+        "IconPath": "Hero/hero_meowk_85",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 30,
-        "Name": "스크루지",
+        "Name": "미다스",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Demon",
@@ -612,13 +641,14 @@
             14,
             6
         ],
-        "IconPath": "Hero/hero_scrooge",
+        "IconPath": "Hero/hero_midas",
+        "AttackStyleType": "Coin",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 31,
-        "Name": "뿔난원장",
+        "Name": "루시퍼",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Demon",
@@ -635,13 +665,14 @@
             14,
             15
         ],
-        "IconPath": "Hero/hero_angry_director",
+        "IconPath": "Hero/hero_lucifer",
+        "AttackStyleType": "Dark",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 32,
-        "Name": "황소개구리",
+        "Name": "황소개굴맨",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Animal",
@@ -660,6 +691,7 @@
             3
         ],
         "IconPath": "Hero/hero_bullfrog",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -684,12 +716,13 @@
             4
         ],
         "IconPath": "Hero/hero_cleanup_hitter",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 34,
-        "Name": "작두무당",
+        "Name": "무당",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -707,12 +740,13 @@
             6
         ],
         "IconPath": "Hero/hero_shaman",
+        "AttackStyleType": "Wind",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 35,
-        "Name": "원샷",
+        "Name": "원-샷",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -731,12 +765,13 @@
             5
         ],
         "IconPath": "Hero/hero_one_shot",
+        "AttackStyleType": "Bullet",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 36,
-        "Name": "노다지",
+        "Name": "보석좋까치",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -753,13 +788,14 @@
             11,
             7
         ],
-        "IconPath": "Hero/hero_bonanza",
+        "IconPath": "Hero/hero_gem_magpie",
+        "AttackStyleType": "Gem",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 37,
-        "Name": "찌릿맨",
+        "Name": "찌릿복서",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Human",
@@ -776,7 +812,8 @@
             15,
             6
         ],
-        "IconPath": "Hero/hero_zap_man",
+        "IconPath": "Hero/hero_zap_boxer",
+        "AttackStyleType": "Shock",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -801,6 +838,7 @@
             3
         ],
         "IconPath": "Hero/hero_glutton",
+        "AttackStyleType": "Punch",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -824,12 +862,13 @@
             4
         ],
         "IconPath": "Hero/hero_rocket_delivery",
+        "AttackStyleType": "Rocket",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 40,
-        "Name": "난우치",
+        "Name": "도사우치",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -846,13 +885,14 @@
             10,
             2
         ],
-        "IconPath": "Hero/hero_nanuchi",
+        "IconPath": "Hero/hero_dosa_uchi",
+        "AttackStyleType": "Wind",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 41,
-        "Name": "속사포",
+        "Name": "발리",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -870,13 +910,14 @@
             6,
             5
         ],
-        "IconPath": "Hero/hero_rapid_fire",
+        "IconPath": "Hero/hero_volley",
+        "AttackStyleType": "Bullet",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 42,
-        "Name": "분조장 오소리",
+        "Name": "이리오소리",
         "GradeType": "Mythic",
         "AttackType": "Melee",
         "RaceType": "Animal",
@@ -893,13 +934,14 @@
             12,
             8
         ],
-        "IconPath": "Hero/hero_angry_badger",
+        "IconPath": "Hero/hero_badger",
+        "AttackStyleType": "Claw",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 43,
-        "Name": "식목일",
+        "Name": "아이엠나무",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Spirit",
@@ -917,13 +959,14 @@
             6,
             3
         ],
-        "IconPath": "Hero/hero_arbor_day",
+        "IconPath": "Hero/hero_i_am_tree",
+        "AttackStyleType": "Leaf",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 44,
-        "Name": "베짱이",
+        "Name": "쾌검 베짱이",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -941,12 +984,13 @@
             15
         ],
         "IconPath": "Hero/hero_grasshopper",
+        "AttackStyleType": "Wind",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 45,
-        "Name": "별똥별",
+        "Name": "별의아이",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -963,13 +1007,14 @@
             13,
             7
         ],
-        "IconPath": "Hero/hero_shooting_star",
+        "IconPath": "Hero/hero_star_child",
+        "AttackStyleType": "Magic",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 46,
-        "Name": "꼬끼오",
+        "Name": "꼬꼬",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -987,13 +1032,14 @@
             6,
             3
         ],
-        "IconPath": "Hero/hero_rooster",
+        "IconPath": "Hero/hero_kkokko",
+        "AttackStyleType": "Bomb",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 47,
-        "Name": "폭죽맨",
+        "Name": "화약미치광이",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Human",
@@ -1011,13 +1057,14 @@
             12,
             5
         ],
-        "IconPath": "Hero/hero_firework_man",
+        "IconPath": "Hero/hero_gunpowder_maniac",
+        "AttackStyleType": "Bomb",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 48,
-        "Name": "밑장",
+        "Name": "대현자부엉",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Animal",
@@ -1035,13 +1082,14 @@
             10,
             1
         ],
-        "IconPath": "Hero/hero_card_shark",
+        "IconPath": "Hero/hero_sage_owl",
+        "AttackStyleType": "Magic",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 49,
-        "Name": "공유기",
+        "Name": "광케이블",
         "GradeType": "Mythic",
         "AttackType": "Ranged",
         "RaceType": "Robot",
@@ -1058,7 +1106,8 @@
             8,
             10
         ],
-        "IconPath": "Hero/hero_router",
+        "IconPath": "Hero/hero_optical_cable",
+        "AttackStyleType": "Laser",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
@@ -1083,12 +1132,13 @@
             8
         ],
         "IconPath": "Hero/hero_jobless_hero",
+        "AttackStyleType": "Slash",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     },
     {
         "Id": 51,
-        "Name": "꽃가루",
+        "Name": "세계수",
         "GradeType": "Mythic",
         "AttackType": "Healer",
         "RaceType": "Spirit",
@@ -1106,7 +1156,8 @@
             9,
             2
         ],
-        "IconPath": "Hero/hero_pollen",
+        "IconPath": "Hero/hero_world_tree",
+        "AttackStyleType": "Heal",
         "FilePath": "Hero/HeroData",
         "FolderPath": "Hero"
     }

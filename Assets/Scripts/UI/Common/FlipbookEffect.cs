@@ -13,6 +13,7 @@ namespace Game.UI
         [SerializeField] private float _frameSeconds = 0.04f;
 
         private int _frameIndex;
+        private Transform _follow;
 
         public void Play(float size)
         {
@@ -26,13 +27,24 @@ namespace Game.UI
             }
 
             Tween.Kill(this);
+            _follow = null;
             _frameIndex = -1;
             HandleProgress(0f);
             Tween.Play(_frameArray.Length * _frameSeconds, HandleProgress).SetLink(this).SetOnComplete(HandleComplete);
         }
 
+        public void Follow(Transform target)
+        {
+            _follow = target;
+        }
+
         private void HandleProgress(float rate)
         {
+            if (_follow != null && _follow.gameObject.activeInHierarchy)
+            {
+                CachedTransform.localPosition = _follow.localPosition;
+            }
+
             var index = Mathf.Min(_frameArray.Length - 1, (int)(rate * _frameArray.Length));
             if (index == _frameIndex)
             {

@@ -20,6 +20,7 @@ namespace Game.DataLoader
         [JsonProperty("IsHealAround")] public bool IsHealAround { get; private set; }
         [JsonProperty("MaterialHeroIdArray")] public int[] MaterialHeroIdArray { get; private set; }
         [JsonProperty("IconPath")] public string IconPath { get; private set; }
+        [JsonProperty("AttackStyleType")] public AttackStyleType AttackStyleType { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

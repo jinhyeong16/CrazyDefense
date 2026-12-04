@@ -97,4 +97,7 @@ MonoBehaviour:
   - {fileID: 1877879004, guid: 503ab58ef6999fe4fa52cde5a3f99c69, type: 3}
   - {fileID: -324354863, guid: 503ab58ef6999fe4fa52cde5a3f99c69, type: 3}
   - {fileID: 99444645, guid: 503ab58ef6999fe4fa52cde5a3f99c69, type: 3}
-  _frameSeconds: 0.04
+  - {fileID: 3077337, guid: 503ab58ef6999fe4fa52cde5a3f99c69, type: 3}
+  - {fileID: -1281384798, guid: 503ab58ef6999fe4fa52cde5a3f99c69, type: 3}
+  - {fileID: -789895197, guid: 503ab58ef6999fe4fa52cde5a3f99c69, type: 3}
+  _frameSeconds: 0.027

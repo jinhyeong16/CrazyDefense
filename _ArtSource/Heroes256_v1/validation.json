@@ -1,0 +1,410 @@
+﻿[
+    {
+        "name":  "3대1000",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "4번 타자",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "EVA",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "광케이블",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "그람",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "꼬꼬",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "낫-데빌맨",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "너구리신선",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "눈의 여왕",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "대현자부엉",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "도사우치",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "드래곤",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "루시퍼",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "먹깨비",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "무당",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "미다스",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "미아우크-85",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "발리",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "백수용사",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "별의아이",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "보석좋까치",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "블랙홀청소기",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "세계수",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "아이엠나무",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "어쌔신",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "원-샷",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "이리오소리",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "찌릿복서",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "총알배송",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "쾌검 베짱이",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "화약미치광이",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "황소개굴맨",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "라이칸",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "매특공대장",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "세계수정령",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "유령사냥꾼",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "태권G",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "궁수",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "야만인",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "엘프",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "용병",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "투척병",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "메카로봇",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "무법자",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "예티",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "쿵푸마스터",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "고철덩어리",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "레인저",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "성기사",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "연꽃개구리",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    },
+    {
+        "name":  "임프",
+        "size":  "256x256",
+        "transparentCorners":  true,
+        "noClippedEdges":  true,
+        "pivot":  "0.5,0.0625",
+        "PPU":  256
+    }
+]

@@ -83,7 +83,7 @@ namespace Game.Battle
             }
             _greatHeroCooldown = _greatHeroConfig.Cooldown;
             var data = GameRoot.Instance.ProjectileDataContainer.Get(_greatHeroConfig.ProjectileType);
-            SpawnProjectile(data, GreatHeroX, GreatHeroY, target, _greatHeroConfig.Attack * _stageMultiplier, false, false);
+            SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, _greatHeroConfig.Attack * _stageMultiplier, false, false);
         }
 
         private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double maxX)
@@ -245,6 +245,7 @@ namespace Game.Battle
                 var amount = Math.Ceiling(unit.MaxHealth * healer.Hero.HealRate);
                 unit.Health = Math.Min(unit.MaxHealth, unit.Health + amount);
                 RaiseFloatText(unit.X, unit.Y - unit.Radius, Localization.GetString(LocalKey.Battle_CoinGain, amount), FloatTextType.Heal);
+                UnitHealed?.Invoke(healer, unit);
             }
         }
 
@@ -265,15 +266,16 @@ namespace Game.Battle
         private void AttackByAlly(BattleUnit unit, BattleUnit target)
         {
             var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero);
+            var style = HeroHelper.GetAttackStyle(unit.Hero);
             if (unit.Hero.AttackType == AttackType.Melee)
             {
-                Damage(target, damage);
+                Damage(target, damage, null, style);
                 return;
             }
 
             var root = GameRoot.Instance;
             var data = root.ProjectileDataContainer.Get(root.RaceDataContainer.Get(unit.Hero.RaceType).ProjectileType);
-            SpawnProjectile(data, unit.X, unit.Y, target, damage, false, unit.IsMythic);
+            SpawnProjectile(data, style, unit.X, unit.Y, target, damage, false, unit.IsMythic);
         }
 
         private void AttackByEnemy(BattleUnit unit, BattleUnit target, bool isGreatHero)
@@ -281,7 +283,7 @@ namespace Game.Battle
             if (unit.Range > _config.RangedEnemyRangeThreshold)
             {
                 var data = GameRoot.Instance.ProjectileDataContainer.Get(ProjectileType.Dark);
-                SpawnProjectile(data, unit.X, unit.Y, target, unit.Attack, true, false);
+                SpawnProjectile(data, null, unit.X, unit.Y, target, unit.Attack, true, false);
                 return;
             }
             if (isGreatHero)
@@ -313,11 +315,12 @@ namespace Game.Battle
             }
         }
 
-        private void SpawnProjectile(ProjectileData data, double x, double y, BattleUnit target, double damage, bool isEnemy, bool isMythic)
+        private void SpawnProjectile(ProjectileData data, AttackStyleData style, double x, double y, BattleUnit target, double damage, bool isEnemy, bool isMythic)
         {
             var projectile = new BattleProjectile
             {
                 Data = data,
+                Style = style,
                 Target = target,
                 IsEnemy = isEnemy,
                 IsMythic = isMythic,
@@ -375,7 +378,7 @@ namespace Game.Battle
             var splashRadius = projectile.IsMythic ? projectile.Data.MythicSplashRadius : projectile.Data.SplashRadius;
             if (projectile.IsEnemy || splashRadius <= 0d)
             {
-                Damage(projectile.Target, projectile.Damage, projectile.Data);
+                Damage(projectile.Target, projectile.Damage, projectile.Data, projectile.Style);
                 return;
             }
 
@@ -386,11 +389,11 @@ namespace Game.Battle
                 {
                     continue;
                 }
-                Damage(unit, unit == projectile.Target ? projectile.Damage : projectile.Damage * projectile.Data.SplashDamageRate, projectile.Data);
+                Damage(unit, unit == projectile.Target ? projectile.Damage : projectile.Damage * projectile.Data.SplashDamageRate, projectile.Data, projectile.Style);
             }
         }
 
-        private void Damage(BattleUnit target, double damage, ProjectileData projectile = null)
+        private void Damage(BattleUnit target, double damage, ProjectileData projectile = null, AttackStyleData style = null)
         {
             if (target.IsDead)
             {
@@ -401,6 +404,7 @@ namespace Game.Battle
             target.Health -= damage;
             target.HitFlashSeconds = 1d;
             target.HitProjectile = projectile;
+            target.HitStyle = style;
             RaiseFloatText(target.X, target.Y - target.Radius, damage.ToString("0"), target.IsEnemy ? FloatTextType.EnemyDamage : FloatTextType.AllyDamage);
             if (target.Health >= 1d)
             {

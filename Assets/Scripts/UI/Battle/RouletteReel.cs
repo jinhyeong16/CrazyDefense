@@ -8,9 +8,10 @@ namespace Game.UI
 {
     public class RouletteReel : BaseComponent
     {
+        public static readonly PrefabAuto<RouletteReel> Auto = PrefabAuto.Get<RouletteReel>("UI/Components/RouletteReel");
+
         private const int VisibleCount = 3;
 
-        [SerializeField] private RouletteCellItem[] _itemArray;
         [SerializeField] private RectTransform _strip;
         [SerializeField] private GameObject _lastMark;
         [SerializeField] private float _pitch = 178f;
@@ -25,6 +26,7 @@ namespace Game.UI
         [SerializeField] private float _landDistance = 32f;
         [SerializeField] private float _landSquash = 0.96f;
 
+        private RouletteCellItem[] _itemArray = new RouletteCellItem[VisibleCount + 2];
         private List<Sprite> _spriteList = new List<Sprite>(48);
         private Sprite[] _restArray = new Sprite[VisibleCount];
         private float _seconds;
@@ -38,6 +40,15 @@ namespace Game.UI
         public RouletteCellItem GetRow(int row)
         {
             return _itemArray[row];
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            for(int i = 0; i < _itemArray.Length; ++i)
+            {
+                _itemArray[i] = RouletteCellItem.Auto.CreateForUI(_strip);
+            }
         }
 
         public void Show(Sprite[] spriteArray)

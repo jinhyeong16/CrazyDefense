@@ -1,0 +1,182 @@
+[
+    {
+        "Id": 1,
+        "AttackStyleType": "Slash",
+        "ProjectileIconPath": null,
+        "HitEffectPath": "World/Effect/fx_slash",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 2,
+        "AttackStyleType": "Punch",
+        "ProjectileIconPath": null,
+        "HitEffectPath": "World/Effect/fx_hit_punch",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 3,
+        "AttackStyleType": "Claw",
+        "ProjectileIconPath": null,
+        "HitEffectPath": "World/Effect/fx_hit_claw",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 4,
+        "AttackStyleType": "Shock",
+        "ProjectileIconPath": null,
+        "HitEffectPath": "World/Effect/fx_hit_shock",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5,
+        "AttackStyleType": "Coin",
+        "ProjectileIconPath": null,
+        "HitEffectPath": "World/Effect/fx_hit_coin",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 6,
+        "AttackStyleType": "Arrow",
+        "ProjectileIconPath": "Projectile/projectile_arrow",
+        "HitEffectPath": "World/Effect/fx_hit_arrow",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 7,
+        "AttackStyleType": "Bullet",
+        "ProjectileIconPath": "Projectile/projectile_bullet",
+        "HitEffectPath": "World/Effect/fx_hit",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 8,
+        "AttackStyleType": "Bomb",
+        "ProjectileIconPath": "Projectile/projectile_bomb",
+        "HitEffectPath": "World/Effect/fx_explosion",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 9,
+        "AttackStyleType": "Rocket",
+        "ProjectileIconPath": "Projectile/projectile_rocket",
+        "HitEffectPath": "World/Effect/fx_explosion",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 10,
+        "AttackStyleType": "Magic",
+        "ProjectileIconPath": "Projectile/projectile_sphere",
+        "HitEffectPath": "World/Effect/fx_hit_magic",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 11,
+        "AttackStyleType": "Ice",
+        "ProjectileIconPath": "Projectile/projectile_ice",
+        "HitEffectPath": "World/Effect/fx_hit_ice",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 12,
+        "AttackStyleType": "Fire",
+        "ProjectileIconPath": "Projectile/projectile_fire",
+        "HitEffectPath": "World/Effect/fx_hit_fire",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 13,
+        "AttackStyleType": "Dark",
+        "ProjectileIconPath": "Projectile/projectile_dark",
+        "HitEffectPath": "World/Effect/fx_hit_dark",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 14,
+        "AttackStyleType": "Wind",
+        "ProjectileIconPath": "Projectile/projectile_wind",
+        "HitEffectPath": "World/Effect/fx_hit_wind",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 15,
+        "AttackStyleType": "Laser",
+        "ProjectileIconPath": "Projectile/projectile_laser",
+        "HitEffectPath": "World/Effect/fx_hit_shock",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 16,
+        "AttackStyleType": "Smoke",
+        "ProjectileIconPath": "Projectile/projectile_smoke",
+        "HitEffectPath": "World/Effect/fx_hit_smoke",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 17,
+        "AttackStyleType": "Leaf",
+        "ProjectileIconPath": "Projectile/projectile_leaf",
+        "HitEffectPath": "World/Effect/fx_hit_leaf",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 18,
+        "AttackStyleType": "Dagger",
+        "ProjectileIconPath": "Projectile/projectile_dagger",
+        "HitEffectPath": "World/Effect/fx_slash",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 19,
+        "AttackStyleType": "Gem",
+        "ProjectileIconPath": "Projectile/projectile_gem",
+        "HitEffectPath": "World/Effect/fx_hit_gem",
+        "CastEffectPath": null,
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 20,
+        "AttackStyleType": "Heal",
+        "ProjectileIconPath": null,
+        "HitEffectPath": "World/Effect/fx_heal",
+        "CastEffectPath": "World/Effect/fx_heal_cast",
+        "FilePath": "Hero/AttackStyleData",
+        "FolderPath": "Hero"
+    }
+]

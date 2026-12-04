@@ -12,6 +12,14 @@ namespace Game.Utility
 
         private List<TweenHandle> _activeList = new List<TweenHandle>(32);
 
+        // 도메인 리로드 없이 플레이에 들어가면 정적 값이 남으므로 플레이마다 비운다.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatic()
+        {
+            _instance = null;
+            _quitting = false;
+        }
+
         public static TweenManager Instance
         {
             get

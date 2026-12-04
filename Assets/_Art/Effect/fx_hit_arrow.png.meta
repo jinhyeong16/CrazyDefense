@@ -200,6 +200,94 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ff16dff3167c8943925d90faa6d0b9e
+      internalID: -1341211560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_arrow_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a1887f53896324db39241f2a3d1580
+      internalID: -1714636317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_arrow_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd976200418bf4548908a27366da4a0c
+      internalID: -1300269854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_arrow_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cba192fcee5d5b84f852063af2f24c7e
+      internalID: -2056011435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_arrow_04
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 128
         width: 128
         height: 128
@@ -211,14 +299,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 332a23613e6e0e64cb671d990a10e065
-      internalID: -1341211560
+      spriteID: fb7d29895be4b8f46b78bc43831eec81
+      internalID: -1992415629
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_arrow_01
+      name: fx_hit_arrow_05
       rect:
         serializedVersion: 2
         x: 128
@@ -233,14 +321,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ae38e494f469d34a991034b07fbc987
-      internalID: -1714636317
+      spriteID: 0f71c4a0dc789464a91863ae7962b857
+      internalID: -283486738
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_arrow_02
+      name: fx_hit_arrow_06
       rect:
         serializedVersion: 2
         x: 256
@@ -255,14 +343,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8841f7bd543416940984bb4776556478
-      internalID: -1300269854
+      spriteID: 8e8d048563afc844b88cffe668c619e7
+      internalID: 1955256468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_arrow_03
+      name: fx_hit_arrow_07
       rect:
         serializedVersion: 2
         x: 384
@@ -277,14 +365,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d536718723c2b74c86369fdb60614c7
-      internalID: -2056011435
+      spriteID: 0d2784200a74b654a8e98e23efcb7814
+      internalID: -2015960500
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_arrow_04
+      name: fx_hit_arrow_08
       rect:
         serializedVersion: 2
         x: 0
@@ -299,14 +387,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82194678a84aba44086edefd12c51f26
-      internalID: -1992415629
+      spriteID: 9fa948095c8312647b85db1d109b871a
+      internalID: 777759082
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_arrow_05
+      name: fx_hit_arrow_09
       rect:
         serializedVersion: 2
         x: 128
@@ -321,30 +409,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 474a5ceee0554f247a37b88dfe3f3156
-      internalID: -283486738
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fx_hit_arrow_06
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 866bf59521223f84abcad503c9e3c2af
-      internalID: 1955256468
+      spriteID: f3c4f0f93fae9bf438d9e9c671ed2620
+      internalID: 1071266672
       vertices: []
       indices: 
       edges: []
@@ -371,6 +437,9 @@ TextureImporter:
       fx_hit_arrow_04: -1992415629
       fx_hit_arrow_05: -283486738
       fx_hit_arrow_06: 1955256468
+      fx_hit_arrow_07: -2015960500
+      fx_hit_arrow_08: 777759082
+      fx_hit_arrow_09: 1071266672
       fx_hit_arrow_1: 1619669117829827768
       fx_hit_arrow_10: 9174355866713359165
       fx_hit_arrow_11: -2626374759138037462

@@ -12,16 +12,13 @@ namespace Game.World
         public const string Path = "World/UnitVisual";
 
         [SerializeField] private SortingGroup _sortingGroup;
-        [SerializeField] private SpriteRenderer _body;
         [SerializeField] private SpriteRenderer _icon;
         [SerializeField] private Transform _motionRoot;
         [SerializeField] private GameObject _healthRoot;
         [SerializeField] private Transform _healthFill;
         [SerializeField] private SpriteRenderer _healthFillRenderer;
-        [SerializeField] private GameObject _mythicLabel;
         [SerializeField] private Color _allyHealthColor = Color.green;
         [SerializeField] private Color _enemyHealthColor = Color.red;
-        [SerializeField] private Color _enemyBodyColor = Color.black;
         [SerializeField] private Color _hitColor = Color.red;
         [SerializeField] private float _allyIconSize = 1.5f;
         [SerializeField] private float _enemyIconSize = 2f;
@@ -30,6 +27,8 @@ namespace Game.World
         [SerializeField] private float _lungeDistance = 0.6f;
         [SerializeField] private float _lungeSeconds = 0.2f;
         [SerializeField] private float _hitSeconds = 0.1f;
+        [SerializeField] private float _hitSquash = 0.18f;
+        [SerializeField] private float _hitPush = 0.25f;
         [SerializeField] private float _popSeconds = 0.3f;
 
         private BattleUnit _unit;
@@ -51,9 +50,7 @@ namespace Game.World
             _icon.sprite = sprite;
             _icon.transform.localScale = Vector3.one * (size / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
             _icon.color = Color.white;
-            _body.color = unit.IsEnemy ? _enemyBodyColor : HeroHelper.GetRaceColor(unit.Hero);
             _healthFillRenderer.color = unit.IsEnemy ? _enemyHealthColor : _allyHealthColor;
-            _mythicLabel.SetActive(unit.IsMythic);
             Tween.Kill(this);
             CachedTransform.localScale = Vector3.one * (float)unit.Radius;
             Tick(0f);
@@ -92,7 +89,9 @@ namespace Game.World
 
             var lunge = Mathf.Sin(_lungeRemain / _lungeSeconds * Mathf.PI) * _lungeDistance * (_unit.IsEnemy ? -1f : 1f);
             var bob = _unit.IsMoving ? Mathf.Abs(Mathf.Sin(_elapsed * _bobSpeed)) * _bobHeight : 0f;
-            _motionRoot.localPosition = new Vector3(lunge, bob, 0f);
+            var hit = _hitRemain / _hitSeconds;
+            _motionRoot.localPosition = new Vector3(lunge + hit * _hitPush * (_unit.IsEnemy ? 1f : -1f), bob, 0f);
+            _motionRoot.localScale = new Vector3(1f - hit * _hitSquash, 1f + hit * _hitSquash, 1f);
             _icon.color = _hitRemain > 0f ? _hitColor : Color.white;
 
             var rate = Mathf.Clamp01((float)(_unit.Health / _unit.MaxHealth));

@@ -6,6 +6,7 @@ namespace Game.Core
     {
         private static GameRoot _instance;
 
+        public AttackStyleDataContainer AttackStyleDataContainer => GetContainer<AttackStyleDataContainer>();
         public BattleConfigDataContainer BattleConfigDataContainer => GetContainer<BattleConfigDataContainer>();
         public EnemyDataContainer EnemyDataContainer => GetContainer<EnemyDataContainer>();
         public GradeDataContainer GradeDataContainer => GetContainer<GradeDataContainer>();

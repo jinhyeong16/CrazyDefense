@@ -33,6 +33,11 @@ namespace Game.UI
             return hero.GradeType == GradeType.Mythic ? config.MythicRadius : config.Radius;
         }
 
+        public static AttackStyleData GetAttackStyle(HeroData hero)
+        {
+            return GameRoot.Instance.AttackStyleDataContainer.Get(hero.AttackStyleType);
+        }
+
         public static GradeData GetGrade(HeroData hero)
         {
             return GameRoot.Instance.GradeDataContainer.Get(hero.GradeType);
@@ -41,11 +46,6 @@ namespace Game.UI
         public static Color GetGradeColor(HeroData hero)
         {
             return ParseColor(GetGrade(hero).Color);
-        }
-
-        public static Color GetRaceColor(HeroData hero)
-        {
-            return ParseColor(GameRoot.Instance.RaceDataContainer.Get(hero.RaceType).Color);
         }
 
         public static string GetAttackTypeName(HeroData hero)

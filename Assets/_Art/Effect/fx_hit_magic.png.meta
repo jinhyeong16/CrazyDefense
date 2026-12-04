@@ -164,6 +164,94 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09c5ba3208ae8194ba2199859d89c320
+      internalID: -1693658789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_magic_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b9af495eb7a3434b9ca2c2ba853aa9f
+      internalID: -1970355137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_magic_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f932a9adf661e94b9572710b8bf81d7
+      internalID: -364788487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_magic_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5dc64b704d35684f8f458441c464957
+      internalID: 241512926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_magic_04
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 256
         width: 128
         height: 128
@@ -175,14 +263,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf8399a293f2bd540a6f7ebed4303bfd
-      internalID: -1693658789
+      spriteID: 4b2ca88fe9d90e44ab4e9c80b68287d9
+      internalID: 574707017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_01
+      name: fx_hit_magic_05
       rect:
         serializedVersion: 2
         x: 128
@@ -197,14 +285,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5b4503882b5cecf4ea1a30e8ac116278
-      internalID: -1970355137
+      spriteID: 4a23e66ff1ff8b3458d422980e2bb3d5
+      internalID: 700593947
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_02
+      name: fx_hit_magic_06
       rect:
         serializedVersion: 2
         x: 256
@@ -219,14 +307,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6bdb8c9f13a71145a310574967e5dcd
-      internalID: -364788487
+      spriteID: 2ffe63d19b5155d41bcf2cc4cf996393
+      internalID: -1598170973
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_03
+      name: fx_hit_magic_07
       rect:
         serializedVersion: 2
         x: 384
@@ -241,14 +329,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5d1cea0006f17949a0a2dce28a95700
-      internalID: 241512926
+      spriteID: 979bc0ca4517095488cff4928f8a8124
+      internalID: 1876101384
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_04
+      name: fx_hit_magic_08
       rect:
         serializedVersion: 2
         x: 0
@@ -263,14 +351,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44240aec2cc0373469db84f71c179f60
-      internalID: 574707017
+      spriteID: e99adbeeb60bfa947a5ebfefe057c882
+      internalID: 1951220159
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_05
+      name: fx_hit_magic_09
       rect:
         serializedVersion: 2
         x: 128
@@ -285,14 +373,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1551c217f0c92c644b01df31d533ddcc
-      internalID: 700593947
+      spriteID: 09efd3cb3c2b8ca48ba82f6bd1794702
+      internalID: 2080414110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_06
+      name: fx_hit_magic_10
       rect:
         serializedVersion: 2
         x: 256
@@ -307,14 +395,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6883ad79d1243e0478aa22063523c1a9
-      internalID: -1598170973
+      spriteID: 9c0b5e06c3d3d9e4c89e93fafea0eee2
+      internalID: -88174646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_07
+      name: fx_hit_magic_11
       rect:
         serializedVersion: 2
         x: 384
@@ -329,14 +417,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a9993d87421d164f9d598601d9034be
-      internalID: 1876101384
+      spriteID: 056d96ac26897f44e87a94825a700b95
+      internalID: -1877985839
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_hit_magic_08
+      name: fx_hit_magic_12
       rect:
         serializedVersion: 2
         x: 0
@@ -351,8 +439,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d79f8890882fc5143a717c9d99fb777d
-      internalID: 1951220159
+      spriteID: ede77450f16d3ee4fbae2a63996c40d8
+      internalID: 1855864555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_hit_magic_13
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1c797f0f4cb20347a1c844b3f035eea
+      internalID: 1952538872
       vertices: []
       indices: 
       edges: []
@@ -381,7 +491,12 @@ TextureImporter:
       fx_hit_magic_06: -1598170973
       fx_hit_magic_07: 1876101384
       fx_hit_magic_08: 1951220159
+      fx_hit_magic_09: 2080414110
       fx_hit_magic_1: -4708020849637769361
+      fx_hit_magic_10: -88174646
+      fx_hit_magic_11: -1877985839
+      fx_hit_magic_12: 1855864555
+      fx_hit_magic_13: 1952538872
       fx_hit_magic_2: -6837138925018613931
       fx_hit_magic_3: 4267334141270757206
       fx_hit_magic_4: 7087455487089228909

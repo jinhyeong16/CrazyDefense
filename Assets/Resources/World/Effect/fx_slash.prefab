@@ -114,4 +114,7 @@ MonoBehaviour:
   - {fileID: -1519773813, guid: 3675569c9b2ae7a45be5a93ca0fa2dfa, type: 3}
   - {fileID: 815105661, guid: 3675569c9b2ae7a45be5a93ca0fa2dfa, type: 3}
   - {fileID: -1947837989, guid: 3675569c9b2ae7a45be5a93ca0fa2dfa, type: 3}
-  _frameSeconds: 0.04
+  - {fileID: 113355927, guid: 3675569c9b2ae7a45be5a93ca0fa2dfa, type: 3}
+  - {fileID: -472288844, guid: 3675569c9b2ae7a45be5a93ca0fa2dfa, type: 3}
+  - {fileID: -241492522, guid: 3675569c9b2ae7a45be5a93ca0fa2dfa, type: 3}
+  _frameSeconds: 0.027

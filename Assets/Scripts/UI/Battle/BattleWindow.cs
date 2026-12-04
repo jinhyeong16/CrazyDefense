@@ -39,7 +39,7 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _sellText;
         [Header("Bench")]
         [SerializeField] private RectTransform _benchArea;
-        [SerializeField] private BenchSlot[] _benchSlotArray;
+        [SerializeField] private float _benchSlotPitch = 149f;
         [SerializeField] private Button _trashButton;
         [SerializeField] private Image _dragGhost;
         [Header("Machine")]
@@ -74,6 +74,7 @@ namespace Game.UI
         [SerializeField] private float _coinFlyInterval = 0.035f;
         [SerializeField] private float _jackpotShake = 20f;
 
+        private BenchSlot[] _benchSlotArray;
         private List<CraftEntry> _entryList = new List<CraftEntry>(32);
         private HashSet<BattleUnit> _hiddenUnitSet = new HashSet<BattleUnit>();
         private BattleTabType _tabType;
@@ -235,8 +236,12 @@ namespace Game.UI
             _fieldInput.Pressed += HandleFieldPressed;
             _fieldInput.Dragged += HandleFieldDragged;
             _fieldInput.Released += HandleFieldReleased;
+            _benchSlotArray = new BenchSlot[GameRoot.Instance.BattleConfigDataContainer.Data.BenchCount];
+            ((RectTransform)_trashButton.transform).anchoredPosition = new Vector2(_benchSlotArray.Length * _benchSlotPitch, 0f);
             for(int i = 0; i < _benchSlotArray.Length; ++i)
             {
+                _benchSlotArray[i] = BenchSlot.Auto.CreateForUI(_benchArea);
+                _benchSlotArray[i].RectTransform.anchoredPosition = new Vector2(i * _benchSlotPitch, 0f);
                 _benchSlotArray[i].Index = i;
                 _benchSlotArray[i].Clicked += HandleBenchClicked;
                 _benchSlotArray[i].DragMoved += HandleBenchDragMoved;

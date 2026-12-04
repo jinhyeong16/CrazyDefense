@@ -12,6 +12,86 @@
         "Value": "Healer"
     },
     {
+        "Enum": "AttackStyleType",
+        "Value": "Slash"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Punch"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Claw"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Shock"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Coin"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Arrow"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Bullet"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Bomb"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Rocket"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Magic"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Ice"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Fire"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Dark"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Wind"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Laser"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Smoke"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Leaf"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Dagger"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Gem"
+    },
+    {
+        "Enum": "AttackStyleType",
+        "Value": "Heal"
+    },
+    {
         "Enum": "EnemyType",
         "Value": "Apprentice"
     },
