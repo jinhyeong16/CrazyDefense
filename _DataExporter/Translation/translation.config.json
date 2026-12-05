@@ -4,7 +4,8 @@
     {
       "id": "Korean",
       "displayName": "한국어",
-      "bcp47": "ko"
+      "bcp47": "ko",
+      "font": "Fonts & Materials/LilitaOne SDF"
     },
     {
       "id": "English",

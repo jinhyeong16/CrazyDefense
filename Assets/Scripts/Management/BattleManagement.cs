@@ -60,6 +60,10 @@ namespace Game.UI
             _manager.Ended += HandleEnded;
             _manager.HeroSummoned += HandleHeroSummoned;
             ClearSelection();
+        }
+
+        public void PlayIntro()
+        {
             _window.PlayIntro();
         }
 
@@ -94,6 +98,7 @@ namespace Game.UI
             RegisterWindow(BattleWindow.Key, WindowType.Normal);
             RegisterWindow(RewardPopup.Key, WindowType.Popup);
             RegisterWindow(MessagePopup.Key, WindowType.Popup);
+            RegisterWindow(LoadingWindow.Key, WindowType.GlobalPopup);
         }
 
         private void ClearSelection()
@@ -108,6 +113,11 @@ namespace Game.UI
         }
 
         private void LeaveBattle()
+        {
+            GetWindow(LoadingWindow.Key).Play(HandleLeaveCovered);
+        }
+
+        private void HandleLeaveCovered()
         {
             Tween.Kill(this);
             _manager.BannerRaised -= _window.ShowBanner;

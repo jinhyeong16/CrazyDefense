@@ -7,6 +7,7 @@ namespace Game.UI
     public class LobbyManagement : BaseManagement
     {
         private LobbyWindow _window;
+        private int _startStageId;
 
         public void EnterLobby()
         {
@@ -25,12 +26,19 @@ namespace Game.UI
             RegisterWindow(LobbyWindow.Key, WindowType.Normal);
             RegisterWindow(HeroInfoPopup.Key, WindowType.Popup);
             RegisterWindow(MessagePopup.Key, WindowType.Popup);
+            RegisterWindow(LoadingWindow.Key, WindowType.GlobalPopup);
         }
 
         private void HandleStartClicked(int stageId)
         {
+            _startStageId = stageId;
+            GetWindow(LoadingWindow.Key).Play(HandleStartCovered, Get<BattleManagement>().PlayIntro);
+        }
+
+        private void HandleStartCovered()
+        {
             _window.Close();
-            Get<BattleManagement>().EnterBattle(stageId);
+            Get<BattleManagement>().EnterBattle(_startStageId);
         }
 
         private void HandleHeroClicked(HeroData hero)

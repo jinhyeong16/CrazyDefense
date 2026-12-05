@@ -96,12 +96,13 @@ namespace Game
         Result_ToLobby,  // 편성 화면으로
         Setting_Title,  // 설정
         Setting_ToLobby,  // 로비로
+        Loading_Progress,  // 로딩 중
     }
 
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>
     public static partial class LocalKeys
     {
-        public const int Count = 84;
+        public const int Count = 85;
 
         /// <summary> 시트 키 이름. enum 에 없는 값이면 null </summary>
         public static string Name(LocalKey key)

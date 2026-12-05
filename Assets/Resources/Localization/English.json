@@ -85,6 +85,7 @@
     "Result_DefeatDescription": "스테이지 {0} · WAVE {1}/{2}",
     "Result_ToLobby": "편성 화면으로",
     "Setting_Title": "설정",
-    "Setting_ToLobby": "로비로"
+    "Setting_ToLobby": "로비로",
+    "Loading_Progress": "Loading"
   }
 }

@@ -17,6 +17,8 @@ namespace Game.Core
         [SerializeField] protected Transform _objectRoot;
         [SerializeField] protected Transform _managerRoot;
         [SerializeField] protected Transform _managementRoot;
+        [Header("Title")]
+        [SerializeField] protected TitleWindow _titleWindow;
         [Header("Frame")]
         [SerializeField] protected int _targetFrameRate = 60;
 
@@ -48,6 +50,10 @@ namespace Game.Core
         {
             WindowManagement.Instance.Init(_uiRoot, _uiCamera);
 
+            _titleWindow.BindCamera(_uiCamera);
+            _titleWindow.SetConstantDepth();
+            _titleWindow.Play(HandleTitleRevealed);
+
             await DataManager.Instance.InitializeAsync(cancellationToken);
             await SpriteLoader.Instance.LoadAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
@@ -58,6 +64,11 @@ namespace Game.Core
 
             AddManagement<LobbyManagement>();
             AddManagement<BattleManagement>().BindObjectRoot(_objectRoot);
+            _titleWindow.CompleteTask();
+        }
+
+        private void HandleTitleRevealed()
+        {
             BaseManagement.Get<LobbyManagement>().EnterLobby();
         }
 
