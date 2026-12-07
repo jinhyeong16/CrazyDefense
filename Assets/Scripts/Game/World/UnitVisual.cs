@@ -30,11 +30,14 @@ namespace Game.World
         [SerializeField] private float _hitSquash = 0.18f;
         [SerializeField] private float _hitPush = 0.25f;
         [SerializeField] private float _popSeconds = 0.3f;
+        [SerializeField] private float _runFrameSeconds = 0.12f;
+        [SerializeField] private float _attackFrameSeconds = 0.1f;
 
         private BattleUnit _unit;
         private float _elapsed;
         private float _lungeRemain;
         private float _hitRemain;
+        private UnitSpriteAnim _anim;
 
         public BattleUnit Unit => _unit;
 
@@ -45,10 +48,21 @@ namespace Game.World
             _lungeRemain = 0f;
             _hitRemain = 0f;
 
-            var sprite = BattleHelper.GetSprite(unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath);
+            var iconPath = unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath;
             var size = unit.IsEnemy ? _enemyIconSize : _allyIconSize;
-            _icon.sprite = sprite;
-            _icon.transform.localScale = Vector3.one * (size / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
+            _anim = UnitSpriteAnim.Create(iconPath, _runFrameSeconds, _attackFrameSeconds);
+            if (_anim != null)
+            {
+                _anim.Reset();
+                _icon.sprite = _anim.First;
+                _icon.transform.localScale = Vector3.one * (size / (UnitSpriteAnim.CellPixels / _anim.First.pixelsPerUnit));
+            }
+            else
+            {
+                var sprite = BattleHelper.GetSprite(iconPath);
+                _icon.sprite = sprite;
+                _icon.transform.localScale = Vector3.one * (size / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
+            }
             _icon.color = Color.white;
             _healthFillRenderer.color = unit.IsEnemy ? _enemyHealthColor : _allyHealthColor;
             Tween.Kill(this);
@@ -59,6 +73,7 @@ namespace Game.World
         public void PlayAttack()
         {
             _lungeRemain = _lungeSeconds;
+            _anim?.PlayAttack();
         }
 
         public void SetHidden(bool isHidden)
@@ -87,8 +102,17 @@ namespace Game.World
             CachedTransform.localPosition = new Vector3((float)_unit.X, -(float)_unit.Y, 0f);
             _sortingGroup.sortingOrder = (int)_unit.Y;
 
-            var lunge = Mathf.Sin(_lungeRemain / _lungeSeconds * Mathf.PI) * _lungeDistance * (_unit.IsEnemy ? -1f : 1f);
-            var bob = _unit.IsMoving ? Mathf.Abs(Mathf.Sin(_elapsed * _bobSpeed)) * _bobHeight : 0f;
+            var isAnimated = _anim != null;
+            if (isAnimated)
+            {
+                var frame = _anim.Tick(deltaTime, _unit.IsMoving);
+                if (_icon.sprite != frame)
+                {
+                    _icon.sprite = frame;
+                }
+            }
+            var lunge = isAnimated ? 0f : Mathf.Sin(_lungeRemain / _lungeSeconds * Mathf.PI) * _lungeDistance * (_unit.IsEnemy ? -1f : 1f);
+            var bob = _unit.IsMoving && isAnimated == false ? Mathf.Abs(Mathf.Sin(_elapsed * _bobSpeed)) * _bobHeight : 0f;
             var hit = _hitRemain / _hitSeconds;
             _motionRoot.localPosition = new Vector3(lunge + hit * _hitPush * (_unit.IsEnemy ? 1f : -1f), bob, 0f);
             _motionRoot.localScale = new Vector3(1f - hit * _hitSquash, 1f + hit * _hitSquash, 1f);

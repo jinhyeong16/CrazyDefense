@@ -7,7 +7,6 @@ namespace Game.DataLoader
     {
         [JsonProperty("Id")] public int Id { get; private set; }
         [JsonProperty("Name")] public string Name { get; private set; }
-        [JsonProperty("Health")] public float Health { get; private set; }
         [JsonProperty("Attack")] public float Attack { get; private set; }
         [JsonProperty("Cooldown")] public float Cooldown { get; private set; }
         [JsonProperty("Range")] public float Range { get; private set; }
@@ -19,6 +18,9 @@ namespace Game.DataLoader
         [JsonProperty("Radius")] public float Radius { get; private set; }
         [JsonProperty("ProjectileType")] public ProjectileType ProjectileType { get; private set; }
         [JsonProperty("IconPath")] public string IconPath { get; private set; }
+        [JsonProperty("UltimateDuration")] public float UltimateDuration { get; private set; }
+        [JsonProperty("WeakHealthRate")] public float WeakHealthRate { get; private set; }
+        [JsonProperty("WeakDamageRate")] public float WeakDamageRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

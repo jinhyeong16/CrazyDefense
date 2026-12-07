@@ -20,18 +20,14 @@ namespace Game.Battle
             return false;
         }
 
-        private void UpdateSpawn(double dt)
+        private void UpdateSpawn()
         {
-            _spawnSeconds -= dt;
-            if (_spawnList.Count == 0 || _spawnSeconds > 0d)
+            while (_spawnList.Count > 0 && _spawnList[0].Time <= WaveSeconds)
             {
-                return;
+                var spawn = _spawnList[0];
+                _spawnList.RemoveAt(0);
+                SpawnEnemy(spawn.Enemy);
             }
-
-            var spawn = _spawnList[0];
-            _spawnList.RemoveAt(0);
-            SpawnEnemy(spawn.Enemy);
-            _spawnSeconds = spawn.Gap * RandomUtil.Range(1d - _config.SpawnIntervalJitter, 1d + _config.SpawnIntervalJitter);
         }
 
         private void SpawnEnemy(EnemyData enemy)
@@ -70,6 +66,7 @@ namespace Game.Battle
         private void UpdateGreatHero(double dt)
         {
             UltimateSeconds = Math.Max(0d, UltimateSeconds - dt);
+            _tauntSeconds = Math.Max(0d, _tauntSeconds - dt);
             _greatHeroCooldown -= dt;
             if (_greatHeroCooldown > 0d)
             {
@@ -83,7 +80,12 @@ namespace Game.Battle
             }
             _greatHeroCooldown = _greatHero.Cooldown;
             var data = GameRoot.Instance.ProjectileDataContainer.Get(_greatHero.ProjectileType);
-            SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, _greatHero.Attack * _stageMultiplier, false, false);
+            var damage = _greatHero.Attack * _stageMultiplier;
+            if (_greatHero.WeakHealthRate > 0f && target.Health <= target.MaxHealth * _greatHero.WeakHealthRate)
+            {
+                damage *= _greatHero.WeakDamageRate;
+            }
+            SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, damage, false, false);
         }
 
         private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double maxX, double homeX = 0d, double homeY = 0d, double maxHomeDistance = double.MaxValue)
@@ -123,10 +125,27 @@ namespace Game.Battle
                 unit.Cooldown -= dt;
                 if (unit.IsEnemy)
                 {
+                    if (unit.StunSeconds > 0d)
+                    {
+                        unit.StunSeconds -= dt;
+                        unit.IsMoving = false;
+                        continue;
+                    }
+                    unit.SlowSeconds -= dt;
+                    unit.PassiveSlow = _enemySlow;
                     UpdateEnemy(unit, dt);
                 }
                 else
                 {
+                    if (unit.BuffSeconds > 0d)
+                    {
+                        unit.BuffSeconds -= dt;
+                        if (unit.BuffSeconds <= 0d)
+                        {
+                            unit.BuffDamage = 0d;
+                            unit.BuffSpeed = 0d;
+                        }
+                    }
                     UpdateAlly(unit, dt);
                 }
                 if (Phase == BattlePhaseType.Ended)
@@ -146,7 +165,7 @@ namespace Game.Battle
             }
 
             BattleUnit target = null;
-            if (Phase == BattlePhaseType.Wave)
+            if (_isCombat)
             {
                 var search = Math.Max(unit.Range + unit.Radius + _config.SearchRangeBonus, _config.SearchRangeMinimum);
                 var home = _cellList[unit.CellIndex];
@@ -156,7 +175,7 @@ namespace Game.Battle
             if (target == null)
             {
                 // 웨이브 중에는 싸우던 자리에 그대로 서 있고, 정비 단계가 되면 제 칸으로 돌아온다
-                if (Phase == BattlePhaseType.Wave)
+                if (_isCombat)
                 {
                     unit.IsMoving = false;
                     return;
@@ -172,11 +191,12 @@ namespace Game.Battle
             // 화면 밖에서는 쏘지 않고 걸어 들어온다. 아군이 화면 안의 적만 찾는 것과 같은 기준이다
             if (unit.X > _config.FieldWidth - _config.EnemyVisibleMargin)
             {
-                unit.X -= unit.MoveSpeed * dt;
+                unit.X -= unit.CurrentMoveSpeed * dt;
                 unit.IsMoving = true;
                 return;
             }
-            var target = FindNearest(unit.X, unit.Y, false, _config.AggroRange + unit.Range, double.MaxValue);
+            // 도발이 걸린 동안은 아군을 보지 않고 대영웅 쪽으로만 걷는다
+            var target = _tauntSeconds > 0d ? null : FindNearest(unit.X, unit.Y, false, _config.AggroRange + unit.Range, double.MaxValue);
             if (target != null)
             {
                 Engage(unit, target, target.X, target.Y, target.Radius, false, dt);
@@ -187,7 +207,7 @@ namespace Game.Battle
                 Engage(unit, null, unit.X, unit.Y, _greatHero.Radius, true, dt);
                 return;
             }
-            unit.X -= unit.MoveSpeed * dt;
+            unit.X -= unit.CurrentMoveSpeed * dt;
             unit.IsMoving = true;
         }
 
@@ -196,8 +216,8 @@ namespace Game.Battle
             var distance = isGreatHero ? 0d : Distance(unit.X, unit.Y, targetX, targetY);
             if (distance > unit.Range + targetRadius + unit.Radius * _config.ReachRadiusRate)
             {
-                unit.X += (targetX - unit.X) / distance * unit.MoveSpeed * dt;
-                unit.Y += (targetY - unit.Y) / distance * unit.MoveSpeed * dt;
+                unit.X += (targetX - unit.X) / distance * unit.CurrentMoveSpeed * dt;
+                unit.Y += (targetY - unit.Y) / distance * unit.CurrentMoveSpeed * dt;
                 unit.IsMoving = true;
                 return;
             }
@@ -207,7 +227,7 @@ namespace Game.Battle
             {
                 return;
             }
-            unit.Cooldown = unit.AttackInterval;
+            unit.Cooldown = unit.IsEnemy ? unit.AttackInterval : unit.AttackInterval / (1d + _teamSpeed + unit.BuffSpeed);
             UnitAttacked?.Invoke(unit);
             if (unit.IsEnemy)
             {
@@ -215,26 +235,31 @@ namespace Game.Battle
                 return;
             }
             AttackByAlly(unit, target);
+            TriggerSkills(unit, target);
         }
+
+        private const double RepositionSpeedRate = 4d;
 
         private void ReturnToCell(BattleUnit unit, double dt)
         {
-            var cell = _cellList[unit.CellIndex];
-            var distance = Distance(unit.X, unit.Y, cell.X, cell.Y);
+            GetHome(unit, out var homeX, out var homeY);
+            var distance = Distance(unit.X, unit.Y, homeX, homeY);
             if (distance <= _config.ArriveDistance)
             {
                 unit.IsMoving = false;
                 return;
             }
-            var step = Math.Min(distance, unit.MoveSpeed * dt);
-            unit.X += (cell.X - unit.X) / distance * step;
-            unit.Y += (cell.Y - unit.Y) / distance * step;
+            // 전투 밖에서 자리를 바꿀 때는 답답하지 않게 빨리 걷는다
+            var speed = Phase == BattlePhaseType.Wave ? unit.CurrentMoveSpeed : unit.CurrentMoveSpeed * RepositionSpeedRate;
+            var step = Math.Min(distance, speed * dt);
+            unit.X += (homeX - unit.X) / distance * step;
+            unit.Y += (homeY - unit.Y) / distance * step;
             unit.IsMoving = true;
         }
 
         private void UpdateHealer(BattleUnit healer)
         {
-            if (healer.Cooldown > 0d || Phase != BattlePhaseType.Wave)
+            if (healer.Cooldown > 0d || _isCombat == false)
             {
                 return;
             }
@@ -244,7 +269,7 @@ namespace Game.Battle
             {
                 var unit = _unitList[i];
                 if (unit != healer && unit.IsEnemy == false && unit.IsDead == false && unit.Health < unit.MaxHealth
-                    && (healer.Hero.IsHealAround == false || IsAdjacentCell(healer.CellIndex, unit.CellIndex)))
+                    && (healer.Hero.IsHealAround == false || Distance(healer.X, healer.Y, unit.X, unit.Y) <= healer.Range))
                 {
                     _workList.Add(unit);
                 }
@@ -268,23 +293,15 @@ namespace Game.Battle
             }
         }
 
-        // 육각 격자라 붙은 칸의 중심 거리는 반지름의 √3배다. 1.8 은 오차 여유.
-        private bool IsAdjacentCell(int a, int b)
+        // 육각 격자라 붙은 칸의 중심 거리는 반지름의 √3배다. 1.8 은 오차 여유. 주변 치유는 한 줄 끝에서 끝(4칸, 세 걸음)까지 닿는다.
+        private double GetHealAroundRange()
         {
-            if (a < 0 || b < 0 || a >= _cellList.Count || b >= _cellList.Count)
-            {
-                return false;
-            }
-
-            var dx = _cellList[a].X - _cellList[b].X;
-            var dy = _cellList[a].Y - _cellList[b].Y;
-            var reach = _cellList[a].Radius * 1.8d;
-            return dx * dx + dy * dy <= reach * reach;
+            return _cellList.Count == 0 ? 0d : _cellList[0].Radius * 1.8d * 3d;
         }
 
         private void AttackByAlly(BattleUnit unit, BattleUnit target)
         {
-            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero);
+            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage);
             var style = HeroHelper.GetAttackStyle(unit.Hero);
             if (unit.Hero.AttackType == AttackType.Melee)
             {
@@ -302,12 +319,12 @@ namespace Game.Battle
             if (unit.Range > _config.RangedEnemyRangeThreshold)
             {
                 var data = GameRoot.Instance.ProjectileDataContainer.Get(ProjectileType.Dark);
-                SpawnProjectile(data, null, unit.X, unit.Y, target, unit.Attack, true, false);
+                SpawnProjectile(data, null, unit.X, unit.Y, target, target == null && _tauntSeconds > 0d ? 0d : unit.Attack, true, false);
                 return;
             }
             if (isGreatHero)
             {
-                DamageGreatHero(unit.Attack);
+                DamageStone(_tauntSeconds > 0d ? 0d : unit.Attack);
                 return;
             }
             if (unit.IsBoss == false)
@@ -343,7 +360,7 @@ namespace Game.Battle
                 Target = target,
                 IsEnemy = isEnemy,
                 IsMythic = isMythic,
-                TargetsGreatHero = target == null,
+                TargetsStone = target == null,
                 X = x,
                 Y = y - _config.ProjectileSpawnHeight,
                 TargetX = target == null ? GreatHeroX : target.X,
@@ -388,9 +405,9 @@ namespace Game.Battle
 
         private void HitProjectile(BattleProjectile projectile)
         {
-            if (projectile.TargetsGreatHero)
+            if (projectile.TargetsStone)
             {
-                DamageGreatHero(projectile.Damage);
+                DamageStone(projectile.Damage);
                 return;
             }
 
@@ -419,6 +436,10 @@ namespace Game.Battle
                 return;
             }
 
+            if (target.IsEnemy)
+            {
+                damage *= 1d + _enemyDefenseDown;
+            }
             damage = Math.Max(1d, Math.Round(damage));
             target.Health -= damage;
             target.HitFlashSeconds = 1d;
@@ -443,13 +464,18 @@ namespace Game.Battle
             }
         }
 
-        private void DamageGreatHero(double damage)
+        private void DamageStone(double damage)
         {
+            if (damage <= 0d)
+            {
+                return;
+            }
+
             damage = Math.Max(1d, Math.Round(damage));
-            GreatHeroHealth = Math.Max(0d, GreatHeroHealth - damage);
+            StoneHealth = Math.Max(0d, StoneHealth - damage);
             RaiseFloatText(GreatHeroX, GreatHeroY - _greatHero.Radius * 2d, Localization.GetString(LocalKey.Battle_Damage, damage), FloatTextType.AllyDamage);
-            GreatHeroDamaged?.Invoke();
-            if (GreatHeroHealth <= 0d)
+            StoneDamaged?.Invoke();
+            if (StoneHealth <= 0d)
             {
                 LoseBattle();
             }

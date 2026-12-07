@@ -33,6 +33,12 @@ namespace Game.DataLoader
         public override string Name => "GreatHeroData";
     }
 
+    public abstract class HeroAbilityDataDictionaryContainer
+        : DictionaryContainer<int, HeroAbilityData>
+    {
+        public override string Name => "HeroAbilityData";
+    }
+
     public abstract class HeroConfigDataSingleContainer
         : SingleContainer<int, HeroConfigData>
     {
@@ -43,6 +49,12 @@ namespace Game.DataLoader
         : DictionaryContainer<int, HeroData>
     {
         public override string Name => "HeroData";
+    }
+
+    public abstract class HeroLevelDataDictionaryContainer
+        : DictionaryContainer<int, HeroLevelData>
+    {
+        public override string Name => "HeroLevelData";
     }
 
     public abstract class ProjectileDataDictionaryContainer
@@ -73,6 +85,12 @@ namespace Game.DataLoader
         : DictionaryContainer<int, RouletteLineData>
     {
         public override string Name => "RouletteLineData";
+    }
+
+    public abstract class SkillDataDictionaryContainer
+        : DictionaryContainer<int, SkillData>
+    {
+        public override string Name => "SkillData";
     }
 
     public abstract class StageDataDictionaryContainer

@@ -15,7 +15,6 @@ namespace Game.UI
     {
         Roulette,
         Mythic,
-        Merge,
         Upgrade,
     }
 
@@ -37,6 +36,10 @@ namespace Game.UI
         [SerializeField] private Image _ultimateFill;
         [SerializeField] private TextMeshProUGUI _ultimateText;
         [SerializeField] private Button _sellButton;
+        [SerializeField] private Button _skipButton;
+        [SerializeField] private Button _mergeFieldButton;
+        [SerializeField] private float _selectButtonGap = 8f;
+        [SerializeField] private TextMeshProUGUI _skipText;
         [SerializeField] private TextMeshProUGUI _sellText;
         [Header("Bench")]
         [SerializeField] private RectTransform _benchArea;
@@ -51,12 +54,10 @@ namespace Game.UI
         [SerializeField] private RectTransform _effectRoot;
         [SerializeField] private Image _coinIcon;
         [SerializeField] private Button _mythicButton;
-        [SerializeField] private Button _mergeButton;
         [SerializeField] private Button _upgradeButton;
         [SerializeField] private Button _spinButton;
         [SerializeField] private Button _settingButton;
         [SerializeField] private GameObject _mythicRedDot;
-        [SerializeField] private GameObject _mergeRedDot;
         [SerializeField] private GameObject[] _tabOnMarkArray;
         [SerializeField] private TextMeshProUGUI _spinText;
         [SerializeField] private GameObject _spinCostRoot;
@@ -70,6 +71,7 @@ namespace Game.UI
         [SerializeField] private float _bannerSeconds = 1.4f;
         [Header("Effect")]
         [SerializeField] private float _winEffectSize = 420f;
+        [SerializeField] private float _slotWinEffectSize = 260f;
         [SerializeField] private float _landEffectSize = 260f;
         [SerializeField] private float _confettiEffectSize = 1080f;
         [SerializeField] private float _coinFlyInterval = 0.035f;
@@ -97,6 +99,7 @@ namespace Game.UI
         public event Action<int, PointerEventData> BenchDragEnded;
         public event Action TrashClicked;
         public event Action SellClicked;
+        public event Action MergeClicked;
         public event Action SettingClicked;
         public event Action<float> WorldShakeRequested;
 
@@ -140,7 +143,7 @@ namespace Game.UI
             return point;
         }
 
-        public void SetSelection(int selectedBenchIndex, bool canSellField, Vector3 sellWorldPosition)
+        public void SetSelection(int selectedBenchIndex, bool canSellField, Vector3 sellWorldPosition, bool canMerge, bool isMergeReady)
         {
             if (_selectedBenchIndex != selectedBenchIndex)
             {
@@ -153,6 +156,44 @@ namespace Game.UI
             {
                 var position = _sellButton.transform.position;
                 _sellButton.transform.position = new Vector3(sellWorldPosition.x, sellWorldPosition.y, position.z);
+            }
+
+            _mergeFieldButton.gameObject.SetActive(canMerge);
+            if (canMerge)
+            {
+                // 판매 버튼 바로 위에 쌓는다. 누를 수 있으면 노란색, 아니면 회색
+                var sellRect = (RectTransform)_sellButton.transform;
+                var lift = (sellRect.rect.height + _selectButtonGap) * sellRect.lossyScale.y;
+                var mergePosition = _sellButton.transform.position;
+                _mergeFieldButton.transform.position = new Vector3(mergePosition.x, mergePosition.y + lift, mergePosition.z);
+                _mergeFieldButton.interactable = isMergeReady;
+            }
+
+            ClampSelectButtons(canSellField, canMerge);
+        }
+
+        private readonly Vector3[] _screenCorners = new Vector3[4];
+        private readonly Vector3[] _buttonCorners = new Vector3[4];
+
+        // 맨 윗줄 병사면 버튼이 화면 위로 잘리니, 잘린 만큼만 내린다
+        private void ClampSelectButtons(bool hasSell, bool hasMerge)
+        {
+            if (hasSell == false)
+            {
+                return;
+            }
+            ((RectTransform)transform).GetWorldCorners(_screenCorners);
+            var button = (RectTransform)(hasMerge ? _mergeFieldButton.transform : _sellButton.transform);
+            button.GetWorldCorners(_buttonCorners);
+            var overflow = _buttonCorners[1].y - _screenCorners[1].y;
+            if (overflow <= 0f)
+            {
+                return;
+            }
+            _sellButton.transform.position -= new Vector3(0f, overflow, 0f);
+            if (hasMerge)
+            {
+                _mergeFieldButton.transform.position -= new Vector3(0f, overflow, 0f);
             }
         }
 
@@ -207,7 +248,6 @@ namespace Game.UI
 
             var isLocked = manager.IsLocked || _roulettePanel.IsBusy;
             _mythicButton.interactable = isLocked == false;
-            _mergeButton.interactable = isLocked == false;
             _upgradeButton.interactable = isLocked == false;
             _spinButton.interactable = _tabType != BattleTabType.Roulette || manager.IsSpinning || (manager.CanSpin && _roulettePanel.IsBusy == false);
 
@@ -219,9 +259,7 @@ namespace Game.UI
             RefreshBench();
             manager.BuildCraftList(_entryList);
             _mythicRedDot.SetActive(_entryList.Count > 0 && _entryList[0].IsReady);
-            manager.BuildMergeList(_entryList);
-            _mergeRedDot.SetActive(_entryList.Count > 0);
-            if (_tabType == BattleTabType.Mythic || _tabType == BattleTabType.Merge)
+            if (_tabType == BattleTabType.Mythic)
             {
                 _craftPanel.Refresh();
             }
@@ -258,13 +296,15 @@ namespace Game.UI
             _roulettePanel.BigWinPresented += HandleBigWinPresented;
             _roulettePanel.SpinFinished += HandleSpinFinished;
             _mythicButton.onClick.AddListener(HandleMythicClicked);
-            _mergeButton.onClick.AddListener(HandleMergeClicked);
+            _mergeFieldButton.onClick.AddListener(HandleFieldMergeClicked);
             _upgradeButton.onClick.AddListener(HandleUpgradeClicked);
             _spinButton.onClick.AddListener(HandleSpinClicked);
             _settingButton.onClick.AddListener(HandleSettingClicked);
             _trashButton.onClick.AddListener(HandleTrashClicked);
             _sellButton.onClick.AddListener(HandleSellClicked);
             _ultimateButton.onClick.AddListener(HandleUltimateClicked);
+            _skipButton.onClick.AddListener(HandleSkipClicked);
+            _skipText.text = Localization.GetString(LocalKey.Battle_SkipPrepare);
         }
 
         protected override void OnOpening()
@@ -281,6 +321,7 @@ namespace Game.UI
             _hiddenUnitSet.Clear();
             _bannerGroup.alpha = 0f;
             _sellButton.gameObject.SetActive(false);
+            _mergeFieldButton.gameObject.SetActive(false);
             _dragGhost.gameObject.SetActive(false);
             _spinText.text = Localization.GetString(LocalKey.Battle_Spin);
             _sellText.text = Localization.GetString(LocalKey.Battle_Sell, GameRoot.Instance.BattleConfigDataContainer.Data.SellCoin);
@@ -305,6 +346,7 @@ namespace Game.UI
             }
 
             var isPrepare = manager.Phase == BattlePhaseType.Prepare;
+            _skipButton.gameObject.SetActive(isPrepare && manager.CanAct);
             var seconds = isPrepare ? Mathf.CeilToInt((float)Math.Max(0d, manager.PrepareSeconds)) : (int)manager.WaveSeconds;
             var phaseKey = (int)manager.Phase * 100000 + seconds;
             if (_phaseKey != phaseKey)
@@ -371,9 +413,9 @@ namespace Game.UI
             CloseTab();
             _tabType = tabType;
             _roulettePanel.gameObject.SetActive(tabType == BattleTabType.Roulette);
-            if (tabType == BattleTabType.Mythic || tabType == BattleTabType.Merge)
+            if (tabType == BattleTabType.Mythic)
             {
-                _craftPanel.Open(tabType == BattleTabType.Merge);
+                _craftPanel.Open();
             }
             if (tabType == BattleTabType.Upgrade)
             {
@@ -390,7 +432,7 @@ namespace Game.UI
 
         private void CloseTab()
         {
-            if (_tabType == BattleTabType.Mythic || _tabType == BattleTabType.Merge)
+            if (_tabType == BattleTabType.Mythic)
             {
                 _craftPanel.Close();
             }
@@ -448,7 +490,10 @@ namespace Game.UI
         private void HandlePatternPresented(RoulettePattern pattern)
         {
             var cellList = pattern.CellList;
-            EffectHelper.PlayUI(EffectHelper.UIWin, _effectRoot, _roulettePanel.GetCellPosition(cellList[cellList.Count / 2]), _winEffectSize);
+            for(int i = 0; i < cellList.Count; ++i)
+            {
+                EffectHelper.PlayUI(EffectHelper.UISlotWin, _effectRoot, _roulettePanel.GetCellPosition(cellList[i]), _slotWinEffectSize);
+            }
             _slotDirector.ShakeSmall();
             if (pattern.Symbol != RouletteEvaluator.CoinSymbol)
             {
@@ -500,16 +545,6 @@ namespace Game.UI
             SetTab(BattleTabType.Mythic);
         }
 
-        private void HandleMergeClicked()
-        {
-            if (_tabType == BattleTabType.Merge)
-            {
-                _craftPanel.Execute();
-                return;
-            }
-            SetTab(BattleTabType.Merge);
-        }
-
         private void HandleUpgradeClicked()
         {
             if (_tabType != BattleTabType.Upgrade)
@@ -531,6 +566,11 @@ namespace Game.UI
                 return;
             }
             _roulettePanel.Spin();
+        }
+
+        private void HandleSkipClicked()
+        {
+            BattleHelper.Manager.SkipPrepare();
         }
 
         private void HandleUltimateClicked()
@@ -576,6 +616,11 @@ namespace Game.UI
         private void HandleSellClicked()
         {
             SellClicked?.Invoke();
+        }
+
+        private void HandleFieldMergeClicked()
+        {
+            MergeClicked?.Invoke();
         }
 
         private void HandleSettingClicked()

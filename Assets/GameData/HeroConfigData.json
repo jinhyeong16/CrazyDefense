@@ -13,6 +13,9 @@
         "FirstCooldown": 0.3,
         "MoveSpeedJitterMinimum": -5,
         "MoveSpeedJitterMaximum": 10,
+        "ManaPerAttack": 10,
+        "SkillSplashRadius": 60,
+        "SkillDefaultChance": 2,
         "FilePath": "Hero/HeroConfigData",
         "FolderPath": "Hero"
     }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using Game.Battle;
@@ -51,6 +52,7 @@ namespace Game.UI
         private float _beatElapsed;
         private int _presentIndex;
         private bool _isReachShown;
+        private List<RouletteLineBand> _bandList = new List<RouletteLineBand>(8);
 
         public event Action SpinStarted;
         public event Action<int> ReelStopped;
@@ -72,6 +74,7 @@ namespace Game.UI
         public void ResetView()
         {
             Tween.Kill(this);
+            ClearBands();
             IsBusy = false;
             _noticeGroup.alpha = 0f;
             _shutterRoot.SetActive(true);
@@ -102,6 +105,7 @@ namespace Game.UI
             }
 
             IsBusy = true;
+            ClearBands();
             _reach = manager.BeginSpin();
             _elapsed = 0f;
             _beatElapsed = 0f;
@@ -291,10 +295,34 @@ namespace Game.UI
             {
                 GetCell(pattern.CellList[i]).SetState(true, false, false);
             }
+            ShowBand(pattern);
             PatternPresented?.Invoke(pattern);
             var seconds = Mathf.Max(_presentStepMinimumSeconds, _presentStepSeconds - _presentStepShrinkSeconds * _presentIndex);
             ++_presentIndex;
             Tween.Delay(seconds, PresentNext).SetLink(this);
+        }
+
+        private void ClearBands()
+        {
+            for(int i = 0; i < _bandList.Count; ++i)
+            {
+                PrefabLoader.Release(_bandList[i]);
+            }
+            _bandList.Clear();
+        }
+
+        private void ShowBand(RoulettePattern pattern)
+        {
+            var cellList = pattern.CellList;
+            var from = (Vector2)_reelRoot.InverseTransformPoint(GetCellPosition(cellList[0]));
+            var to = (Vector2)_reelRoot.InverseTransformPoint(GetCellPosition(cellList[cellList.Count - 1]));
+            var band = RouletteLineBand.Auto.CreateForUI(_reelRoot);
+            band.RectTransform.SetAsFirstSibling();
+            band.Show(from, to, pattern.LineType);
+            _bandList.Add(band);
+            var flash = EffectHelper.PlayUI(EffectHelper.UILineFlash, _reelRoot, _reelRoot.TransformPoint(band.Center), band.Thickness * 2.4f);
+            flash.RectTransform.sizeDelta = new Vector2(band.Length * 1.1f, band.Thickness * 2.4f);
+            flash.RectTransform.localRotation = Quaternion.Euler(0f, 0f, band.AngleDegree);
         }
 
         private void FinishPresent()

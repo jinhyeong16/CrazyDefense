@@ -10,7 +10,7 @@ namespace Game.World
     public class FieldCellVisual : BaseComponent
     {
         public const string Path = "World/FieldCellVisual";
-        private const float GapRate = 0.94f;
+        private const float GapRate = 0.85f;
 
         [SerializeField] private SpriteRenderer _renderer;
 

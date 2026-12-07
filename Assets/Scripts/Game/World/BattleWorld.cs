@@ -84,10 +84,13 @@ namespace Game.World
             _prepareBlend = 1f;
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
+            // 전투 때 카메라가 물러나 밭 바깥이 보이므로 바닥과 하늘을 사방으로 늘려 둔다
+            var extend = config.FieldWidth;
+            var skyHeight = height * config.FieldTopRate;
             _ground.localPosition = new Vector3(config.FieldWidth / 2f, -height / 2f, 0f);
-            _ground.localScale = new Vector3(config.FieldWidth, height, 1f);
-            _sky.localPosition = new Vector3(config.FieldWidth / 2f, -height * config.FieldTopRate / 2f, 0f);
-            _sky.localScale = new Vector3(config.FieldWidth, height * config.FieldTopRate, 1f);
+            _ground.localScale = new Vector3(config.FieldWidth + extend * 2f, height + extend * 2f, 1f);
+            _sky.localPosition = new Vector3(config.FieldWidth / 2f, (extend - skyHeight) / 2f, 0f);
+            _sky.localScale = new Vector3(config.FieldWidth + extend * 2f, skyHeight + extend, 1f);
             return height;
         }
 
@@ -100,7 +103,7 @@ namespace Game.World
             _manager.UnitHealed += HandleUnitHealed;
             _manager.ProjectileSpawned += HandleProjectileSpawned;
             _manager.FloatTextRaised += HandleFloatTextRaised;
-            _manager.GreatHeroDamaged += HandleGreatHeroDamaged;
+            _manager.StoneDamaged += HandleGreatHeroDamaged;
 
             var sprite = BattleHelper.GetGreatHeroSprite();
             _greatHeroIcon.sprite = sprite;
@@ -129,7 +132,7 @@ namespace Game.World
             _manager.UnitHealed -= HandleUnitHealed;
             _manager.ProjectileSpawned -= HandleProjectileSpawned;
             _manager.FloatTextRaised -= HandleFloatTextRaised;
-            _manager.GreatHeroDamaged -= HandleGreatHeroDamaged;
+            _manager.StoneDamaged -= HandleGreatHeroDamaged;
 
             foreach (var pair in _unitVisualDict)
             {
@@ -278,9 +281,12 @@ namespace Game.World
             var blendTarget = _manager.Phase == BattlePhaseType.Prepare ? 1f : 0f;
             _prepareBlend = Mathf.MoveTowards(_prepareBlend, blendTarget, deltaTime / config.ViewMoveSeconds);
             var eased = Mathf.SmoothStep(0f, 1f, _prepareBlend);
-            var viewScale = _baseScale * Mathf.Lerp(1f, config.PrepareViewZoom, eased);
+            // 전투 때는 전장 가운데를 기준으로 WaveViewZoom 만큼 물러난다
+            var viewScale = _baseScale * Mathf.Lerp(config.WaveViewZoom, config.PrepareViewZoom, eased);
             _fieldRoot.localScale = new Vector3(viewScale, viewScale, 1f);
-            var viewOrigin = _fieldOrigin + new Vector3(0f, config.PrepareViewTopRate * _fieldHeight * viewScale * eased, 0f);
+            var waveOrigin = _fieldOrigin + new Vector3(config.FieldWidth, -_fieldHeight, 0f) * (_baseScale * (1f - config.WaveViewZoom) / 2f);
+            var prepareOrigin = _fieldOrigin + new Vector3(0f, config.PrepareViewTopRate * _fieldHeight * _baseScale * config.PrepareViewZoom, 0f);
+            var viewOrigin = Vector3.Lerp(waveOrigin, prepareOrigin, eased);
 
             _shake = Mathf.Max(0f, _shake - _shakeDecay * deltaTime);
             var scale = _fieldRoot.localScale.x * _shake;
@@ -303,12 +309,12 @@ namespace Game.World
                 projectile.Tick();
             }
 
-            var health = Mathf.CeilToInt((float)_manager.GreatHeroHealth);
+            var health = Mathf.CeilToInt((float)_manager.StoneHealth);
             if (health != _lastHealth)
             {
                 _lastHealth = health;
                 _greatHeroHealthText.text = health.ToString();
-                _greatHeroHealthFill.localScale = new Vector3((float)(_manager.GreatHeroHealth / _manager.GreatHeroMaxHealth), 1f, 1f);
+                _greatHeroHealthFill.localScale = new Vector3((float)(_manager.StoneHealth / _manager.StoneMaxHealth), 1f, 1f);
             }
 
             _hitShakeRemain = Mathf.Max(0f, _hitShakeRemain - deltaTime);

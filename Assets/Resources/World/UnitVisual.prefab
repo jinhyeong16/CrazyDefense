@@ -329,7 +329,7 @@ MonoBehaviour:
   _allyHealthColor: {r: 0.2901961, g: 0.87058824, b: 0.5019608, a: 1}
   _enemyHealthColor: {r: 0.9372549, g: 0.26666668, b: 0.26666668, a: 1}
   _hitColor: {r: 1, g: 0.41960785, b: 0.41960785, a: 1}
-  _allyIconSize: 2.2
+  _allyIconSize: 2.6
   _enemyIconSize: 2
   _bobHeight: 0.2
   _bobSpeed: 14

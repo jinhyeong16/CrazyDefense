@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Game.Core;
 using Game.DataLoader;
 using Game.UI;
@@ -48,9 +49,16 @@ namespace Game.Battle
         private double _stageMultiplier;
         private double _mythicMultiplier;
         private double _incomeSeconds;
-        private double _spawnSeconds;
+        private double _battleSeconds;
+        private double _tauntSeconds;
+        private double _teamAttack;
+        private double _teamSpeed;
+        private double _teamMana;
+        private double _enemyDefenseDown;
+        private double _enemySlow;
         private double _greatHeroCooldown;
         private double _heroWeightTotal;
+        private bool _isCombat;
 
         public event Action<BattleUnit> UnitSpawned;
         public event Action<BattleUnit> UnitRemoved;
@@ -61,10 +69,13 @@ namespace Game.Battle
         public event Action<string, string> BannerRaised;
         public event Action<BattleRewardOffer> RewardOffered;
         public event Action<bool, int> Ended;
-        public event Action GreatHeroDamaged;
+
+        public string RewardText { get; private set; }
+        public event Action StoneDamaged;
         public event Action<BattleUnit, int, RouletteCell> HeroSummoned;
 
-        public StageData Stage { get; private set; }
+        public StageData Stage { get; private set; } // 챕터 행. 스테이지 번호는 StageNumber
+        public int StageNumber { get; private set; }
         public BattlePhaseType Phase { get; private set; }
         public BattleRewardOffer RewardOffer { get; private set; }
         public bool IsPaused { get; set; }
@@ -78,13 +89,14 @@ namespace Game.Battle
         public double FieldHeight { get; private set; }
         public double PrepareSeconds { get; private set; }
         public double WaveSeconds { get; private set; }
-        public double GreatHeroHealth { get; private set; }
+        public double StoneHealth { get; private set; }
         public double UltimateSeconds { get; private set; }
 
         public IReadOnlyList<BattleUnit> UnitList => _unitList;
         public IReadOnlyList<BattleUnit> BenchList => _benchArray;
         public IReadOnlyList<FieldCell> CellList => _cellList;
         public int[,] Grid => _grid;
+        public int ChapterStage => (StageNumber - 1) % _config.ChapterStageCount + 1;
         public int WaveCount => GameRoot.Instance.WaveDataContainer.Count;
         public int SpinCost => _rouletteConfig.SpinCost + _spinCount / _rouletteConfig.SpinCostIncreaseEvery;
         public int LuckCost => (int)Math.Round(_rouletteConfig.LuckBaseCost * (1d + LuckLevel * _rouletteConfig.LuckCostGrowth));
@@ -97,18 +109,19 @@ namespace Game.Battle
         public double FieldBottom => FieldHeight * _config.FieldBottomRate;
         public double GreatHeroX => _config.GreatHeroX;
         public double GreatHeroY => (FieldTop + FieldBottom) / 2d + _config.GreatHeroOffsetY;
-        public double GreatHeroMaxHealth => _greatHero.Health;
+        public double StoneMaxHealth => _config.SummonStoneHealth;
         public double DryRate => Math.Min(_rouletteConfig.FailCap, _dryCount * (double)_rouletteConfig.FailStep);
 
-        public void StartBattle(int stageId, double fieldHeight)
+        public void StartBattle(int stageNumber, double fieldHeight)
         {
             var root = GameRoot.Instance;
             _config = root.BattleConfigDataContainer.Data;
             _rouletteConfig = root.RouletteConfigDataContainer.Data;
             _heroConfig = root.HeroConfigDataContainer.Data;
             _greatHero = root.GreatHero;
-            Stage = root.StageDataContainer.Get(stageId);
-            _stageMultiplier = Math.Pow(_config.StageMultiplier, stageId - 1);
+            StageNumber = stageNumber;
+            Stage = root.StageDataContainer.Get((stageNumber - 1) / _config.ChapterStageCount + 1);
+            _stageMultiplier = Math.Pow(_config.StageMultiplier, stageNumber - 1);
 
             for(int i = _unitList.Count - 1; i >= 0; --i)
             {
@@ -148,7 +161,9 @@ namespace Game.Battle
             _mythicMultiplier = 1d;
             _incomeSeconds = 0d;
             _greatHeroCooldown = 0d;
-            GreatHeroHealth = _greatHero.Health;
+            _battleSeconds = 0d;
+            _tauntSeconds = 0d;
+            StoneHealth = _config.SummonStoneHealth;
             UltimateSeconds = _greatHero.UltimateStartCooldown;
             RewardOffer = null;
 
@@ -309,11 +324,12 @@ namespace Game.Battle
                 return false;
             }
 
+            // 대영웅 궁극기는 사거리와 상관없이 화면 안의 악마 전체에 닿는다
             _workList.Clear();
             for(int i = 0; i < _unitList.Count; ++i)
             {
                 var unit = _unitList[i];
-                if (unit.IsEnemy && unit.IsDead == false && unit.X - _config.FrontLineX < _greatHero.UltimateRange)
+                if (unit.IsEnemy && unit.IsDead == false && unit.X < _config.FieldWidth - _config.EnemyVisibleMargin)
                 {
                     _workList.Add(unit);
                 }
@@ -325,11 +341,26 @@ namespace Game.Battle
             }
 
             UltimateSeconds = _greatHero.UltimateCooldown;
-            for(int i = 0; i < _workList.Count; ++i)
+            _tauntSeconds = _greatHero.UltimateDuration;
+            if (_greatHero.UltimateDamage > 0f)
             {
-                Damage(_workList[i], _greatHero.UltimateDamage);
+                for(int i = 0; i < _workList.Count; ++i)
+                {
+                    Damage(_workList[i], _greatHero.UltimateDamage);
+                }
             }
             RaiseFloatText(GreatHeroX, FieldTop, _greatHero.UltimateName, FloatTextType.Notice);
+            return true;
+        }
+
+        public bool SkipPrepare()
+        {
+            if (CanAct == false || Phase != BattlePhaseType.Prepare)
+            {
+                return false;
+            }
+            PrepareSeconds = 0d;
+            StartWave();
             return true;
         }
 
@@ -366,6 +397,7 @@ namespace Game.Battle
             }
 
             double dt = deltaTime;
+            _battleSeconds += dt;
             _incomeSeconds += dt;
             if (_incomeSeconds >= _config.IncomeSeconds)
             {
@@ -373,6 +405,8 @@ namespace Game.Battle
                 AddCoin(1, _config.FrontLineX, FieldTop);
             }
 
+            // 휴식으로 넘어와도 남은 적이 있으면 계속 싸운다
+            _isCombat = Phase == BattlePhaseType.Wave || HasEnemy();
             if (Phase == BattlePhaseType.Prepare)
             {
                 PrepareSeconds -= dt;
@@ -384,14 +418,16 @@ namespace Game.Battle
             else
             {
                 WaveSeconds += dt;
-                UpdateSpawn(dt);
-                if (_spawnList.Count == 0 && HasEnemy() == false)
+                UpdateSpawn();
+                // 마지막 웨이브는 다 잡아야 끝나고, 그 앞은 시간이 차면 남은 적을 둔 채 휴식으로 넘어간다
+                if (WaveIndex + 1 >= WaveCount ? _spawnList.Count == 0 && HasEnemy() == false : WaveSeconds >= _config.WaveSeconds)
                 {
                     ClearWave();
                     return;
                 }
             }
 
+            UpdateTeamPassives();
             UpdateGreatHero(dt);
             UpdateSummon(dt);
             UpdateUnits(dt);
@@ -538,21 +574,24 @@ namespace Game.Battle
 
             Phase = BattlePhaseType.Wave;
             WaveSeconds = 0d;
-            _spawnSeconds = _config.WaveStartDelay;
             _spawnList.Clear();
+            var lastTime = 0d;
             for(int i = 0; i < groupList.Count; ++i)
             {
                 var group = groupList[i];
                 var enemy = ResolveEnemy(root.EnemyDataContainer.Get(group.EnemyId));
                 for(int j = 0; j < group.Count; ++j)
                 {
-                    _spawnList.Add(new BattleSpawn { Enemy = enemy, Gap = j < group.Count - 1 ? group.SpawnInterval : group.RestSeconds });
+                    var time = _config.WaveStartDelay + group.StartSeconds + j * group.SpawnInterval * RandomUtil.Range(1d - _config.SpawnIntervalJitter, 1d + _config.SpawnIntervalJitter);
+                    lastTime = Math.Max(lastTime, time);
+                    _spawnList.Add(new BattleSpawn { Enemy = enemy, Time = time });
                 }
             }
             if (wave.HasBoss)
             {
-                _spawnList.Add(new BattleSpawn { Enemy = root.EnemyDataContainer.Get(Stage.BossEnemyId), Gap = 0d });
+                _spawnList.Add(new BattleSpawn { Enemy = root.EnemyDataContainer.Get(Stage.BossEnemyId), Time = lastTime + _config.BossDelaySeconds });
             }
+            _spawnList.Sort((x, y) => x.Time.CompareTo(y.Time));
 
             BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_WaveStart, waveId),
                 Localization.GetString(wave.HasBoss ? LocalKey.Battle_BossWave : LocalKey.Battle_EnemyIncoming));
@@ -624,9 +663,15 @@ namespace Game.Battle
         private void ClearStage()
         {
             Phase = BattlePhaseType.Ended;
-            var stageContainer = GameRoot.Instance.StageDataContainer;
-            var nextStageId = stageContainer.ContainsKey(Stage.Id + 1) ? Stage.Id + 1 : Stage.Id;
-            GameManager.Instance.SaveMgr.RecordClear(Stage.Id, WaveCount, Stage.ClearGem, nextStageId);
+            var lastStageNumber = GameRoot.Instance.StageDataContainer.Count * _config.ChapterStageCount;
+            GameManager.Instance.SaveMgr.RecordClear(StageNumber, WaveCount, Stage.ClearGem, Math.Min(StageNumber + 1, lastStageNumber));
+            var save = GameManager.Instance.SaveMgr;
+            var heroList = GameRoot.Instance.HeroDataContainer.RouletteHeroList;
+            var cardHero = RandomUtil.PickWeighted(heroList.Where(x => x.GradeType != GradeType.Mythic).ToList(), hero => hero.RouletteWeight);
+            save.AddGold(Stage.ClearGold);
+            save.AddHeroCard(cardHero, Stage.ClearCard);
+            save.AddHeroCard(GameRoot.Instance.HeroDataContainer.MythicHeroList[0], Stage.ClearMythicStone);
+            RewardText = Localization.GetString(LocalKey.Result_Reward, Stage.ClearGem, Stage.ClearGold, cardHero.Name, Stage.ClearCard, Stage.ClearMythicStone);
             Touch();
             Ended?.Invoke(true, Stage.ClearGem);
         }
@@ -634,7 +679,7 @@ namespace Game.Battle
         private void LoseBattle()
         {
             Phase = BattlePhaseType.Ended;
-            GameManager.Instance.SaveMgr.RecordWave(Stage.Id, WaveIndex + 1);
+            GameManager.Instance.SaveMgr.RecordWave(StageNumber, WaveIndex + 1);
             Touch();
             Ended?.Invoke(false, 0);
         }

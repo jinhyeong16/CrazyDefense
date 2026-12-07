@@ -18,6 +18,9 @@ namespace Game.DataLoader
         [JsonProperty("FirstCooldown")] public float FirstCooldown { get; private set; }
         [JsonProperty("MoveSpeedJitterMinimum")] public float MoveSpeedJitterMinimum { get; private set; }
         [JsonProperty("MoveSpeedJitterMaximum")] public float MoveSpeedJitterMaximum { get; private set; }
+        [JsonProperty("ManaPerAttack")] public float ManaPerAttack { get; private set; }
+        [JsonProperty("SkillSplashRadius")] public float SkillSplashRadius { get; private set; }
+        [JsonProperty("SkillDefaultChance")] public float SkillDefaultChance { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

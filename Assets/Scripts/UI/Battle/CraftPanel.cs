@@ -9,26 +9,23 @@ using Game.UIFramework;
 
 namespace Game.UI
 {
+    // 신화 합성 화면. 위에 고른 신화의 재료와 소환 버튼, 아래에 신화 목록
     public class CraftPanel : BaseComponent
     {
-        [SerializeField] private GameObject _cardRoot;
+        [SerializeField] private RectTransform _cardRect;
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private IconTile[] _materialTileArray;
         [SerializeField] private Image _resultIcon;
-        [SerializeField] private Button _actionButton;
-        [SerializeField] private TextMeshProUGUI _actionText;
+        [SerializeField] private Button _summonButton;
         [SerializeField] private Transform _listRoot;
-        [SerializeField] private Sprite _unknownSprite;
 
         private List<CraftEntry> _entryList = new List<CraftEntry>(32);
         private List<IconTile> _tileList = new List<IconTile>(32);
         private HeroData _selectedHero;
-        private bool _isMerge;
         private int _signature;
 
-        public void Open(bool isMerge)
+        public void Open()
         {
-            _isMerge = isMerge;
             _selectedHero = null;
             _signature = 0;
             gameObject.SetActive(true);
@@ -44,14 +41,7 @@ namespace Game.UI
         public void Refresh()
         {
             var manager = BattleHelper.Manager;
-            if (_isMerge)
-            {
-                manager.BuildMergeList(_entryList);
-            }
-            else
-            {
-                manager.BuildCraftList(_entryList);
-            }
+            manager.BuildCraftList(_entryList);
 
             var selected = FindSelected();
             _selectedHero = selected?.Hero;
@@ -68,6 +58,7 @@ namespace Game.UI
                 var entry = _entryList[i];
                 var tile = IconTile.Auto.CreateForUI(_listRoot);
                 tile.SetHero(entry.Hero);
+                tile.SetName(Localization.GetString(LocalKey.Battle_Progress, Mathf.FloorToInt(GetProgress(entry) * 100f)));
                 tile.SetState(entry.IsReady, entry == selected, false);
                 tile.Clicked += HandleTileClicked;
                 _tileList.Add(tile);
@@ -77,27 +68,16 @@ namespace Game.UI
 
         public void Execute()
         {
-            if (_selectedHero == null)
-            {
-                return;
-            }
-            if (_isMerge)
-            {
-                BattleHelper.Manager.Merge(_selectedHero);
-            }
-            else
-            {
-                BattleHelper.Manager.Craft(_selectedHero);
-            }
-            Refresh();
+            HandleSummonClicked();
         }
 
         protected override void Awake()
         {
             base.Awake();
-            _actionButton.onClick.AddListener(Execute);
+            _summonButton.onClick.AddListener(HandleSummonClicked);
         }
 
+        // 고른 것이 없으면 첫 항목을 보여 준다
         private CraftEntry FindSelected()
         {
             for(int i = 0; i < _entryList.Count; ++i)
@@ -113,7 +93,6 @@ namespace Game.UI
         private int GetSignature(bool canAct)
         {
             var hash = canAct ? 17 : 31;
-            hash = hash * 31 + (_isMerge ? 1 : 2);
             hash = hash * 31 + (_selectedHero == null ? 0 : _selectedHero.Id);
             for(int i = 0; i < _entryList.Count; ++i)
             {
@@ -130,19 +109,17 @@ namespace Game.UI
 
         private void ShowCard(CraftEntry entry, bool canAct)
         {
-            _cardRoot.SetActive(entry != null);
+            _cardRect.gameObject.SetActive(entry != null);
             if (entry == null)
             {
                 return;
             }
 
-            var resultGradeId = HeroHelper.GetGrade(entry.Hero).MergeResultGradeId;
-            _nameText.text = _isMerge ? Localization.GetString(LocalKey.Battle_MergeName, entry.Hero.Name) : entry.Hero.Name;
-            _resultIcon.sprite = _isMerge ? _unknownSprite : BattleHelper.GetHeroSprite(entry.Hero);
-            _actionText.text = _isMerge
-                ? Localization.GetString(LocalKey.Battle_MergeRandom, GameRoot.Instance.GradeDataContainer.Get(resultGradeId).Name)
-                : Localization.GetString(LocalKey.Battle_Summon);
-            _actionButton.interactable = entry.IsReady && canAct;
+            _nameText.text = entry.Hero.Name;
+            _resultIcon.sprite = BattleHelper.GetHeroSprite(entry.Hero);
+            // 누를 수 있는 버튼은 노란색, 못 누르는 버튼은 회색
+            var isReady = entry.IsReady && canAct;
+            _summonButton.interactable = isReady;
 
             for(int i = 0; i < _materialTileArray.Length; ++i)
             {
@@ -162,6 +139,18 @@ namespace Game.UI
             }
         }
 
+        private static float GetProgress(CraftEntry entry)
+        {
+            var have = 0;
+            var need = 0;
+            for(int i = 0; i < entry.MaterialList.Count; ++i)
+            {
+                have += entry.MaterialList[i].HaveCount;
+                need += entry.MaterialList[i].NeedCount;
+            }
+            return need > 0 ? have / (float)need : 0f;
+        }
+
         private void ReleaseTiles()
         {
             for(int i = 0; i < _tileList.Count; ++i)
@@ -176,6 +165,15 @@ namespace Game.UI
         {
             _selectedHero = tile.Hero;
             Refresh();
+        }
+
+        private void HandleSummonClicked()
+        {
+            if (_selectedHero != null)
+            {
+                BattleHelper.Manager.Craft(_selectedHero);
+                Refresh();
+            }
         }
     }
 }

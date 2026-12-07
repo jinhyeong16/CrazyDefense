@@ -21,7 +21,7 @@ namespace Game
         Lobby_TabRelic,  // 유물
         Lobby_TabLocked,  // 잠금
         Lobby_QuickStart,  // 빠른 시작!
-        Lobby_BestWave,  // 최고 WAVE {0}
+        Lobby_BestWave,  // {0}-{1} · 최고 WAVE {2}
         Lobby_GreatHero,  // 대영웅
         Lobby_Reset,  // 초기화
         Lobby_ResetTitle,  // 계정 초기화
@@ -90,19 +90,28 @@ namespace Game
         Battle_Damage,  // -{0}
         Reward_Title,  // 라운드 보상
         Reward_Miss,  // 꽝
-        Result_ClearTitle,  // 스테이지 {0} 클리어!
+        Result_ClearTitle,  // {0}-{1} 클리어!
         Result_DefeatTitle,  // 패배
-        Result_DefeatDescription,  // 스테이지 {0} · WAVE {1}/{2}
+        Result_DefeatDescription,  // {0}-{1} · WAVE {2}/{3}
         Result_ToLobby,  // 편성 화면으로
         Setting_Title,  // 설정
         Setting_ToLobby,  // 로비로
         Loading_Progress,  // 로딩 중
+        Battle_SkipPrepare,  // 바로 시작
+        Battle_Progress,  // 진행률 {0}%
+        Hero_AbilityTitle,  // 특수 능력
+        Hero_AbilityLevel,  // Lv.{0}
+        Hero_LevelValue,  // Lv.{0}/{1}
+        Hero_Upgrade,  // 업그레이드
+        Hero_MaxLevel,  // 최대 레벨
+        Result_Reward,  // 젬 {0}  골드 {1}  {2} 카드 {3}장  신화석 {4}개
+        Hero_TabBasic,  // 기본 능력
     }
 
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>
     public static partial class LocalKeys
     {
-        public const int Count = 85;
+        public const int Count = 94;
 
         /// <summary> 시트 키 이름. enum 에 없는 값이면 null </summary>
         public static string Name(LocalKey key)

@@ -10,6 +10,9 @@ namespace Game.DataLoader
         [JsonProperty("EnemyGradeCount")] public int EnemyGradeCount { get; private set; }
         [JsonProperty("BossEnemyId")] public int BossEnemyId { get; private set; }
         [JsonProperty("ClearGem")] public int ClearGem { get; private set; }
+        [JsonProperty("ClearGold")] public int ClearGold { get; private set; }
+        [JsonProperty("ClearCard")] public int ClearCard { get; private set; }
+        [JsonProperty("ClearMythicStone")] public int ClearMythicStone { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

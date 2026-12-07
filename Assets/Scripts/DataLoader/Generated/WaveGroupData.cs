@@ -10,7 +10,7 @@ namespace Game.DataLoader
         [JsonProperty("EnemyId")] public int EnemyId { get; private set; }
         [JsonProperty("Count")] public int Count { get; private set; }
         [JsonProperty("SpawnInterval")] public float SpawnInterval { get; private set; }
-        [JsonProperty("RestSeconds")] public float RestSeconds { get; private set; }
+        [JsonProperty("StartSeconds")] public float StartSeconds { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

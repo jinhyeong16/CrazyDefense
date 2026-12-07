@@ -42,6 +42,7 @@ namespace Game.UI
                 _window.BenchDragEnded += HandleBenchDragEnded;
                 _window.TrashClicked += HandleTrashClicked;
                 _window.SellClicked += HandleSellClicked;
+                _window.MergeClicked += HandleMergeClicked;
                 _window.SettingClicked += HandleSettingClicked;
                 _window.WorldShakeRequested += HandleWorldShakeRequested;
             }
@@ -99,8 +100,14 @@ namespace Game.UI
             _world.Tick(deltaTime);
 
             var canSell = _selectedUnit != null && _selectedUnit.IsMythic == false && _isDragging == false;
-            var sellPosition = canSell ? _world.ToWorld(_selectedUnit.X, _selectedUnit.Y - _selectedUnit.Radius * 2d) : Vector3.zero;
-            _window.SetSelection(_selectedBenchIndex, canSell, sellPosition);
+            var sellPosition = Vector3.zero;
+            if (canSell)
+            {
+                _manager.GetButtonAnchor(_selectedUnit, out var anchorX, out var anchorY);
+                sellPosition = _world.ToWorld(anchorX, anchorY);
+            }
+            var canMerge = canSell && _manager.HasMerge(_selectedUnit.Hero);
+            _window.SetSelection(_selectedBenchIndex, canSell, sellPosition, canMerge, canMerge && _manager.CanMerge(_selectedUnit.Hero));
         }
 
         protected override void AddWindows()
@@ -175,7 +182,7 @@ namespace Game.UI
             _isGreatHeroSelected = false;
             if (_selectedBenchIndex >= 0)
             {
-                _manager.DeployBench(_selectedBenchIndex, _manager.FindNearestCell(point.x, point.y, true));
+                _manager.DeployBench(_selectedBenchIndex, _manager.FindNearestCell(point.x, point.y, true, _manager.BenchList[_selectedBenchIndex].Hero));
                 return;
             }
             _selectedUnit = null;
@@ -244,14 +251,14 @@ namespace Game.UI
         {
             var point = GetLogicPoint(eventData);
             _isBenchDragging = true;
-            _hotCellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true) : -1;
+            _hotCellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true, _manager.BenchList[benchIndex].Hero) : -1;
             _window.ShowDragGhost(BattleHelper.GetHeroSprite(_manager.BenchList[benchIndex].Hero), eventData);
         }
 
         private void HandleBenchDragEnded(int benchIndex, PointerEventData eventData)
         {
             var point = GetLogicPoint(eventData);
-            var cellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true) : -1;
+            var cellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true, _manager.BenchList[benchIndex].Hero) : -1;
             _isBenchDragging = false;
             _hotCellIndex = -1;
             _window.HideDragGhost();
@@ -277,9 +284,17 @@ namespace Game.UI
             }
         }
 
+        private void HandleMergeClicked()
+        {
+            if (_selectedUnit != null)
+            {
+                _manager.Merge(_selectedUnit.Hero);
+            }
+        }
+
         private void HandleSettingClicked()
         {
-            GetWindow(MessagePopup.Key).Open(Localization.GetString(LocalKey.Setting_Title), string.Empty, false,
+            GetWindow(MessagePopup.Key).Open(Localization.GetString(LocalKey.Setting_Title), string.Empty,
                 Localization.GetString(LocalKey.Common_Close), null, Localization.GetString(LocalKey.Setting_ToLobby), LeaveBattle);
         }
 
@@ -326,16 +341,16 @@ namespace Game.UI
             ClearSelection();
             if (isClear)
             {
-                Tween.Delay(ClearResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id), gem.ToString(), true)).SetLink(this);
+                Tween.Delay(ClearResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id, _manager.ChapterStage), _manager.RewardText, MessagePopup.RibbonClear)).SetLink(this);
                 return;
             }
             Tween.Delay(DefeatResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_DefeatTitle),
-                Localization.GetString(LocalKey.Result_DefeatDescription, _manager.Stage.Id, _manager.WaveIndex + 1, _manager.WaveCount), false)).SetLink(this);
+                Localization.GetString(LocalKey.Result_DefeatDescription, _manager.Stage.Id, _manager.ChapterStage, _manager.WaveIndex + 1, _manager.WaveCount), MessagePopup.RibbonDefeat)).SetLink(this);
         }
 
-        private void ShowResult(string title, string description, bool showGem)
+        private void ShowResult(string title, string description, string ribbon)
         {
-            GetWindow(MessagePopup.Key).Open(title, description, showGem, Localization.GetString(LocalKey.Result_ToLobby), LeaveBattle, null, null);
+            GetWindow(MessagePopup.Key).Open(title, description, Localization.GetString(LocalKey.Result_ToLobby), LeaveBattle, null, null, ribbon);
         }
     }
 }

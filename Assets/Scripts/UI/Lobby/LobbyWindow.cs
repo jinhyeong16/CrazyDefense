@@ -23,9 +23,9 @@ namespace Game.UI
         public static readonly WindowKey<LobbyWindow> Key = new WindowKey<LobbyWindow>("UI/Windows/LobbyWindow");
 
         [SerializeField] private TextMeshProUGUI _gemText;
+        [SerializeField] private TextMeshProUGUI _goldText;
         [Header("Lobby")]
         [SerializeField] private GameObject _lobbyBody;
-        [SerializeField] private Transform _stageRoot;
         [SerializeField] private Image _greatHeroIcon;
         [SerializeField] private TextMeshProUGUI _bestWaveText;
         [SerializeField] private Button _startButton;
@@ -42,7 +42,6 @@ namespace Game.UI
         [SerializeField] private Button[] _navigationButtonArray;
         [SerializeField] private GameObject[] _navigationOnMarkArray;
 
-        private List<StageItem> _stageItemList = new List<StageItem>(4);
         private List<IconTile> _heroTileList = new List<IconTile>(24);
         private LobbyTabType _tabType = LobbyTabType.Lobby;
         private int _stageId;
@@ -60,8 +59,8 @@ namespace Game.UI
         public void Refresh()
         {
             var save = GameManager.Instance.SaveMgr;
-            _stageId = Math.Min(Math.Max(_stageId, 1), save.OpenStageId);
             _gemText.text = save.Gem.ToString();
+            _goldText.text = save.Gold.ToString();
             _lobbyBody.SetActive(_tabType == LobbyTabType.Lobby);
             _heroBody.SetActive(_tabType == LobbyTabType.Hero);
             for(int i = 0; i < _navigationOnMarkArray.Length; ++i)
@@ -108,17 +107,9 @@ namespace Game.UI
 
         private void RefreshLobby(SaveManager save)
         {
-            var stageList = GameRoot.Instance.StageDataContainer.AllValueList;
-            for(int i = stageList.Count - 1; i >= 0; --i)
-            {
-                var stage = stageList[i];
-                var item = StageItem.Auto.CreateForUI(_stageRoot);
-                item.SetStage(stage, stage.Id <= save.OpenStageId, stage.Id == _stageId);
-                item.Clicked += HandleStageClicked;
-                _stageItemList.Add(item);
-            }
+            var stageCount = GameRoot.Instance.BattleConfigDataContainer.Data.ChapterStageCount;
             _greatHeroIcon.sprite = BattleHelper.GetGreatHeroSprite();
-            _bestWaveText.text = Localization.GetString(LocalKey.Lobby_BestWave, save.GetBestWave(_stageId));
+            _bestWaveText.text = Localization.GetString(LocalKey.Lobby_BestWave, (_stageId - 1) / stageCount + 1, (_stageId - 1) % stageCount + 1, save.GetBestWave(_stageId));
         }
 
         private void RefreshHero()
@@ -127,10 +118,16 @@ namespace Game.UI
             _heroTabOnMark.SetActive(_isGreatHeroTab == false);
             if (_isGreatHeroTab)
             {
-                var tile = IconTile.Auto.CreateForUI(_heroGridRoot);
-                tile.SetGreatHero();
-                tile.Clicked += HandleHeroTileClicked;
-                _heroTileList.Add(tile);
+                var selected = GameRoot.Instance.GreatHero;
+                var greatHeroList = GameRoot.Instance.GreatHeroDataContainer.AllValueList;
+                for(int i = 0; i < greatHeroList.Count; ++i)
+                {
+                    var tile = IconTile.Auto.CreateForUI(_heroGridRoot);
+                    tile.SetGreatHero(greatHeroList[i]);
+                    tile.SetState(false, greatHeroList[i] == selected, false);
+                    tile.Clicked += HandleHeroTileClicked;
+                    _heroTileList.Add(tile);
+                }
                 _heroBanner.sprite = BattleHelper.GetGreatHeroSprite();
                 return;
             }
@@ -148,12 +145,6 @@ namespace Game.UI
 
         private void ReleaseItems()
         {
-            for(int i = 0; i < _stageItemList.Count; ++i)
-            {
-                _stageItemList[i].Clicked -= HandleStageClicked;
-                StageItem.Auto.Release(_stageItemList[i]);
-            }
-            _stageItemList.Clear();
             for(int i = 0; i < _heroTileList.Count; ++i)
             {
                 _heroTileList[i].Clicked -= HandleHeroTileClicked;
@@ -165,12 +156,6 @@ namespace Game.UI
         private void HandleNavigationClicked(LobbyTabType tabType)
         {
             _tabType = tabType;
-            Refresh();
-        }
-
-        private void HandleStageClicked(StageItem item)
-        {
-            _stageId = item.Stage.Id;
             Refresh();
         }
 
@@ -188,8 +173,18 @@ namespace Game.UI
 
         private void HandleHeroTileClicked(IconTile tile)
         {
-            _heroBanner.sprite = tile.Hero != null ? BattleHelper.GetHeroSprite(tile.Hero) : BattleHelper.GetGreatHeroSprite();
-            HeroClicked?.Invoke(tile.Hero);
+            var hero = tile.Hero;
+            if (hero == null)
+            {
+                // 대영웅 카드는 누르면 그 대영웅으로 바뀐다. Refresh 가 띠와 선택 표시를 다시 그린다.
+                GameManager.Instance.SaveMgr.SelectGreatHero(tile.GreatHero.Id);
+                Refresh();
+            }
+            else
+            {
+                _heroBanner.sprite = BattleHelper.GetHeroSprite(hero);
+            }
+            HeroClicked?.Invoke(hero);
         }
 
         private void HandleStartClicked()

@@ -9,23 +9,24 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
-        public int AllyCount
+        // 한 칸에 같은 영웅만 MergeCount 명까지 선다. 자리는 칸 가운데 둘레에 삼각형으로 잡는다 (칸 반지름 비율)
+        private static readonly double[] SlotX = { 0d, -0.5d, 0.5d };
+        private static readonly double[] SlotY = { -0.45d, 0.3d, 0.3d };
+
+        public bool HasRoomFor(HeroData hero)
         {
-            get
-            {
-                var count = 0;
-                for(int i = 0; i < _unitList.Count; ++i)
-                {
-                    if (_unitList[i].IsEnemy == false && _unitList[i].IsDead == false)
-                    {
-                        ++count;
-                    }
-                }
-                return count;
-            }
+            return FindFreeCell(hero) >= 0;
         }
 
-        public bool HasFieldRoom => AllyCount < _cellList.Count;
+        public bool CanMerge(HeroData hero)
+        {
+            return HeroHelper.GetGrade(hero).MergeResultGradeId != 0 && GetHeroCount(hero) >= _heroConfig.MergeCount && CanAct;
+        }
+
+        public bool HasMerge(HeroData hero)
+        {
+            return HeroHelper.GetGrade(hero).MergeResultGradeId != 0;
+        }
 
         public BattleUnit FindAlly(double x, double y)
         {
@@ -53,13 +54,13 @@ namespace Game.Battle
             return Distance(GreatHeroX, GreatHeroY, x, y) < _config.GreatHeroPickRadius;
         }
 
-        public int FindNearestCell(double x, double y, bool onlyFree)
+        public int FindNearestCell(double x, double y, bool onlyFree, HeroData hero = null)
         {
             var best = -1;
             var bestDistance = double.MaxValue;
             for(int i = 0; i < _cellList.Count; ++i)
             {
-                if (onlyFree && FindCellUnit(i) != null)
+                if (onlyFree && CanPlace(i, hero) == false)
                 {
                     continue;
                 }
@@ -102,9 +103,9 @@ namespace Game.Battle
             }
             if (cellIndex < 0)
             {
-                cellIndex = FindFreeCell();
+                cellIndex = FindFreeCell(unit.Hero);
             }
-            if (HasFieldRoom == false || cellIndex < 0 || FindCellUnit(cellIndex) != null)
+            if (cellIndex < 0 || CanPlace(cellIndex, unit.Hero) == false)
             {
                 RaiseFloatText(_config.FrontLineX, FieldTop, Localization.GetString(LocalKey.Battle_FieldFull), FloatTextType.Warning);
                 return false;
@@ -146,12 +147,71 @@ namespace Game.Battle
             {
                 return;
             }
-            var other = FindCellUnit(cellIndex);
-            if (other != null && other != unit)
+            if (cellIndex == unit.CellIndex)
             {
-                other.CellIndex = unit.CellIndex;
+                return;
             }
-            unit.CellIndex = cellIndex;
+            // 한 칸에 선 같은 영웅은 함께 움직인다. 같은 영웅 칸은 남은 자리만큼, 다른 영웅 칸은 통째로 맞바꾼다
+            var oldCell = unit.CellIndex;
+            var moveList = new List<BattleUnit>(_heroConfig.MergeCount);
+            var otherList = new List<BattleUnit>(_heroConfig.MergeCount);
+            CollectCellUnits(oldCell, moveList);
+            CollectCellUnits(cellIndex, otherList);
+            if (otherList.Count > 0 && otherList[0].Hero != unit.Hero)
+            {
+                for(int i = 0; i < otherList.Count; ++i)
+                {
+                    otherList[i].CellIndex = -1;
+                }
+                for(int i = 0; i < moveList.Count; ++i)
+                {
+                    moveList[i].CellIndex = -1;
+                }
+                for(int i = 0; i < otherList.Count; ++i)
+                {
+                    SetCell(otherList[i], oldCell);
+                }
+                for(int i = 0; i < moveList.Count; ++i)
+                {
+                    SetCell(moveList[i], cellIndex);
+                }
+                return;
+            }
+
+            var room = _heroConfig.MergeCount - otherList.Count;
+            for(int i = 0; i < moveList.Count && room > 0; ++i, --room)
+            {
+                moveList[i].CellIndex = -1;
+                SetCell(moveList[i], cellIndex);
+            }
+        }
+
+        // 판매·합성 버튼이 설 자리: 칸 가운데 위, 꼭대기 병사 머리 위. 버튼이 병사를 가리면 끌기가 버튼에 걸린다
+        public void GetButtonAnchor(BattleUnit unit, out double x, out double y)
+        {
+            var top = unit.Y;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var other = _unitList[i];
+                if (other.IsEnemy == false && other.IsDead == false && other.CellIndex == unit.CellIndex)
+                {
+                    top = Math.Min(top, other.Y);
+                }
+            }
+            x = unit.CellIndex >= 0 ? _cellList[unit.CellIndex].X : unit.X;
+            y = top - unit.Radius * 2.8d;
+        }
+
+        private void CollectCellUnits(int cellIndex, List<BattleUnit> list)
+        {
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var unit = _unitList[i];
+                if (unit.IsEnemy == false && unit.IsDead == false && unit.CellIndex == cellIndex)
+                {
+                    list.Add(unit);
+                }
+            }
         }
 
         public bool ReturnToBench(BattleUnit unit)
@@ -190,24 +250,6 @@ namespace Game.Battle
             entryList.Sort(CompareCraft);
         }
 
-        public void BuildMergeList(List<CraftEntry> entryList)
-        {
-            entryList.Clear();
-            var heroList = GameRoot.Instance.HeroDataContainer.RouletteHeroList;
-            for(int i = 0; i < heroList.Count; ++i)
-            {
-                var hero = heroList[i];
-                var count = GetHeroCount(hero);
-                if (HeroHelper.GetGrade(hero).MergeResultGradeId == 0 || count < _heroConfig.MergeCount)
-                {
-                    continue;
-                }
-                var entry = new CraftEntry { Hero = hero, IsMerge = true, IsReady = true };
-                entry.MaterialList.Add(new CraftMaterialEntry { Hero = hero, HaveCount = _heroConfig.MergeCount, NeedCount = _heroConfig.MergeCount });
-                entryList.Add(entry);
-            }
-        }
-
         public bool Craft(HeroData mythic)
         {
             var entry = BuildCraftEntry(mythic);
@@ -217,7 +259,7 @@ namespace Game.Battle
             }
 
             var toBench = Array.IndexOf(_benchArray, null) >= 0;
-            var isFieldFirst = toBench == false && HasFieldRoom == false;
+            var isFieldFirst = toBench == false && HasRoomFor(mythic) == false;
             for(int i = 0; i < entry.MaterialList.Count; ++i)
             {
                 Consume(entry.MaterialList[i].Hero, entry.MaterialList[i].NeedCount, isFieldFirst);
@@ -225,9 +267,18 @@ namespace Game.Battle
             RemoveDeadUnits();
 
             var unit = CreateAlly(mythic);
-            if (toBench || PutField(unit, FindFreeCell()) == false)
+            if (toBench || PutField(unit, FindFreeCell(mythic)) == false)
             {
-                _benchArray[Array.IndexOf(_benchArray, null)] = unit;
+                var benchIndex = Array.IndexOf(_benchArray, null);
+                if (benchIndex < 0)
+                {
+                    // 재료가 한 칸에 모여 있어 칸이 안 비면 자리가 없다. 보상으로 갈음한다
+                    Coin += _config.MythicOverflowCoin;
+                }
+                else
+                {
+                    _benchArray[benchIndex] = unit;
+                }
             }
             BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_MythicBorn), mythic.Name);
             Touch();
@@ -237,7 +288,7 @@ namespace Game.Battle
         public bool Merge(HeroData hero)
         {
             var grade = HeroHelper.GetGrade(hero);
-            if (grade.MergeResultGradeId == 0 || GetHeroCount(hero) < _heroConfig.MergeCount || CanAct == false)
+            if (CanMerge(hero) == false)
             {
                 return false;
             }
@@ -317,7 +368,7 @@ namespace Game.Battle
                 return null;
             }
 
-            entry.IsReady &= Array.IndexOf(_benchArray, null) >= 0 || HasFieldRoom || hasFieldMaterial;
+            entry.IsReady &= Array.IndexOf(_benchArray, null) >= 0 || HasRoomFor(mythic) || hasFieldMaterial;
             return entry;
         }
 
@@ -384,16 +435,79 @@ namespace Game.Battle
             return null;
         }
 
-        private int FindFreeCell()
+        private int GetCellCount(int cellIndex)
+        {
+            var count = 0;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var unit = _unitList[i];
+                if (unit.IsEnemy == false && unit.IsDead == false && unit.CellIndex == cellIndex)
+                {
+                    ++count;
+                }
+            }
+            return count;
+        }
+
+        // 빈 칸이거나, 같은 영웅만 서 있고 자리가 남은 칸이면 둘 수 있다
+        private bool CanPlace(int cellIndex, HeroData hero)
+        {
+            var first = FindCellUnit(cellIndex);
+            return first == null || (hero != null && first.Hero == hero && GetCellCount(cellIndex) < _heroConfig.MergeCount);
+        }
+
+        // 같은 영웅이 선 칸의 남은 자리를 먼저 채우고, 없으면 빈 칸. 근거리는 앞줄, 원거리와 힐러는 뒷줄 칸부터
+        private int FindFreeCell(HeroData hero)
         {
             for(int i = 0; i < _cellList.Count; ++i)
             {
-                if (FindCellUnit(i) == null)
+                var first = FindCellUnit(i);
+                if (first != null && CanPlace(i, hero))
                 {
                     return i;
                 }
             }
+            var isBack = hero.AttackType != AttackType.Melee;
+            for(int i = 0; i < _cellList.Count; ++i)
+            {
+                var index = isBack ? _cellList.Count - 1 - i : i;
+                if (FindCellUnit(index) == null)
+                {
+                    return index;
+                }
+            }
             return -1;
+        }
+
+        private void SetCell(BattleUnit unit, int cellIndex)
+        {
+            unit.CellIndex = cellIndex;
+            var slot = 0;
+            while (slot < SlotX.Length - 1 && IsSlotUsed(unit, cellIndex, slot))
+            {
+                ++slot;
+            }
+            unit.SlotIndex = slot;
+        }
+
+        private bool IsSlotUsed(BattleUnit self, int cellIndex, int slot)
+        {
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var unit = _unitList[i];
+                if (unit != self && unit.IsEnemy == false && unit.IsDead == false && unit.CellIndex == cellIndex && unit.SlotIndex == slot)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void GetHome(BattleUnit unit, out double x, out double y)
+        {
+            var cell = _cellList[unit.CellIndex];
+            x = cell.X + SlotX[unit.SlotIndex] * cell.Radius * 0.5d;
+            y = cell.Y + SlotY[unit.SlotIndex] * cell.Radius * 0.5d;
         }
 
         private bool PutField(BattleUnit unit, int cellIndex)
@@ -402,9 +516,8 @@ namespace Game.Battle
             {
                 return false;
             }
-            unit.CellIndex = cellIndex;
-            unit.X = _cellList[cellIndex].X;
-            unit.Y = _cellList[cellIndex].Y;
+            SetCell(unit, cellIndex);
+            GetHome(unit, out unit.X, out unit.Y);
             _unitList.Add(unit);
             UnitSpawned?.Invoke(unit);
             Touch();
@@ -419,14 +532,27 @@ namespace Game.Battle
             {
                 speed += RandomUtil.Range((double)_heroConfig.MoveSpeedJitterMinimum, _heroConfig.MoveSpeedJitterMaximum);
             }
+            // 영웅 레벨이 해금 레벨에 닿은 스킬만 쓴다
+            var level = HeroHelper.GetLevel(hero);
+            var skillList = new List<SkillData>(4);
+            var allSkillList = GameRoot.Instance.SkillDataContainer.GetHeroList(hero.Id);
+            for(int i = 0; i < allSkillList.Count; ++i)
+            {
+                if (allSkillList[i].UnlockLevel <= level)
+                {
+                    skillList.Add(allSkillList[i]);
+                }
+            }
             return new BattleUnit
             {
                 Uid = ++_uidSeed,
                 Hero = hero,
+                SkillList = skillList,
+                SkillReadyAt = new double[skillList.Count],
                 Health = health,
                 MaxHealth = health,
                 Radius = HeroHelper.GetRadius(hero),
-                Range = hero.Range,
+                Range = hero.IsHealAround ? Math.Max(hero.Range, GetHealAroundRange()) : hero.Range,
                 MoveSpeed = speed,
                 AttackInterval = HeroHelper.GetAttackInterval(hero),
                 Cooldown = _heroConfig.FirstCooldown,
@@ -436,7 +562,7 @@ namespace Game.Battle
         private BattleUnit GainHero(HeroData hero)
         {
             var unit = CreateAlly(hero);
-            if (HasFieldRoom && PutField(unit, FindFreeCell()))
+            if (PutField(unit, FindFreeCell(hero)))
             {
                 return unit;
             }
@@ -463,7 +589,7 @@ namespace Game.Battle
             }
 
             var unit = CreateAlly(hero);
-            if (HasFieldRoom == false || PutField(unit, FindFreeCell()) == false)
+            if (PutField(unit, FindFreeCell(hero)) == false)
             {
                 var benchIndex = Array.IndexOf(_benchArray, null);
                 if (benchIndex < 0)

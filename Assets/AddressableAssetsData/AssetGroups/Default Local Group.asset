@@ -63,6 +63,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - game_data
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 772b1d889e0138e478c2d1bc60506c73
+    m_Address: HeroLevelData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78ff08e0793e8074aa353d75f093ebc7
     m_Address: RewardRouletteData
     m_ReadOnly: 0
@@ -83,6 +89,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 952fd274370690b4fa4d3d5e1b8a7215
     m_Address: GreatHeroData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a2c639be5d8e6c4d9f7043bc26b27cd
+    m_Address: HeroAbilityData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3fa2922c2503d542ab773a0071fe899
+    m_Address: SkillData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data

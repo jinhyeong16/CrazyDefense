@@ -45,12 +45,37 @@ namespace Game.Core
                 cancellationToken.ThrowIfCancellationRequested();
                 var key = locationList[i].PrimaryKey;
                 var path = Path.ChangeExtension(key.Substring(AddressRoot.Length), null);
-                if (_pathSpriteDict.ContainsKey(path))
+                var subStart = key.IndexOf('[');
+                var subName = subStart >= 0 ? key.Substring(subStart + 1).TrimEnd(']') : null;
+                var needPath = _pathSpriteDict.ContainsKey(path) == false;
+                var needName = subName != null && _pathSpriteDict.ContainsKey(subName) == false;
+                if (needPath == false && needName == false)
                 {
                     continue;
                 }
-                _pathSpriteDict.Add(path, await Addressables.LoadAssetAsync<Sprite>(locationList[i]).Task);
+                var sprite = await Addressables.LoadAssetAsync<Sprite>(locationList[i]).Task;
+                if (needPath)
+                {
+                    _pathSpriteDict.Add(path, sprite);
+                }
+                if (needName)
+                {
+                    _pathSpriteDict.Add(subName, sprite);
+                }
+                if (sprite.texture != null && sprite.name.EndsWith("_0"))
+                {
+                    var all = await Addressables.LoadAssetAsync<IList<Sprite>>(subStart >= 0 ? key.Substring(0, subStart) : key).Task;
+                    for (int s = 0; all != null && s < all.Count; ++s)
+                    {
+                        _pathSpriteDict.TryAdd(all[s].name, all[s]);
+                    }
+                }
             }
+        }
+
+        public bool TryGet(string path, out Sprite sprite)
+        {
+            return _pathSpriteDict.TryGetValue(path, out sprite);
         }
 
         public Sprite Get(string path)

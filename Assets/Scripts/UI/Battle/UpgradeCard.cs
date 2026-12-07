@@ -15,6 +15,7 @@ namespace Game.UI
 
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private TextMeshProUGUI _levelText;
+        [SerializeField] private Image _levelFill;
         [SerializeField] private TextMeshProUGUI _statText;
         [SerializeField] private Button _button;
         [SerializeField] private TextMeshProUGUI _costText;
@@ -50,6 +51,7 @@ namespace Game.UI
             _signature = signature;
 
             _levelText.text = Localization.GetString(LocalKey.Battle_UpgradeLevel, level, maxLevel);
+            _levelFill.fillAmount = maxLevel > 0 ? Mathf.Clamp01((float)level / maxLevel) : 0f;
             _statText.text = Upgrade != null
                 ? Localization.GetString(LocalKey.Battle_UpgradeStat, Mathf.RoundToInt(level * Upgrade.StatStep * 100f))
                 : BuildLuckText();

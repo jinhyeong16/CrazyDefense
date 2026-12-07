@@ -31,12 +31,14 @@ namespace Game.UI
             SetIcon(BattleHelper.GetHeroSprite(hero), HeroHelper.GetGradeColor(hero), hero.Name);
         }
 
-        public void SetGreatHero()
+        public GreatHeroData GreatHero { get; private set; }
+
+        public void SetGreatHero(GreatHeroData greatHero)
         {
-            var root = GameRoot.Instance;
             Hero = null;
-            SetIcon(BattleHelper.GetGreatHeroSprite(), HeroHelper.ParseColor(root.GradeDataContainer.Get(GradeType.Legendary).Color),
-                root.GreatHero.Name);
+            GreatHero = greatHero;
+            SetIcon(BattleHelper.GetSprite(greatHero.IconPath), HeroHelper.ParseColor(GameRoot.Instance.GradeDataContainer.Get(GradeType.Legendary).Color),
+                greatHero.Name);
         }
 
         public void SetIcon(Sprite sprite, Color frameColor, string name)

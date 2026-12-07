@@ -21,6 +21,8 @@ namespace Game.DataLoader
         [JsonProperty("MaterialHeroIdArray")] public int[] MaterialHeroIdArray { get; private set; }
         [JsonProperty("IconPath")] public string IconPath { get; private set; }
         [JsonProperty("AttackStyleType")] public AttackStyleType AttackStyleType { get; private set; }
+        [JsonProperty("Mana")] public float Mana { get; private set; }
+        [JsonProperty("UpAttack")] public float UpAttack { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

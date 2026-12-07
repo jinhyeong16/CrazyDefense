@@ -1,0 +1,632 @@
+[
+    {
+        "Id": 101,
+        "GradeType": "Normal",
+        "Level": 1,
+        "NeedCard": 5,
+        "NeedGold": 100,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 102,
+        "GradeType": "Normal",
+        "Level": 2,
+        "NeedCard": 10,
+        "NeedGold": 200,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 103,
+        "GradeType": "Normal",
+        "Level": 3,
+        "NeedCard": 20,
+        "NeedGold": 400,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 104,
+        "GradeType": "Normal",
+        "Level": 4,
+        "NeedCard": 40,
+        "NeedGold": 800,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 105,
+        "GradeType": "Normal",
+        "Level": 5,
+        "NeedCard": 80,
+        "NeedGold": 1600,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 106,
+        "GradeType": "Normal",
+        "Level": 6,
+        "NeedCard": 120,
+        "NeedGold": 2400,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 107,
+        "GradeType": "Normal",
+        "Level": 7,
+        "NeedCard": 160,
+        "NeedGold": 3200,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 108,
+        "GradeType": "Normal",
+        "Level": 8,
+        "NeedCard": 200,
+        "NeedGold": 4000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 109,
+        "GradeType": "Normal",
+        "Level": 9,
+        "NeedCard": 250,
+        "NeedGold": 5000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 110,
+        "GradeType": "Normal",
+        "Level": 10,
+        "NeedCard": 300,
+        "NeedGold": 6000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 111,
+        "GradeType": "Normal",
+        "Level": 11,
+        "NeedCard": 350,
+        "NeedGold": 7000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 112,
+        "GradeType": "Normal",
+        "Level": 12,
+        "NeedCard": 400,
+        "NeedGold": 8000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 113,
+        "GradeType": "Normal",
+        "Level": 13,
+        "NeedCard": 450,
+        "NeedGold": 9000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 114,
+        "GradeType": "Normal",
+        "Level": 14,
+        "NeedCard": 500,
+        "NeedGold": 10000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 201,
+        "GradeType": "Rare",
+        "Level": 1,
+        "NeedCard": 3,
+        "NeedGold": 150,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 202,
+        "GradeType": "Rare",
+        "Level": 2,
+        "NeedCard": 6,
+        "NeedGold": 300,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 203,
+        "GradeType": "Rare",
+        "Level": 3,
+        "NeedCard": 12,
+        "NeedGold": 600,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 204,
+        "GradeType": "Rare",
+        "Level": 4,
+        "NeedCard": 24,
+        "NeedGold": 1200,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 205,
+        "GradeType": "Rare",
+        "Level": 5,
+        "NeedCard": 48,
+        "NeedGold": 2400,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 206,
+        "GradeType": "Rare",
+        "Level": 6,
+        "NeedCard": 75,
+        "NeedGold": 3750,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 207,
+        "GradeType": "Rare",
+        "Level": 7,
+        "NeedCard": 100,
+        "NeedGold": 5000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 208,
+        "GradeType": "Rare",
+        "Level": 8,
+        "NeedCard": 130,
+        "NeedGold": 6500,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 209,
+        "GradeType": "Rare",
+        "Level": 9,
+        "NeedCard": 160,
+        "NeedGold": 8000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 210,
+        "GradeType": "Rare",
+        "Level": 10,
+        "NeedCard": 200,
+        "NeedGold": 10000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 211,
+        "GradeType": "Rare",
+        "Level": 11,
+        "NeedCard": 250,
+        "NeedGold": 12500,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 212,
+        "GradeType": "Rare",
+        "Level": 12,
+        "NeedCard": 300,
+        "NeedGold": 15000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 213,
+        "GradeType": "Rare",
+        "Level": 13,
+        "NeedCard": 350,
+        "NeedGold": 17500,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 214,
+        "GradeType": "Rare",
+        "Level": 14,
+        "NeedCard": 400,
+        "NeedGold": 20000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 301,
+        "GradeType": "Epic",
+        "Level": 1,
+        "NeedCard": 2,
+        "NeedGold": 200,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 302,
+        "GradeType": "Epic",
+        "Level": 2,
+        "NeedCard": 4,
+        "NeedGold": 400,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 303,
+        "GradeType": "Epic",
+        "Level": 3,
+        "NeedCard": 8,
+        "NeedGold": 800,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 304,
+        "GradeType": "Epic",
+        "Level": 4,
+        "NeedCard": 15,
+        "NeedGold": 1500,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 305,
+        "GradeType": "Epic",
+        "Level": 5,
+        "NeedCard": 30,
+        "NeedGold": 3000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 306,
+        "GradeType": "Epic",
+        "Level": 6,
+        "NeedCard": 50,
+        "NeedGold": 5000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 307,
+        "GradeType": "Epic",
+        "Level": 7,
+        "NeedCard": 70,
+        "NeedGold": 7000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 308,
+        "GradeType": "Epic",
+        "Level": 8,
+        "NeedCard": 90,
+        "NeedGold": 9000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 309,
+        "GradeType": "Epic",
+        "Level": 9,
+        "NeedCard": 120,
+        "NeedGold": 12000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 310,
+        "GradeType": "Epic",
+        "Level": 10,
+        "NeedCard": 150,
+        "NeedGold": 15000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 311,
+        "GradeType": "Epic",
+        "Level": 11,
+        "NeedCard": 180,
+        "NeedGold": 18000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 312,
+        "GradeType": "Epic",
+        "Level": 12,
+        "NeedCard": 220,
+        "NeedGold": 22000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 313,
+        "GradeType": "Epic",
+        "Level": 13,
+        "NeedCard": 260,
+        "NeedGold": 26000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 314,
+        "GradeType": "Epic",
+        "Level": 14,
+        "NeedCard": 300,
+        "NeedGold": 30000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 401,
+        "GradeType": "Legendary",
+        "Level": 1,
+        "NeedCard": 1,
+        "NeedGold": 200,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 402,
+        "GradeType": "Legendary",
+        "Level": 2,
+        "NeedCard": 2,
+        "NeedGold": 400,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 403,
+        "GradeType": "Legendary",
+        "Level": 3,
+        "NeedCard": 4,
+        "NeedGold": 800,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 404,
+        "GradeType": "Legendary",
+        "Level": 4,
+        "NeedCard": 8,
+        "NeedGold": 1600,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 405,
+        "GradeType": "Legendary",
+        "Level": 5,
+        "NeedCard": 15,
+        "NeedGold": 3000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 406,
+        "GradeType": "Legendary",
+        "Level": 6,
+        "NeedCard": 25,
+        "NeedGold": 5000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 407,
+        "GradeType": "Legendary",
+        "Level": 7,
+        "NeedCard": 40,
+        "NeedGold": 8000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 408,
+        "GradeType": "Legendary",
+        "Level": 8,
+        "NeedCard": 55,
+        "NeedGold": 11000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 409,
+        "GradeType": "Legendary",
+        "Level": 9,
+        "NeedCard": 70,
+        "NeedGold": 14000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 410,
+        "GradeType": "Legendary",
+        "Level": 10,
+        "NeedCard": 90,
+        "NeedGold": 18000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 411,
+        "GradeType": "Legendary",
+        "Level": 11,
+        "NeedCard": 110,
+        "NeedGold": 22000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 412,
+        "GradeType": "Legendary",
+        "Level": 12,
+        "NeedCard": 130,
+        "NeedGold": 26000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 413,
+        "GradeType": "Legendary",
+        "Level": 13,
+        "NeedCard": 160,
+        "NeedGold": 32000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 414,
+        "GradeType": "Legendary",
+        "Level": 14,
+        "NeedCard": 200,
+        "NeedGold": 40000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 501,
+        "GradeType": "Mythic",
+        "Level": 1,
+        "NeedCard": 5,
+        "NeedGold": 1000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 502,
+        "GradeType": "Mythic",
+        "Level": 2,
+        "NeedCard": 10,
+        "NeedGold": 2000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 503,
+        "GradeType": "Mythic",
+        "Level": 3,
+        "NeedCard": 20,
+        "NeedGold": 4000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 504,
+        "GradeType": "Mythic",
+        "Level": 4,
+        "NeedCard": 30,
+        "NeedGold": 6000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 505,
+        "GradeType": "Mythic",
+        "Level": 5,
+        "NeedCard": 50,
+        "NeedGold": 10000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 506,
+        "GradeType": "Mythic",
+        "Level": 6,
+        "NeedCard": 70,
+        "NeedGold": 14000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 507,
+        "GradeType": "Mythic",
+        "Level": 7,
+        "NeedCard": 100,
+        "NeedGold": 20000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 508,
+        "GradeType": "Mythic",
+        "Level": 8,
+        "NeedCard": 130,
+        "NeedGold": 26000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 509,
+        "GradeType": "Mythic",
+        "Level": 9,
+        "NeedCard": 170,
+        "NeedGold": 34000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 510,
+        "GradeType": "Mythic",
+        "Level": 10,
+        "NeedCard": 210,
+        "NeedGold": 42000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 511,
+        "GradeType": "Mythic",
+        "Level": 11,
+        "NeedCard": 260,
+        "NeedGold": 52000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 512,
+        "GradeType": "Mythic",
+        "Level": 12,
+        "NeedCard": 310,
+        "NeedGold": 62000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 513,
+        "GradeType": "Mythic",
+        "Level": 13,
+        "NeedCard": 360,
+        "NeedGold": 72000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 514,
+        "GradeType": "Mythic",
+        "Level": 14,
+        "NeedCard": 430,
+        "NeedGold": 86000,
+        "FilePath": "Hero/HeroLevelData",
+        "FolderPath": "Hero"
+    }
+]

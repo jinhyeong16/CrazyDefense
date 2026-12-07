@@ -54,7 +54,7 @@ namespace Game.UI
         private void HandleResetClicked()
         {
             GetWindow(MessagePopup.Key).Open(Localization.GetString(LocalKey.Lobby_ResetTitle), Localization.GetString(LocalKey.Lobby_ResetDescription),
-                false, Localization.GetString(LocalKey.Lobby_ResetConfirm), HandleResetConfirmed, Localization.GetString(LocalKey.Common_Cancel), null);
+                Localization.GetString(LocalKey.Lobby_ResetConfirm), HandleResetConfirmed, Localization.GetString(LocalKey.Common_Cancel), null);
         }
 
         private void HandleResetConfirmed()

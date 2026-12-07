@@ -16,6 +16,8 @@ namespace Game.UI
         public const string WorldExplosion = "World/Effect/fx_explosion";
         public const string WorldSummon = "World/Effect/fx_summon";
         public const string UIWin = "UI/Effect/fx_win";
+        public const string UISlotWin = "UI/Effect/fx_slot_win";
+        public const string UILineFlash = "UI/Effect/fx_line_flash";
         public const string UISummon = "UI/Effect/fx_summon";
         public const string UITrail = "UI/Effect/fx_trail";
         public const string UIConfetti = "UI/Effect/fx_confetti";
@@ -51,13 +53,14 @@ namespace Game.UI
             effect.Follow(follow);
         }
 
-        public static void PlayUI(string path, Transform parent, Vector3 worldPosition, float size)
+        public static FlipbookEffect PlayUI(string path, Transform parent, Vector3 worldPosition, float size)
         {
             var effect = PrefabLoader.Get<FlipbookEffect>(path);
             effect.CachedTransform.SetParent(parent, false);
             effect.CachedTransform.position = new Vector3(worldPosition.x, worldPosition.y, parent.position.z);
             effect.gameObject.SetActive(true);
             effect.Play(size);
+            return effect;
         }
     }
 }

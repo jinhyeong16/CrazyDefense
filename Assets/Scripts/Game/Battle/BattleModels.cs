@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.DataLoader;
 
@@ -40,7 +41,7 @@ namespace Game.Battle
     public struct BattleSpawn
     {
         public EnemyData Enemy;
-        public double Gap;
+        public double Time;
     }
 
     public struct CraftMaterialEntry
@@ -53,7 +54,6 @@ namespace Game.Battle
     public class CraftEntry
     {
         public HeroData Hero;
-        public bool IsMerge;
         public bool IsReady;
         public List<CraftMaterialEntry> MaterialList = new List<CraftMaterialEntry>(4);
     }
@@ -84,10 +84,22 @@ namespace Game.Battle
         public ProjectileData HitProjectile;
         public AttackStyleData HitStyle;
         public int CellIndex = -1;
+        public int SlotIndex;
+        public double Mana;
+        public double StunSeconds;
+        public double SlowSeconds;
+        public double SlowRate;
+        public double PassiveSlow;
+        public double BuffDamage;
+        public double BuffSpeed;
+        public double BuffSeconds;
+        public IReadOnlyList<SkillData> SkillList;
+        public double[] SkillReadyAt;
         public int Coin;
         public bool IsDead;
         public bool IsMoving;
 
+        public double CurrentMoveSpeed => MoveSpeed * (1d - Math.Max(PassiveSlow, SlowSeconds > 0d ? SlowRate : 0d));
         public bool IsEnemy => Enemy != null;
         public bool IsMythic => Hero != null && Hero.GradeType == GradeType.Mythic;
         public bool IsBoss => Enemy != null && Enemy.EnemyType == EnemyType.Boss;
@@ -101,7 +113,7 @@ namespace Game.Battle
         public BattleUnit Target;
         public bool IsEnemy;
         public bool IsMythic;
-        public bool TargetsGreatHero;
+        public bool TargetsStone;
         public bool IsDone;
         public double X;
         public double Y;

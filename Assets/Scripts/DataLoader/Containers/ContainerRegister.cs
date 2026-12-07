@@ -16,6 +16,9 @@ namespace Game.DataLoader
             manager.Register(new RewardRouletteDataContainer());
             manager.Register(new RouletteConfigDataContainer());
             manager.Register(new RouletteLineDataContainer());
+            manager.Register(new SkillDataContainer());
+            manager.Register(new HeroAbilityDataContainer());
+            manager.Register(new HeroLevelDataContainer());
             manager.Register(new StageDataContainer());
             manager.Register(new UpgradeDataContainer());
             manager.Register(new WaveDataContainer());

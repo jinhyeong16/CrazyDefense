@@ -11,8 +11,15 @@ namespace Game.Core
         public EnemyDataContainer EnemyDataContainer => GetContainer<EnemyDataContainer>();
         public GradeDataContainer GradeDataContainer => GetContainer<GradeDataContainer>();
         public GreatHeroDataContainer GreatHeroDataContainer => GetContainer<GreatHeroDataContainer>();
-        // 싸우는 대영웅은 하나다. 누구인지는 BattleConfigData 가 정한다.
-        public GreatHeroData GreatHero => GreatHeroDataContainer.Get(BattleConfigDataContainer.Data.GreatHeroId);
+        // 싸우는 대영웅은 하나다. 플레이어가 고른 것, 고른 적 없으면 BattleConfigData 의 기본값.
+        public GreatHeroData GreatHero
+        {
+            get
+            {
+                var savedId = GameManager.Instance.SaveMgr.GreatHeroId;
+                return GreatHeroDataContainer.Get(GreatHeroDataContainer.ContainsKey(savedId) ? savedId : BattleConfigDataContainer.Data.GreatHeroId);
+            }
+        }
         public HeroConfigDataContainer HeroConfigDataContainer => GetContainer<HeroConfigDataContainer>();
         public HeroDataContainer HeroDataContainer => GetContainer<HeroDataContainer>();
         public ProjectileDataContainer ProjectileDataContainer => GetContainer<ProjectileDataContainer>();
@@ -20,6 +27,9 @@ namespace Game.Core
         public RewardRouletteDataContainer RewardRouletteDataContainer => GetContainer<RewardRouletteDataContainer>();
         public RouletteConfigDataContainer RouletteConfigDataContainer => GetContainer<RouletteConfigDataContainer>();
         public RouletteLineDataContainer RouletteLineDataContainer => GetContainer<RouletteLineDataContainer>();
+        public SkillDataContainer SkillDataContainer => GetContainer<SkillDataContainer>();
+        public HeroAbilityDataContainer HeroAbilityDataContainer => GetContainer<HeroAbilityDataContainer>();
+        public HeroLevelDataContainer HeroLevelDataContainer => GetContainer<HeroLevelDataContainer>();
         public StageDataContainer StageDataContainer => GetContainer<StageDataContainer>();
         public UpgradeDataContainer UpgradeDataContainer => GetContainer<UpgradeDataContainer>();
         public WaveDataContainer WaveDataContainer => GetContainer<WaveDataContainer>();

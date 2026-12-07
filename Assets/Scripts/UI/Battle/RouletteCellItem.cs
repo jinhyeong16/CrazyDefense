@@ -13,6 +13,8 @@ namespace Game.UI
         [SerializeField] private GameObject _winMark;
         [SerializeField] private GameObject _hotMark;
         [SerializeField] private CanvasGroup _group;
+        [SerializeField] private Color _idleColor = new Color(0.6f, 0.6f, 0.66f, 1f);
+        [SerializeField] private Color _litColor = Color.white;
         [SerializeField] private float _loseAlpha = 0.4f;
         [SerializeField] private float _popScale = 0.8f;
         [SerializeField] private float _winScale = 1.05f;
@@ -27,6 +29,7 @@ namespace Game.UI
         public void SetSymbol(Sprite sprite)
         {
             _icon.sprite = sprite;
+            _icon.color = _idleColor;
         }
 
         public void SetBlur(bool isBlur)
@@ -46,6 +49,7 @@ namespace Game.UI
             RectTransform.localScale = Vector3.one;
             _winMark.SetActive(isWin);
             _hotMark.SetActive(isHot);
+            _icon.color = isWin || isHot ? _litColor : _idleColor;
             _group.alpha = isLose ? _loseAlpha : 1f;
             if (isWin)
             {

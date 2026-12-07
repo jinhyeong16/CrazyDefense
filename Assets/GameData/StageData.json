@@ -5,6 +5,9 @@
         "EnemyGradeCount": 3,
         "BossEnemyId": 8,
         "ClearGem": 100,
+        "ClearGold": 1000,
+        "ClearCard": 10,
+        "ClearMythicStone": 5,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     },
@@ -14,6 +17,9 @@
         "EnemyGradeCount": 4,
         "BossEnemyId": 9,
         "ClearGem": 200,
+        "ClearGold": 2000,
+        "ClearCard": 15,
+        "ClearMythicStone": 10,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     },
@@ -23,6 +29,9 @@
         "EnemyGradeCount": 5,
         "BossEnemyId": 10,
         "ClearGem": 300,
+        "ClearGold": 3000,
+        "ClearCard": 20,
+        "ClearMythicStone": 15,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     }
