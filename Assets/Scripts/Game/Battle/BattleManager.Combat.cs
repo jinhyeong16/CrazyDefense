@@ -322,9 +322,7 @@ namespace Game.Battle
         private void Engage(BattleUnit unit, BattleUnit target, double targetX, double targetY, double targetRadius, bool isStone, bool canAttack, double dt)
         {
             var distance = Distance(unit.X, unit.Y, targetX, targetY);
-            // shortcut: 영웅이 못 닿는 먼 거리에서 쏘는 악마를 막으려고 악마 사거리를 영웅 최대 사거리로 자른다, 표에서 악마 사거리를 맞추면 지운다
-            var range = unit.IsEnemy ? Math.Min(unit.Range, _enemyRangeCap) : unit.Range;
-            if (distance > range + targetRadius + unit.Radius * _config.ReachRadiusRate)
+            if (distance > unit.Range + targetRadius + unit.Radius * _config.ReachRadiusRate)
             {
                 unit.X += (targetX - unit.X) / distance * unit.CurrentMoveSpeed * dt;
                 unit.Y += (targetY - unit.Y) / distance * unit.CurrentMoveSpeed * dt;
@@ -348,8 +346,6 @@ namespace Game.Battle
             TriggerSkills(unit, target);
         }
 
-        private const double RepositionSpeedRate = 4d;
-
         private void ReturnToCell(BattleUnit unit, double dt)
         {
             GetHome(unit, out var homeX, out var homeY);
@@ -360,7 +356,7 @@ namespace Game.Battle
                 return;
             }
             // 칸으로 돌아갈 때는 답답하지 않게 빨리 걷는다
-            var step = Math.Min(distance, unit.CurrentMoveSpeed * RepositionSpeedRate * dt);
+            var step = Math.Min(distance, unit.CurrentMoveSpeed * _config.RepositionSpeedRate * dt);
             unit.X += (homeX - unit.X) / distance * step;
             unit.Y += (homeY - unit.Y) / distance * step;
             unit.IsMoving = true;

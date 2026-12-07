@@ -33,8 +33,6 @@ namespace Game.World
         [SerializeField] private Color _cellHotColor = Color.yellow;
         [SerializeField] private float _greatHeroIconSize = 40f;
         [SerializeField] private float _stoneIconRate = 2f;
-        [SerializeField] private float _viewZoom = 0.75f;
-        [SerializeField] private float _viewDown = 0.05f;
         [SerializeField] private float _selectRingMargin = 5f;
         [SerializeField] private int _arrowSortingOrder = 500;
         [SerializeField] private float _arrowWidth = 3.5f;
@@ -83,9 +81,9 @@ namespace Game.World
             var height = (_cornerArray[1].y - _cornerArray[0].y) / scale;
 
             // 사방에서 오는 악마가 보이도록 전장 가운데를 기준으로 _viewZoom 만큼 물러난다
-            _fieldOrigin = new Vector3(_cornerArray[1].x, _cornerArray[1].y, 0f) + new Vector3(config.FieldWidth, -height, 0f) * (scale * (1f - _viewZoom) / 2f);
-            _fieldOrigin.y -= height * scale * _viewDown;
-            scale *= _viewZoom;
+            _fieldOrigin = new Vector3(_cornerArray[1].x, _cornerArray[1].y, 0f) + new Vector3(config.FieldWidth, -height, 0f) * (scale * (1f - config.ViewZoom) / 2f);
+            _fieldOrigin.y -= height * scale * config.ViewDownRate;
+            scale *= config.ViewZoom;
             _shake = 0f;
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
@@ -135,6 +133,11 @@ namespace Game.World
             _coreCell.gameObject.SetActive(true);
             _coreCell.Place(_manager.CoreCell);
             _coreCell.SetColor(_cellUsedColor);
+            // 시작 영웅은 StartBattle 안에서 이미 놓였으므로 구독 전에 생긴 유닛의 모습을 여기서 만든다
+            for(int i = 0; i < _manager.UnitList.Count; ++i)
+            {
+                HandleUnitSpawned(_manager.UnitList[i]);
+            }
             SetSelection(null, false, -1);
         }
 

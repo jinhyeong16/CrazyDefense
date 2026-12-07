@@ -41,9 +41,7 @@ namespace Game.Battle
         private Dictionary<(int, int), int> _craftCountDict = new Dictionary<(int, int), int>(128);
         private int[] _cellOrder;
         private List<SummonEntry> _summonList = new List<SummonEntry>(16);
-        private List<FieldCell> _cellList = new List<FieldCell>(16);
-        private double _enemyRangeCap;
-        private List<HeroData> _heroWorkList = new List<HeroData>(32);
+        private List<FieldCell> _cellList = new List<FieldCell>(16);        private List<HeroData> _heroWorkList = new List<HeroData>(32);
         private Dictionary<int, int> _upgradeIdLevelDict = new Dictionary<int, int>(4);
         private BattleUnit[] _benchArray;
         private SpinOutcome _spinOutcome = new SpinOutcome();
@@ -108,8 +106,6 @@ namespace Game.Battle
         public IReadOnlyList<FieldCell> CellList => _cellList;
         public int[,] Grid => _grid;
         public int ChapterStage => (StageNumber - 1) % _config.ChapterStageCount + 1;
-        public const int FieldCellCount = 14;
-
         public int WaveCount => Stage.WaveCount;
         public double WaveLength => _spawn.WaveSeconds;
         public double FieldWidth => _config.FieldWidth;
@@ -157,12 +153,10 @@ namespace Game.Battle
             BuildCells();
 
             _heroWeightTotal = 0d;
-            _enemyRangeCap = 0d;
             var heroList = root.HeroDataContainer.RouletteHeroList;
             for(int i = 0; i < heroList.Count; ++i)
             {
                 _heroWeightTotal += heroList[i].RouletteWeight;
-                _enemyRangeCap = Math.Max(_enemyRangeCap, heroList[i].Range);
             }
 
             Coin = _config.StartCoin;
@@ -486,16 +480,16 @@ namespace Game.Battle
         private void BuildCells()
         {
             _cellList.Clear();
-            var radius = Math.Min(_config.FieldWidth / 8.4d, FieldHeight / 9.2d);
+            var radius = Math.Min(_config.FieldWidth / _config.FieldCellWidthDivisor, FieldHeight / _config.FieldCellHeightDivisor);
             var slotHeight = radius * Math.Sqrt(3d);
             var centerX = _config.FieldWidth / 2d;
             var centerY = FieldHeight / 2d;
             CoreCell = new FieldCell { X = centerX, Y = centerY, Radius = radius };
             StoneX = centerX;
-            StoneY = centerY - slotHeight * 0.22d;
-            StoneRadius = radius * 0.3d;
+            StoneY = centerY + slotHeight * _config.StoneYOffsetRate;
+            StoneRadius = radius * _config.StoneRadiusRate;
             GreatHeroX = centerX;
-            GreatHeroY = centerY + slotHeight * 0.26d;
+            GreatHeroY = centerY + slotHeight * _config.GreatHeroYOffsetRate;
 
             // 열 번호, 그 열에서 칸 높이 단위의 세로 위치 (가운데 줄의 0 은 소환석 자리)
             var columnArray = new[]
@@ -513,6 +507,11 @@ namespace Game.Battle
                 {
                     _cellList.Add(new FieldCell { X = x, Y = centerY + columnArray[column][i] * slotHeight, Radius = radius });
                 }
+            }
+
+            if (_cellList.Count != _config.FieldCellCount)
+            {
+                throw new InvalidOperationException($"BattleConfigData.FieldCellCount {_config.FieldCellCount} 와 배치한 칸 수 {_cellList.Count} 가 다르다");
             }
 
             // 소환석에서 가까운 칸 순서. 원거리와 힐러는 이 순서로, 근거리는 거꾸로 채운다

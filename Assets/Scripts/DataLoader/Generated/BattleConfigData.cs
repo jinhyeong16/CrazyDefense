@@ -13,7 +13,6 @@ namespace Game.DataLoader
         [JsonProperty("StageMultiplier")] public float StageMultiplier { get; private set; }
         [JsonProperty("EnemyAttackRate")] public float EnemyAttackRate { get; private set; }
         [JsonProperty("SellCoin")] public int SellCoin { get; private set; }
-        [JsonProperty("AggroRange")] public float AggroRange { get; private set; }
         [JsonProperty("MaxDeltaTime")] public float MaxDeltaTime { get; private set; }
         [JsonProperty("BossSplashWidth")] public float BossSplashWidth { get; private set; }
         [JsonProperty("BossSplashTargetCount")] public int BossSplashTargetCount { get; private set; }
@@ -42,6 +41,16 @@ namespace Game.DataLoader
         [JsonProperty("ChapterStageCount")] public int ChapterStageCount { get; private set; }
         [JsonProperty("SummonStoneHealth")] public float SummonStoneHealth { get; private set; }
         [JsonProperty("StartHeroCount")] public int StartHeroCount { get; private set; }
+        [JsonProperty("FieldCellGapRate")] public float FieldCellGapRate { get; private set; }
+        [JsonProperty("FieldCellWidthDivisor")] public float FieldCellWidthDivisor { get; private set; }
+        [JsonProperty("FieldCellHeightDivisor")] public float FieldCellHeightDivisor { get; private set; }
+        [JsonProperty("FieldCellCount")] public int FieldCellCount { get; private set; }
+        [JsonProperty("StoneYOffsetRate")] public float StoneYOffsetRate { get; private set; }
+        [JsonProperty("GreatHeroYOffsetRate")] public float GreatHeroYOffsetRate { get; private set; }
+        [JsonProperty("StoneRadiusRate")] public float StoneRadiusRate { get; private set; }
+        [JsonProperty("RepositionSpeedRate")] public float RepositionSpeedRate { get; private set; }
+        [JsonProperty("ViewZoom")] public float ViewZoom { get; private set; }
+        [JsonProperty("ViewDownRate")] public float ViewDownRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 
