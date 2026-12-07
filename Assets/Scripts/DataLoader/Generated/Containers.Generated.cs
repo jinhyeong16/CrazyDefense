@@ -93,6 +93,18 @@ namespace Game.DataLoader
         public override string Name => "SkillData";
     }
 
+    public abstract class SpawnConfigDataSingleContainer
+        : SingleContainer<int, SpawnConfigData>
+    {
+        public override string Name => "SpawnConfigData";
+    }
+
+    public abstract class SpawnKindDataDictionaryContainer
+        : DictionaryContainer<int, SpawnKindData>
+    {
+        public override string Name => "SpawnKindData";
+    }
+
     public abstract class StageDataDictionaryContainer
         : DictionaryContainer<int, StageData>
     {
@@ -111,8 +123,32 @@ namespace Game.DataLoader
         public override string Name => "WaveData";
     }
 
+    public abstract class WaveDataDictionaryGroupContainer
+        : DictionaryGroupContainer<int, WaveData>
+    {
+        public override string Name => "WaveData";
+    }
+
+    public abstract class WaveDataSingleContainer
+        : SingleContainer<int, WaveData>
+    {
+        public override string Name => "WaveData";
+    }
+
     public abstract class WaveGroupDataDictionaryContainer
         : DictionaryContainer<int, WaveGroupData>
+    {
+        public override string Name => "WaveGroupData";
+    }
+
+    public abstract class WaveGroupDataDictionaryGroupContainer
+        : DictionaryGroupContainer<int, WaveGroupData>
+    {
+        public override string Name => "WaveGroupData";
+    }
+
+    public abstract class WaveGroupDataSingleContainer
+        : SingleContainer<int, WaveGroupData>
     {
         public override string Name => "WaveGroupData";
     }

@@ -8,16 +8,124 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
-        private bool HasEnemy()
+        private bool IsOnField(BattleUnit unit)
         {
-            for(int i = 0; i < _unitList.Count; ++i)
+            var margin = _config.EnemyVisibleMargin;
+            return unit.X >= margin && unit.X <= _config.FieldWidth - margin && unit.Y >= margin && unit.Y <= FieldHeight - margin;
+        }
+
+        private EnemyData FindEnemyByType(EnemyType enemyType)
+        {
+            var enemyList = GameRoot.Instance.EnemyDataContainer.AllValueList;
+            for(int i = 0; i < enemyList.Count; ++i)
             {
-                if (_unitList[i].IsEnemy && _unitList[i].IsDead == false)
+                if (enemyList[i].EnemyType == enemyType)
                 {
-                    return true;
+                    return enemyList[i];
                 }
             }
-            return false;
+            return null;
+        }
+
+        private double GetKindRate(SpawnKindData kind, int waveNumber)
+        {
+            return Math.Min(kind.RateLimit, kind.RateStep * (waveNumber - kind.OpenWave + 1));
+        }
+
+        // 열린 종류가 비율만큼 나오고 나머지는 견습이다. 스테이지가 쓰는 등급 수를 넘는 등급은 열리지 않아 그 몫을 견습이 가져간다
+        private EnemyData PickEnemy(int waveNumber, EnemyData apprentice)
+        {
+            var roll = RandomUtil.Range(0d, 1d);
+            for(int i = 0; i < _openKindList.Count; ++i)
+            {
+                roll -= GetKindRate(_openKindList[i], waveNumber);
+                if (roll < 0d)
+                {
+                    return GameRoot.Instance.EnemyDataContainer.Get(_openKindList[i].EnemyId);
+                }
+            }
+            return apprentice;
+        }
+
+        // 한 방향이 MainDirectionRate, 나머지 방향이 같은 몫으로 나눈다
+        private int PickDirection()
+        {
+            if (RandomUtil.Chance(_spawn.MainDirectionRate))
+            {
+                return _mainDirection;
+            }
+            var index = RandomUtil.Index(_spawn.DirectionCount - 1);
+            return index >= _mainDirection ? index + 1 : index;
+        }
+
+        // 웨이브 하나 분량의 악마를 미리 짜 둔다. 호흡, 무리, 질주 떼, 보스를 모두 여기서 정한다
+        private void PlanSpawn(int waveNumber)
+        {
+            _spawnList.Clear();
+            var root = GameRoot.Instance;
+            var apprentice = FindEnemyByType(EnemyType.Apprentice);
+            var rush = FindEnemyByType(EnemyType.Rush);
+            _openKindList.Clear();
+            var kindList = root.SpawnKindDataContainer.AllValueList;
+            for(int i = 0; i < kindList.Count; ++i)
+            {
+                var enemy = root.EnemyDataContainer.Get(kindList[i].EnemyId);
+                if (waveNumber >= kindList[i].OpenWave && (enemy.GradeOrder <= 0 || enemy.GradeOrder <= Stage.EnemyGradeCount))
+                {
+                    _openKindList.Add(kindList[i]);
+                }
+            }
+
+            var seconds = (double)_spawn.WaveSeconds;
+            var waveRate = _spawn.BaseRate + _spawn.RateStep * (waveNumber - 1);
+            var clumpRate = Math.Min(_spawn.ClumpLimit, _spawn.ClumpBase + _spawn.ClumpStep * waveNumber);
+            var totalHealth = 0d;
+            var time = 0d;
+            while (time < seconds)
+            {
+                var progress = time / seconds;
+                var beat = progress < _spawn.BeatOneEnd ? _spawn.BeatOneRate : progress < _spawn.BeatTwoEnd ? _spawn.BeatTwoRate : _spawn.BeatThreeRate;
+                var interval = RandomUtil.Range(_spawn.IntervalMin, _spawn.IntervalMax) / (waveRate * beat);
+                var enemy = PickEnemy(waveNumber, apprentice);
+                var count = RandomUtil.Chance(clumpRate) ? _spawn.ClumpMinCount + RandomUtil.Index(_spawn.ClumpMaxCount - _spawn.ClumpMinCount + 1) : 1;
+                var direction = PickDirection();
+                var along = RandomUtil.Range(0d, 1d);
+                for(int i = 0; i < count; ++i)
+                {
+                    var health = enemy.Health * _waveHealthScale;
+                    totalHealth += health;
+                    _spawnList.Add(new BattleSpawn { Enemy = enemy, Time = time, Direction = direction, Along = along, Health = health });
+                }
+                // 무리로 나온 만큼 다음 간격을 늘려 초당 마릿수를 지킨다
+                time += interval * count;
+            }
+
+            if (waveNumber >= _spawn.BurstStartWave && rush != null)
+            {
+                var burstStart = RandomUtil.Range(_spawn.BurstWindowStart, _spawn.BurstWindowEnd) * seconds;
+                var burstCount = _spawn.BurstBaseCount + waveNumber / _spawn.BurstWaveDivisor;
+                var direction = PickDirection();
+                var along = RandomUtil.Range(0d, 1d);
+                for(int i = 0; i < burstCount; ++i)
+                {
+                    var health = rush.Health * _waveHealthScale;
+                    totalHealth += health;
+                    _spawnList.Add(new BattleSpawn { Enemy = rush, Time = burstStart + _spawn.BurstSeconds * i / burstCount, Direction = direction, Along = along, Health = health });
+                }
+            }
+
+            if (waveNumber == WaveCount)
+            {
+                _spawnList.Add(new BattleSpawn
+                {
+                    Enemy = root.EnemyDataContainer.Get(Stage.BossEnemyId),
+                    Time = _spawn.BossTimeRate * seconds,
+                    Direction = _mainDirection,
+                    Along = 0.5d,
+                    Health = totalHealth * _spawn.BossHealthRate,
+                });
+            }
+            _spawnList.Sort((x, y) => x.Time.CompareTo(y.Time));
         }
 
         private void UpdateSpawn()
@@ -26,32 +134,49 @@ namespace Game.Battle
             {
                 var spawn = _spawnList[0];
                 _spawnList.RemoveAt(0);
-                SpawnEnemy(spawn.Enemy);
+                SpawnEnemy(spawn);
             }
         }
 
-        private void SpawnEnemy(EnemyData enemy)
+        // 방향 0 위, 1 오른쪽, 2 아래, 3 왼쪽. 한 지점을 고르고 좌우상하로 흩뜨린다
+        private void SpawnEnemy(BattleSpawn spawn)
         {
-            var isBoss = enemy.EnemyType == EnemyType.Boss;
-            var healthScale = _stageMultiplier * (1d + WaveIndex * (double)_config.EnemyGrowthPerWave) * _config.EnemyHealthRate;
-            var attackScale = _stageMultiplier * (1d + WaveIndex * (double)_config.EnemyGrowthPerWave) * _config.EnemyAttackRate;
-            if (isBoss)
+            var enemy = spawn.Enemy;
+            if (enemy.EnemyType == EnemyType.Boss)
             {
-                healthScale = _stageMultiplier * (WaveIndex + 1 >= WaveCount ? _config.FinalBossMultiplier : 1d);
-                attackScale = healthScale;
                 BannerRaised?.Invoke(enemy.Name, Localization.GetString(LocalKey.Battle_BossAppear));
             }
 
-            var health = enemy.Health * healthScale;
+            var offset = (double)_config.EnemySpawnOffset;
+            var x = spawn.Along * _config.FieldWidth;
+            var y = spawn.Along * FieldHeight;
+            switch (spawn.Direction)
+            {
+                case 0:
+                    y = -offset;
+                    break;
+                case 1:
+                    x = _config.FieldWidth + offset;
+                    break;
+                case 2:
+                    y = FieldHeight + offset;
+                    break;
+                default:
+                    x = -offset;
+                    break;
+            }
+            x += RandomUtil.Range(-_config.EnemySpawnJitter, _config.EnemySpawnJitter);
+            y += RandomUtil.Range(-_config.EnemySpawnJitter, _config.EnemySpawnJitter);
+
             var unit = new BattleUnit
             {
                 Uid = ++_uidSeed,
                 Enemy = enemy,
-                X = _config.FieldWidth + _config.EnemySpawnOffset + RandomUtil.Range(0d, _config.EnemySpawnJitter),
-                Y = RandomUtil.Range(FieldTop, FieldBottom),
-                Health = health,
-                MaxHealth = health,
-                Attack = enemy.Attack * attackScale,
+                X = x,
+                Y = y,
+                Health = spawn.Health,
+                MaxHealth = spawn.Health,
+                Attack = enemy.Attack * _waveAttackScale,
                 Radius = enemy.Radius,
                 Range = enemy.Range,
                 MoveSpeed = enemy.MoveSpeed * RandomUtil.Range(1d - _config.EnemySpeedJitter, 1d + _config.EnemySpeedJitter),
@@ -73,7 +198,7 @@ namespace Game.Battle
                 return;
             }
 
-            var target = FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range, double.MaxValue);
+            var target = FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range);
             if (target == null)
             {
                 return;
@@ -88,14 +213,14 @@ namespace Game.Battle
             SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, damage, false, false);
         }
 
-        private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double maxX, double homeX = 0d, double homeY = 0d, double maxHomeDistance = double.MaxValue)
+        private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double homeX = 0d, double homeY = 0d, double maxHomeDistance = double.MaxValue)
         {
             BattleUnit best = null;
             var bestDistance = maxDistance;
             for(int i = 0; i < _unitList.Count; ++i)
             {
                 var unit = _unitList[i];
-                if (unit.IsDead || unit.IsEnemy != findEnemy || unit.X >= maxX)
+                if (unit.IsDead || unit.IsEnemy != findEnemy || (findEnemy && IsOnField(unit) == false))
                 {
                     continue;
                 }
@@ -164,57 +289,42 @@ namespace Game.Battle
                 return;
             }
 
-            BattleUnit target = null;
-            if (_isCombat)
+            // 영웅은 칸에서 움직이지 않는다. 새로 놓거나 옮긴 영웅만 칸까지 걸어가고, 그 뒤로는 사거리 안의 적만 친다
+            GetHome(unit, out var homeX, out var homeY);
+            if (Distance(unit.X, unit.Y, homeX, homeY) > _config.ArriveDistance)
             {
-                var search = Math.Max(unit.Range + unit.Radius + _config.SearchRangeBonus, _config.SearchRangeMinimum);
-                var home = _cellList[unit.CellIndex];
-                var leash = _config.HeroLeashDistance + unit.Range + unit.Radius * _config.ReachRadiusRate;
-                target = FindNearest(unit.X, unit.Y, true, search, _config.FieldWidth - _config.EnemyVisibleMargin, home.X, home.Y, leash);
-            }
-            if (target == null)
-            {
-                // 웨이브 중에는 싸우던 자리에 그대로 서 있고, 정비 단계가 되면 제 칸으로 돌아온다
-                if (_isCombat)
-                {
-                    unit.IsMoving = false;
-                    return;
-                }
                 ReturnToCell(unit, dt);
                 return;
             }
-            Engage(unit, target, target.X, target.Y, target.Radius, false, dt);
+            var reach = unit.Range + unit.Radius * _config.ReachRadiusRate;
+            var target = FindNearest(unit.X, unit.Y, true, reach + unit.Radius * 4d);
+            if (target == null || Distance(unit.X, unit.Y, target.X, target.Y) > reach + target.Radius)
+            {
+                unit.IsMoving = false;
+                return;
+            }
+            Engage(unit, target, target.X, target.Y, target.Radius, false, true, dt);
         }
 
+        // 악마는 가장 가까운 영웅을 노리고, 영웅이 없거나 도발에 걸리면 소환석을 노린다. 화면 밖에서는 걷기만 한다
         private void UpdateEnemy(BattleUnit unit, double dt)
         {
-            // 화면 밖에서는 쏘지 않고 걸어 들어온다. 아군이 화면 안의 적만 찾는 것과 같은 기준이다
-            if (unit.X > _config.FieldWidth - _config.EnemyVisibleMargin)
-            {
-                unit.X -= unit.CurrentMoveSpeed * dt;
-                unit.IsMoving = true;
-                return;
-            }
-            // 도발이 걸린 동안은 아군을 보지 않고 대영웅 쪽으로만 걷는다
-            var target = _tauntSeconds > 0d ? null : FindNearest(unit.X, unit.Y, false, _config.AggroRange + unit.Range, double.MaxValue);
+            var target = _tauntSeconds > 0d ? null : FindNearest(unit.X, unit.Y, false, double.MaxValue);
+            var canAttack = IsOnField(unit);
             if (target != null)
             {
-                Engage(unit, target, target.X, target.Y, target.Radius, false, dt);
+                Engage(unit, target, target.X, target.Y, target.Radius, false, canAttack, dt);
                 return;
             }
-            if (unit.X - unit.Range - unit.Radius * _config.ReachRadiusRate <= _config.FrontLineX)
-            {
-                Engage(unit, null, unit.X, unit.Y, _greatHero.Radius, true, dt);
-                return;
-            }
-            unit.X -= unit.CurrentMoveSpeed * dt;
-            unit.IsMoving = true;
+            Engage(unit, null, StoneX, StoneY, StoneRadius, true, canAttack, dt);
         }
 
-        private void Engage(BattleUnit unit, BattleUnit target, double targetX, double targetY, double targetRadius, bool isGreatHero, double dt)
+        private void Engage(BattleUnit unit, BattleUnit target, double targetX, double targetY, double targetRadius, bool isStone, bool canAttack, double dt)
         {
-            var distance = isGreatHero ? 0d : Distance(unit.X, unit.Y, targetX, targetY);
-            if (distance > unit.Range + targetRadius + unit.Radius * _config.ReachRadiusRate)
+            var distance = Distance(unit.X, unit.Y, targetX, targetY);
+            // shortcut: 영웅이 못 닿는 먼 거리에서 쏘는 악마를 막으려고 악마 사거리를 영웅 최대 사거리로 자른다, 표에서 악마 사거리를 맞추면 지운다
+            var range = unit.IsEnemy ? Math.Min(unit.Range, _enemyRangeCap) : unit.Range;
+            if (distance > range + targetRadius + unit.Radius * _config.ReachRadiusRate)
             {
                 unit.X += (targetX - unit.X) / distance * unit.CurrentMoveSpeed * dt;
                 unit.Y += (targetY - unit.Y) / distance * unit.CurrentMoveSpeed * dt;
@@ -223,7 +333,7 @@ namespace Game.Battle
             }
 
             unit.IsMoving = false;
-            if (unit.Cooldown > 0d)
+            if (canAttack == false || unit.Cooldown > 0d)
             {
                 return;
             }
@@ -231,7 +341,7 @@ namespace Game.Battle
             UnitAttacked?.Invoke(unit);
             if (unit.IsEnemy)
             {
-                AttackByEnemy(unit, target, isGreatHero);
+                AttackByEnemy(unit, target, isStone);
                 return;
             }
             AttackByAlly(unit, target);
@@ -249,9 +359,8 @@ namespace Game.Battle
                 unit.IsMoving = false;
                 return;
             }
-            // 전투 밖에서 자리를 바꿀 때는 답답하지 않게 빨리 걷는다
-            var speed = Phase == BattlePhaseType.Wave ? unit.CurrentMoveSpeed : unit.CurrentMoveSpeed * RepositionSpeedRate;
-            var step = Math.Min(distance, speed * dt);
+            // 칸으로 돌아갈 때는 답답하지 않게 빨리 걷는다
+            var step = Math.Min(distance, unit.CurrentMoveSpeed * RepositionSpeedRate * dt);
             unit.X += (homeX - unit.X) / distance * step;
             unit.Y += (homeY - unit.Y) / distance * step;
             unit.IsMoving = true;
@@ -259,7 +368,7 @@ namespace Game.Battle
 
         private void UpdateHealer(BattleUnit healer)
         {
-            if (healer.Cooldown > 0d || _isCombat == false)
+            if (healer.Cooldown > 0d)
             {
                 return;
             }
@@ -314,15 +423,15 @@ namespace Game.Battle
             SpawnProjectile(data, style, unit.X, unit.Y, target, damage, false, unit.IsMythic);
         }
 
-        private void AttackByEnemy(BattleUnit unit, BattleUnit target, bool isGreatHero)
+        private void AttackByEnemy(BattleUnit unit, BattleUnit target, bool isStone)
         {
             if (unit.Range > _config.RangedEnemyRangeThreshold)
             {
                 var data = GameRoot.Instance.ProjectileDataContainer.Get(ProjectileType.Dark);
-                SpawnProjectile(data, null, unit.X, unit.Y, target, target == null && _tauntSeconds > 0d ? 0d : unit.Attack, true, false);
+                SpawnProjectile(data, null, unit.X, unit.Y, target, isStone && _tauntSeconds > 0d ? 0d : unit.Attack, true, false);
                 return;
             }
-            if (isGreatHero)
+            if (isStone)
             {
                 DamageStone(_tauntSeconds > 0d ? 0d : unit.Attack);
                 return;
@@ -337,13 +446,14 @@ namespace Game.Battle
             for(int i = 0; i < _unitList.Count; ++i)
             {
                 var ally = _unitList[i];
-                if (ally.IsEnemy == false && ally.IsDead == false && Math.Abs(ally.X - target.X) < _config.BossSplashWidth)
+                if (ally.IsEnemy == false && ally.IsDead == false && Distance(ally.X, ally.Y, target.X, target.Y) < _config.BossSplashWidth)
                 {
                     _workList.Add(ally);
                 }
             }
             var targetX = target.X;
-            _workList.Sort((a, b) => Math.Abs(a.X - targetX).CompareTo(Math.Abs(b.X - targetX)));
+            var targetY = target.Y;
+            _workList.Sort((a, b) => Distance(a.X, a.Y, targetX, targetY).CompareTo(Distance(b.X, b.Y, targetX, targetY)));
             var count = Math.Min(_config.BossSplashTargetCount, _workList.Count);
             for(int i = 0; i < count; ++i)
             {
@@ -363,11 +473,13 @@ namespace Game.Battle
                 TargetsStone = target == null,
                 X = x,
                 Y = y - _config.ProjectileSpawnHeight,
-                TargetX = target == null ? GreatHeroX : target.X,
-                TargetY = target == null ? y : target.Y,
-                DirectionX = isEnemy ? -1d : 1d,
+                TargetX = target == null ? StoneX : target.X,
+                TargetY = target == null ? StoneY : target.Y,
                 Damage = damage,
             };
+            var launchDistance = Math.Max(0.01d, Distance(projectile.X, projectile.Y, projectile.TargetX, projectile.TargetY));
+            projectile.DirectionX = (projectile.TargetX - projectile.X) / launchDistance;
+            projectile.DirectionY = (projectile.TargetY - projectile.Y) / launchDistance;
             _projectileList.Add(projectile);
             ProjectileSpawned?.Invoke(projectile);
         }
@@ -473,7 +585,7 @@ namespace Game.Battle
 
             damage = Math.Max(1d, Math.Round(damage));
             StoneHealth = Math.Max(0d, StoneHealth - damage);
-            RaiseFloatText(GreatHeroX, GreatHeroY - _greatHero.Radius * 2d, Localization.GetString(LocalKey.Battle_Damage, damage), FloatTextType.AllyDamage);
+            RaiseFloatText(StoneX, StoneY - StoneRadius * 2d, Localization.GetString(LocalKey.Battle_Damage, damage), FloatTextType.AllyDamage);
             StoneDamaged?.Invoke();
             if (StoneHealth <= 0d)
             {
@@ -516,8 +628,12 @@ namespace Game.Battle
             for(int i = 0; i < _unitList.Count; ++i)
             {
                 var unit = _unitList[i];
-                unit.X = Math.Min(_config.FieldWidth + _config.FieldRightMargin, Math.Max(_config.FieldLeftLimit, unit.X));
-                unit.Y = Math.Min(FieldBottom, Math.Max(FieldTop, unit.Y));
+                if (unit.IsEnemy)
+                {
+                    continue;
+                }
+                unit.X = Math.Min(_config.FieldWidth - unit.Radius, Math.Max(unit.Radius, unit.X));
+                unit.Y = Math.Min(FieldHeight - unit.Radius, Math.Max(unit.Radius, unit.Y));
             }
         }
     }

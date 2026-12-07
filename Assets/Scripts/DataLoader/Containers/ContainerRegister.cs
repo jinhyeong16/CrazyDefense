@@ -21,8 +21,8 @@ namespace Game.DataLoader
             manager.Register(new HeroLevelDataContainer());
             manager.Register(new StageDataContainer());
             manager.Register(new UpgradeDataContainer());
-            manager.Register(new WaveDataContainer());
-            manager.Register(new WaveGroupDataContainer());
+            manager.Register(new SpawnConfigDataContainer());
+            manager.Register(new SpawnKindDataContainer());
         }
     }
 }

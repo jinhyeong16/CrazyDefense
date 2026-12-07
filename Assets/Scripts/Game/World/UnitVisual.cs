@@ -30,6 +30,7 @@ namespace Game.World
         [SerializeField] private float _hitSquash = 0.18f;
         [SerializeField] private float _hitPush = 0.25f;
         [SerializeField] private float _popSeconds = 0.3f;
+        [SerializeField] private float _idleFrameSeconds = 0.25f;
         [SerializeField] private float _runFrameSeconds = 0.12f;
         [SerializeField] private float _attackFrameSeconds = 0.1f;
 
@@ -50,7 +51,7 @@ namespace Game.World
 
             var iconPath = unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath;
             var size = unit.IsEnemy ? _enemyIconSize : _allyIconSize;
-            _anim = UnitSpriteAnim.Create(iconPath, _runFrameSeconds, _attackFrameSeconds);
+            _anim = UnitSpriteAnim.Create(iconPath, _idleFrameSeconds, _runFrameSeconds, _attackFrameSeconds);
             if (_anim != null)
             {
                 _anim.Reset();

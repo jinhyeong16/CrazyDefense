@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Game.Battle;
 using Game.Core;
 using Game.UI;
@@ -12,16 +13,18 @@ namespace Game.World
     public class BattleWorld : BaseComponent
     {
         public const string Path = "World/BattleWorld";
+        private const string StoneIconPath = "summon_stone";
 
         [SerializeField] private Transform _fieldRoot;
         [SerializeField] private Transform _cellRoot;
         [SerializeField] private Transform _unitRoot;
         [SerializeField] private Transform _ground;
-        [SerializeField] private Transform _sky;
         [SerializeField] private Transform _greatHeroRoot;
         [SerializeField] private SpriteRenderer _greatHeroIcon;
-        [SerializeField] private Transform _greatHeroHealthFill;
-        [SerializeField] private TextMeshPro _greatHeroHealthText;
+        [SerializeField] private Transform _stoneRoot;
+        [SerializeField] private SpriteRenderer _stoneIcon;
+        [FormerlySerializedAs("_greatHeroHealthFill")] [SerializeField] private Transform _stoneHealthFill;
+        [FormerlySerializedAs("_greatHeroHealthText")] [SerializeField] private TextMeshPro _stoneHealthText;
         [SerializeField] private Transform _rangeCircle;
         [SerializeField] private Transform _selectRing;
         [SerializeField] private Color[] _floatColorArray;
@@ -29,6 +32,9 @@ namespace Game.World
         [SerializeField] private Color _cellUsedColor = Color.gray;
         [SerializeField] private Color _cellHotColor = Color.yellow;
         [SerializeField] private float _greatHeroIconSize = 40f;
+        [SerializeField] private float _stoneIconRate = 2f;
+        [SerializeField] private float _viewZoom = 0.75f;
+        [SerializeField] private float _viewDown = 0.05f;
         [SerializeField] private float _selectRingMargin = 5f;
         [SerializeField] private int _arrowSortingOrder = 500;
         [SerializeField] private float _arrowWidth = 3.5f;
@@ -38,7 +44,7 @@ namespace Game.World
         [SerializeField] private float _hitShakeDistance = 2f;
         [Header("Effect")]
         [SerializeField] private float _hitEffectRate = 2.6f;
-        [SerializeField] private float _greatHeroHitEffectSize = 70f;
+        [SerializeField] private float _stoneHitEffectSize = 70f;
         [SerializeField] private float _deathEffectRate = 4f;
         [SerializeField] private float _bossDeathEffectRate = 6f;
         [SerializeField] private float _summonEffectRate = 5f;
@@ -57,18 +63,17 @@ namespace Game.World
         private Dictionary<BattleUnit, UnitVisual> _unitVisualDict = new Dictionary<BattleUnit, UnitVisual>(64);
         private List<ProjectileVisual> _projectileList = new List<ProjectileVisual>(32);
         private List<FieldCellVisual> _cellList = new List<FieldCellVisual>(16);
+        private FieldCellVisual _coreCell;
         private Vector3[] _cornerArray = new Vector3[4];
         private BattleManager _manager;
         private Vector3 _greatHeroOrigin;
+        private Vector3 _stoneOrigin;
         private Vector3 _fieldOrigin;
         private float _shake;
         private int _lastHealth = -1;
         private float _hitShakeRemain;
-        private float _baseScale;
         private LineRenderer _arrowLine;
         private LineRenderer _arrowHead;
-        private float _fieldHeight;
-        private float _prepareBlend;
 
         public double Bind(RectTransform fieldArea)
         {
@@ -77,20 +82,17 @@ namespace Game.World
             var scale = (_cornerArray[2].x - _cornerArray[1].x) / config.FieldWidth;
             var height = (_cornerArray[1].y - _cornerArray[0].y) / scale;
 
-            _fieldOrigin = new Vector3(_cornerArray[1].x, _cornerArray[1].y, 0f);
+            // 사방에서 오는 악마가 보이도록 전장 가운데를 기준으로 _viewZoom 만큼 물러난다
+            _fieldOrigin = new Vector3(_cornerArray[1].x, _cornerArray[1].y, 0f) + new Vector3(config.FieldWidth, -height, 0f) * (scale * (1f - _viewZoom) / 2f);
+            _fieldOrigin.y -= height * scale * _viewDown;
+            scale *= _viewZoom;
             _shake = 0f;
-            _baseScale = scale;
-            _fieldHeight = height;
-            _prepareBlend = 1f;
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
-            // 전투 때 카메라가 물러나 밭 바깥이 보이므로 바닥과 하늘을 사방으로 늘려 둔다
+            // 악마가 화면 밖에서 걸어 들어오므로 바닥을 사방으로 늘려 둔다
             var extend = config.FieldWidth;
-            var skyHeight = height * config.FieldTopRate;
             _ground.localPosition = new Vector3(config.FieldWidth / 2f, -height / 2f, 0f);
             _ground.localScale = new Vector3(config.FieldWidth + extend * 2f, height + extend * 2f, 1f);
-            _sky.localPosition = new Vector3(config.FieldWidth / 2f, (extend - skyHeight) / 2f, 0f);
-            _sky.localScale = new Vector3(config.FieldWidth + extend * 2f, skyHeight + extend, 1f);
             return height;
         }
 
@@ -110,6 +112,12 @@ namespace Game.World
             _greatHeroIcon.transform.localScale = Vector3.one * (_greatHeroIconSize / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
             _greatHeroOrigin = new Vector3((float)_manager.GreatHeroX, -(float)_manager.GreatHeroY, 0f);
             _greatHeroRoot.localPosition = _greatHeroOrigin;
+
+            var stoneSprite = SpriteLoader.Instance.Get(StoneIconPath);
+            _stoneIcon.sprite = stoneSprite;
+            _stoneIcon.transform.localScale = Vector3.one * ((float)_manager.StoneRadius * _stoneIconRate / Mathf.Max(stoneSprite.bounds.size.x, stoneSprite.bounds.size.y));
+            _stoneOrigin = new Vector3((float)_manager.StoneX, -(float)_manager.StoneY, 0f);
+            _stoneRoot.localPosition = _stoneOrigin;
             _lastHealth = -1;
             _hitShakeRemain = 0f;
 
@@ -121,7 +129,13 @@ namespace Game.World
                 cell.Place(_manager.CellList[i]);
                 _cellList.Add(cell);
             }
-            SetSelection(null, false, false, -1);
+            // 가운데 코어 자리도 같은 벌집이지만 영웅은 놓을 수 없는 칸이다
+            _coreCell = PrefabLoader.Get<FieldCellVisual>(FieldCellVisual.Path);
+            _coreCell.CachedTransform.SetParent(_cellRoot, false);
+            _coreCell.gameObject.SetActive(true);
+            _coreCell.Place(_manager.CoreCell);
+            _coreCell.SetColor(_cellUsedColor);
+            SetSelection(null, false, -1);
         }
 
         public void End()
@@ -149,6 +163,8 @@ namespace Game.World
                 PrefabLoader.Release(_cellList[i]);
             }
             _cellList.Clear();
+            PrefabLoader.Release(_coreCell);
+            _coreCell = null;
         }
 
         public Vector2 ToLogic(Vector3 worldPosition)
@@ -232,15 +248,11 @@ namespace Game.World
             return line;
         }
 
-        public void SetSelection(BattleUnit selectedUnit, bool isGreatHeroSelected, bool isGridVisible, int hotCellIndex)
+        public void SetSelection(BattleUnit selectedUnit, bool isGreatHeroSelected, int hotCellIndex)
         {
-            _cellRoot.gameObject.SetActive(isGridVisible);
-            if (isGridVisible)
+            for(int i = 0; i < _cellList.Count; ++i)
             {
-                for(int i = 0; i < _cellList.Count; ++i)
-                {
-                    _cellList[i].SetColor(i == hotCellIndex ? _cellHotColor : IsCellUsed(i) ? _cellUsedColor : _cellFreeColor);
-                }
+                _cellList[i].SetColor(i == hotCellIndex ? _cellHotColor : IsCellUsed(i) ? _cellUsedColor : _cellFreeColor);
             }
 
             _selectRing.gameObject.SetActive(selectedUnit != null);
@@ -276,21 +288,9 @@ namespace Game.World
                 }
             }
 
-            // 정비 단계에서는 내 칸 위주로 가까이, 웨이브가 시작되면 전장 전체가 보이게 물러난다
-            var config = GameRoot.Instance.BattleConfigDataContainer.Data;
-            var blendTarget = _manager.Phase == BattlePhaseType.Prepare ? 1f : 0f;
-            _prepareBlend = Mathf.MoveTowards(_prepareBlend, blendTarget, deltaTime / config.ViewMoveSeconds);
-            var eased = Mathf.SmoothStep(0f, 1f, _prepareBlend);
-            // 전투 때는 전장 가운데를 기준으로 WaveViewZoom 만큼 물러난다
-            var viewScale = _baseScale * Mathf.Lerp(config.WaveViewZoom, config.PrepareViewZoom, eased);
-            _fieldRoot.localScale = new Vector3(viewScale, viewScale, 1f);
-            var waveOrigin = _fieldOrigin + new Vector3(config.FieldWidth, -_fieldHeight, 0f) * (_baseScale * (1f - config.WaveViewZoom) / 2f);
-            var prepareOrigin = _fieldOrigin + new Vector3(0f, config.PrepareViewTopRate * _fieldHeight * _baseScale * config.PrepareViewZoom, 0f);
-            var viewOrigin = Vector3.Lerp(waveOrigin, prepareOrigin, eased);
-
             _shake = Mathf.Max(0f, _shake - _shakeDecay * deltaTime);
-            var scale = _fieldRoot.localScale.x * _shake;
-            _fieldRoot.position = viewOrigin + new Vector3((float)RandomUtil.Range(-0.5d, 0.5d) * scale, (float)RandomUtil.Range(-0.5d, 0.5d) * scale, 0f);
+            var shakeRange = _fieldRoot.localScale.x * _shake;
+            _fieldRoot.position = _fieldOrigin + new Vector3((float)RandomUtil.Range(-0.5d, 0.5d) * shakeRange, (float)RandomUtil.Range(-0.5d, 0.5d) * shakeRange, 0f);
 
             for(int i = _projectileList.Count - 1; i >= 0; --i)
             {
@@ -313,13 +313,13 @@ namespace Game.World
             if (health != _lastHealth)
             {
                 _lastHealth = health;
-                _greatHeroHealthText.text = health.ToString();
-                _greatHeroHealthFill.localScale = new Vector3((float)(_manager.StoneHealth / _manager.StoneMaxHealth), 1f, 1f);
+                _stoneHealthText.text = health.ToString();
+                _stoneHealthFill.localScale = new Vector3((float)(_manager.StoneHealth / _manager.StoneMaxHealth), 1f, 1f);
             }
 
             _hitShakeRemain = Mathf.Max(0f, _hitShakeRemain - deltaTime);
             var shake = _hitShakeRemain > 0f ? Mathf.Sin(_hitShakeRemain * 60f) * _hitShakeDistance : 0f;
-            _greatHeroRoot.localPosition = _greatHeroOrigin + Vector3.right * shake;
+            _stoneRoot.localPosition = _stoneOrigin + Vector3.right * shake;
         }
 
         private bool IsCellUsed(int cellIndex)
@@ -417,7 +417,7 @@ namespace Game.World
         private void HandleGreatHeroDamaged()
         {
             _hitShakeRemain = _hitShakeSeconds;
-            PlayEffect(EffectHelper.WorldHit, _manager.GreatHeroX, _manager.GreatHeroY, _greatHeroHitEffectSize);
+            PlayEffect(EffectHelper.WorldHit, _manager.StoneX, _manager.StoneY, _stoneHitEffectSize);
         }
     }
 }

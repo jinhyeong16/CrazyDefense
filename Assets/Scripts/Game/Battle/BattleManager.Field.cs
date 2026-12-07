@@ -107,7 +107,7 @@ namespace Game.Battle
             }
             if (cellIndex < 0 || CanPlace(cellIndex, unit.Hero) == false)
             {
-                RaiseFloatText(_config.FrontLineX, FieldTop, Localization.GetString(LocalKey.Battle_FieldFull), FloatTextType.Warning);
+                RaiseFloatText(NoticeX, NoticeY, Localization.GetString(LocalKey.Battle_FieldFull), FloatTextType.Warning);
                 return false;
             }
 
@@ -125,7 +125,7 @@ namespace Game.Battle
                 return false;
             }
             _benchArray[benchIndex] = null;
-            AddCoin(_config.SellCoin, _config.FrontLineX, FieldTop);
+            AddCoin(_config.SellCoin, NoticeX, NoticeY);
             return true;
         }
 
@@ -143,7 +143,7 @@ namespace Game.Battle
 
         public void MoveField(BattleUnit unit, int cellIndex)
         {
-            if (unit.IsDead || cellIndex < 0 || Phase == BattlePhaseType.Wave)
+            if (unit.IsDead || cellIndex < 0)
             {
                 return;
             }
@@ -216,7 +216,7 @@ namespace Game.Battle
 
         public bool ReturnToBench(BattleUnit unit)
         {
-            if (unit.IsDead || Phase == BattlePhaseType.Wave)
+            if (unit.IsDead)
             {
                 return false;
             }
@@ -250,6 +250,7 @@ namespace Game.Battle
             entryList.Sort(CompareCraft);
         }
 
+        // 재료는 영웅을 얻을 때 센다. 소환하면 그 신화의 센 수만 0으로 돌아가고 재료 영웅은 그대로 둔다
         public bool Craft(HeroData mythic)
         {
             var entry = BuildCraftEntry(mythic);
@@ -258,27 +259,21 @@ namespace Game.Battle
                 return false;
             }
 
-            var toBench = Array.IndexOf(_benchArray, null) >= 0;
-            var isFieldFirst = toBench == false && HasRoomFor(mythic) == false;
             for(int i = 0; i < entry.MaterialList.Count; ++i)
             {
-                Consume(entry.MaterialList[i].Hero, entry.MaterialList[i].NeedCount, isFieldFirst);
+                _craftCountDict.Remove((mythic.Id, entry.MaterialList[i].Hero.Id));
             }
-            RemoveDeadUnits();
 
             var unit = CreateAlly(mythic);
-            if (toBench || PutField(unit, FindFreeCell(mythic)) == false)
+            CountMaterial(mythic);
+            var benchIndex = Array.IndexOf(_benchArray, null);
+            if (benchIndex >= 0)
             {
-                var benchIndex = Array.IndexOf(_benchArray, null);
-                if (benchIndex < 0)
-                {
-                    // 재료가 한 칸에 모여 있어 칸이 안 비면 자리가 없다. 보상으로 갈음한다
-                    Coin += _config.MythicOverflowCoin;
-                }
-                else
-                {
-                    _benchArray[benchIndex] = unit;
-                }
+                _benchArray[benchIndex] = unit;
+            }
+            else
+            {
+                PutField(unit, FindFreeCell(mythic));
             }
             BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_MythicBorn), mythic.Name);
             Touch();
@@ -338,7 +333,6 @@ namespace Game.Battle
             var heroContainer = GameRoot.Instance.HeroDataContainer;
             var entry = new CraftEntry { Hero = mythic, IsReady = true };
             var hasAny = false;
-            var hasFieldMaterial = false;
             for(int i = 0; i < mythic.MaterialHeroIdArray.Length; ++i)
             {
                 var material = heroContainer.Get(mythic.MaterialHeroIdArray[i]);
@@ -356,32 +350,43 @@ namespace Game.Battle
             for(int i = 0; i < entry.MaterialList.Count; ++i)
             {
                 var material = entry.MaterialList[i];
-                var count = GetHeroCount(material.Hero);
+                _craftCountDict.TryGetValue((mythic.Id, material.Hero.Id), out var count);
                 material.HaveCount = Math.Min(material.NeedCount, count);
                 entry.MaterialList[i] = material;
-                hasAny |= count > 0;
-                entry.IsReady &= count >= material.NeedCount;
-                hasFieldMaterial |= HasFieldHero(material.Hero);
+                hasAny |= material.HaveCount > 0;
+                entry.IsReady &= material.HaveCount >= material.NeedCount;
             }
             if (hasAny == false)
             {
                 return null;
             }
 
-            entry.IsReady &= Array.IndexOf(_benchArray, null) >= 0 || HasRoomFor(mythic) || hasFieldMaterial;
+            entry.IsReady &= Array.IndexOf(_benchArray, null) >= 0 || HasRoomFor(mythic);
             return entry;
         }
 
-        private bool HasFieldHero(HeroData hero)
+        // 영웅을 얻는 모든 경우에 그 영웅이 든 신화마다 재료 하나를 채운다. 필요한 수까지만 센다
+        private void CountMaterial(HeroData hero)
         {
-            for(int i = 0; i < _unitList.Count; ++i)
+            var mythicList = GameRoot.Instance.HeroDataContainer.MythicHeroList;
+            for(int i = 0; i < mythicList.Count; ++i)
             {
-                if (_unitList[i].Hero == hero && _unitList[i].IsDead == false)
+                var need = 0;
+                for(int j = 0; j < mythicList[i].MaterialHeroIdArray.Length; ++j)
                 {
-                    return true;
+                    if (mythicList[i].MaterialHeroIdArray[j] == hero.Id)
+                    {
+                        ++need;
+                    }
                 }
+                if (need == 0)
+                {
+                    continue;
+                }
+                var key = (mythicList[i].Id, hero.Id);
+                _craftCountDict.TryGetValue(key, out var count);
+                _craftCountDict[key] = Math.Min(need, count + 1);
             }
-            return false;
         }
 
         private void Consume(HeroData hero, int count, bool isFieldFirst)
@@ -456,7 +461,7 @@ namespace Game.Battle
             return first == null || (hero != null && first.Hero == hero && GetCellCount(cellIndex) < _heroConfig.MergeCount);
         }
 
-        // 같은 영웅이 선 칸의 남은 자리를 먼저 채우고, 없으면 빈 칸. 근거리는 앞줄, 원거리와 힐러는 뒷줄 칸부터
+        // 같은 영웅이 선 칸의 남은 자리를 먼저 채우고, 없으면 빈 칸. 원거리와 힐러는 소환석에서 가까운 칸부터, 근거리는 먼 칸부터
         private int FindFreeCell(HeroData hero)
         {
             for(int i = 0; i < _cellList.Count; ++i)
@@ -468,9 +473,9 @@ namespace Game.Battle
                 }
             }
             var isBack = hero.AttackType != AttackType.Melee;
-            for(int i = 0; i < _cellList.Count; ++i)
+            for(int i = 0; i < _cellOrder.Length; ++i)
             {
-                var index = isBack ? _cellList.Count - 1 - i : i;
+                var index = _cellOrder[isBack ? i : _cellOrder.Length - 1 - i];
                 if (FindCellUnit(index) == null)
                 {
                     return index;
@@ -561,6 +566,7 @@ namespace Game.Battle
 
         private BattleUnit GainHero(HeroData hero)
         {
+            CountMaterial(hero);
             var unit = CreateAlly(hero);
             if (PutField(unit, FindFreeCell(hero)))
             {
@@ -571,7 +577,7 @@ namespace Game.Battle
             if (benchIndex < 0)
             {
                 Coin += _config.SellCoin;
-                RaiseFloatText(_config.FrontLineX, FieldTop, Localization.GetString(LocalKey.Battle_BenchFullSold, _config.SellCoin), FloatTextType.Coin);
+                RaiseFloatText(NoticeX, NoticeY, Localization.GetString(LocalKey.Battle_BenchFullSold, _config.SellCoin), FloatTextType.Coin);
                 Touch();
                 return null;
             }
@@ -588,13 +594,14 @@ namespace Game.Battle
                 return;
             }
 
+            CountMaterial(hero);
             var unit = CreateAlly(hero);
             if (PutField(unit, FindFreeCell(hero)) == false)
             {
                 var benchIndex = Array.IndexOf(_benchArray, null);
                 if (benchIndex < 0)
                 {
-                    Coin += _config.MythicOverflowCoin;
+                    Coin += _config.SellCoin;
                     Touch();
                     return;
                 }

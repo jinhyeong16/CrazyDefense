@@ -7,9 +7,7 @@ namespace Game.Battle
     public enum BattlePhaseType
     {
         None,
-        Prepare,
         Wave,
-        Reward,
         Ended,
     }
 
@@ -42,6 +40,9 @@ namespace Game.Battle
     {
         public EnemyData Enemy;
         public double Time;
+        public int Direction;
+        public double Along;
+        public double Health;
     }
 
     public struct CraftMaterialEntry

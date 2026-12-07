@@ -36,10 +36,8 @@ namespace Game.UI
         [SerializeField] private Image _ultimateFill;
         [SerializeField] private TextMeshProUGUI _ultimateText;
         [SerializeField] private Button _sellButton;
-        [SerializeField] private Button _skipButton;
         [SerializeField] private Button _mergeFieldButton;
         [SerializeField] private float _selectButtonGap = 8f;
-        [SerializeField] private TextMeshProUGUI _skipText;
         [SerializeField] private TextMeshProUGUI _sellText;
         [Header("Bench")]
         [SerializeField] private RectTransform _benchArea;
@@ -303,8 +301,6 @@ namespace Game.UI
             _trashButton.onClick.AddListener(HandleTrashClicked);
             _sellButton.onClick.AddListener(HandleSellClicked);
             _ultimateButton.onClick.AddListener(HandleUltimateClicked);
-            _skipButton.onClick.AddListener(HandleSkipClicked);
-            _skipText.text = Localization.GetString(LocalKey.Battle_SkipPrepare);
         }
 
         protected override void OnOpening()
@@ -345,16 +341,11 @@ namespace Game.UI
                 _waveText.text = Localization.GetString(LocalKey.Battle_Wave, manager.WaveIndex + 1, manager.WaveCount);
             }
 
-            var isPrepare = manager.Phase == BattlePhaseType.Prepare;
-            _skipButton.gameObject.SetActive(isPrepare && manager.CanAct);
-            var seconds = isPrepare ? Mathf.CeilToInt((float)Math.Max(0d, manager.PrepareSeconds)) : (int)manager.WaveSeconds;
-            var phaseKey = (int)manager.Phase * 100000 + seconds;
-            if (_phaseKey != phaseKey)
+            var seconds = (int)manager.WaveSeconds;
+            if (_phaseKey != seconds)
             {
-                _phaseKey = phaseKey;
-                _phaseText.text = isPrepare
-                    ? Localization.GetString(LocalKey.Battle_Prepare, seconds)
-                    : manager.Phase == BattlePhaseType.Wave ? $"{seconds / 60:00}:{seconds % 60:00}" : string.Empty;
+                _phaseKey = seconds;
+                _phaseText.text = $"{seconds / 60:00}:{seconds % 60:00}";
             }
 
             var luckKey = (int)Math.Round(manager.DryRate * 100d);
@@ -566,11 +557,6 @@ namespace Game.UI
                 return;
             }
             _roulettePanel.Spin();
-        }
-
-        private void HandleSkipClicked()
-        {
-            BattleHelper.Manager.SkipPrepare();
         }
 
         private void HandleUltimateClicked()

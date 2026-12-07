@@ -10,13 +10,15 @@ namespace Game.World
         private readonly Sprite[] _idle;
         private readonly Sprite[] _run;
         private readonly Sprite[] _attack;
+        private readonly float _idleFrameSeconds;
         private readonly float _runFrameSeconds;
         private readonly float _attackFrameSeconds;
 
+        private float _idleElapsed;
         private float _runElapsed;
         private float _attackRemain;
 
-        public static UnitSpriteAnim Create(string iconPath, float runFrameSeconds, float attackFrameSeconds)
+        public static UnitSpriteAnim Create(string iconPath, float idleFrameSeconds, float runFrameSeconds, float attackFrameSeconds)
         {
             var name = System.IO.Path.GetFileName(iconPath);
             var run = Collect(name + "_run_");
@@ -30,14 +32,15 @@ namespace Game.World
             {
                 idle = Collect(name + "_");
             }
-            return idle.Length == 0 ? null : new UnitSpriteAnim(idle, run, attack, runFrameSeconds, attackFrameSeconds);
+            return idle.Length == 0 ? null : new UnitSpriteAnim(idle, run, attack, idleFrameSeconds, runFrameSeconds, attackFrameSeconds);
         }
 
-        private UnitSpriteAnim(Sprite[] idle, Sprite[] run, Sprite[] attack, float runFrameSeconds, float attackFrameSeconds)
+        private UnitSpriteAnim(Sprite[] idle, Sprite[] run, Sprite[] attack, float idleFrameSeconds, float runFrameSeconds, float attackFrameSeconds)
         {
             _idle = idle;
             _run = run.Length > 0 ? run : idle;
             _attack = attack.Length > 0 ? attack : idle;
+            _idleFrameSeconds = idleFrameSeconds;
             _runFrameSeconds = runFrameSeconds;
             _attackFrameSeconds = attackFrameSeconds;
         }
@@ -46,6 +49,8 @@ namespace Game.World
 
         public void Reset()
         {
+            // 같은 영웅이 한 칸에 겹쳐 서도 같은 프레임으로 움직이지 않게 시작 위치를 흩뜨린다.
+            _idleElapsed = Random.value * _idle.Length * _idleFrameSeconds;
             _runElapsed = 0f;
             _attackRemain = 0f;
         }
@@ -69,7 +74,8 @@ namespace Game.World
                 return _run[(int)(_runElapsed / _runFrameSeconds) % _run.Length];
             }
             _runElapsed = 0f;
-            return _idle[0];
+            _idleElapsed += deltaTime;
+            return _idle[(int)(_idleElapsed / _idleFrameSeconds) % _idle.Length];
         }
 
         private static Sprite[] Collect(string prefix)

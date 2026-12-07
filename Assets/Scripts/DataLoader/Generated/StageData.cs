@@ -13,6 +13,7 @@ namespace Game.DataLoader
         [JsonProperty("ClearGold")] public int ClearGold { get; private set; }
         [JsonProperty("ClearCard")] public int ClearCard { get; private set; }
         [JsonProperty("ClearMythicStone")] public int ClearMythicStone { get; private set; }
+        [JsonProperty("WaveCount")] public int WaveCount { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

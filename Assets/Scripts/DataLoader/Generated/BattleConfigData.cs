@@ -7,25 +7,14 @@ namespace Game.DataLoader
     {
         [JsonProperty("Id")] public int Id { get; private set; }
         [JsonProperty("StartCoin")] public int StartCoin { get; private set; }
-        [JsonProperty("IncomeSeconds")] public float IncomeSeconds { get; private set; }
         [JsonProperty("BenchCount")] public int BenchCount { get; private set; }
-        [JsonProperty("FieldColumnCountArray")] public int[] FieldColumnCountArray { get; private set; }
-        [JsonProperty("PrepareSeconds")] public float PrepareSeconds { get; private set; }
-        [JsonProperty("WaveCoin")] public int WaveCoin { get; private set; }
-        [JsonProperty("WaveCoinStep")] public int WaveCoinStep { get; private set; }
         [JsonProperty("EnemyGrowthPerWave")] public float EnemyGrowthPerWave { get; private set; }
         [JsonProperty("MythicGrowthPerWave")] public float MythicGrowthPerWave { get; private set; }
         [JsonProperty("StageMultiplier")] public float StageMultiplier { get; private set; }
-        [JsonProperty("EnemyHealthRate")] public float EnemyHealthRate { get; private set; }
         [JsonProperty("EnemyAttackRate")] public float EnemyAttackRate { get; private set; }
-        [JsonProperty("FinalBossMultiplier")] public float FinalBossMultiplier { get; private set; }
         [JsonProperty("SellCoin")] public int SellCoin { get; private set; }
-        [JsonProperty("MythicOverflowCoin")] public int MythicOverflowCoin { get; private set; }
         [JsonProperty("AggroRange")] public float AggroRange { get; private set; }
-        [JsonProperty("SearchRangeBonus")] public float SearchRangeBonus { get; private set; }
-        [JsonProperty("SearchRangeMinimum")] public float SearchRangeMinimum { get; private set; }
         [JsonProperty("MaxDeltaTime")] public float MaxDeltaTime { get; private set; }
-        [JsonProperty("SpawnIntervalJitter")] public float SpawnIntervalJitter { get; private set; }
         [JsonProperty("BossSplashWidth")] public float BossSplashWidth { get; private set; }
         [JsonProperty("BossSplashTargetCount")] public int BossSplashTargetCount { get; private set; }
         [JsonProperty("RangedEnemyRangeThreshold")] public float RangedEnemyRangeThreshold { get; private set; }
@@ -33,11 +22,6 @@ namespace Game.DataLoader
         [JsonProperty("OverlapRate")] public float OverlapRate { get; private set; }
         [JsonProperty("RewardHeroCardCount")] public int RewardHeroCardCount { get; private set; }
         [JsonProperty("FieldWidth")] public float FieldWidth { get; private set; }
-        [JsonProperty("GreatHeroX")] public float GreatHeroX { get; private set; }
-        [JsonProperty("FrontLineX")] public float FrontLineX { get; private set; }
-        [JsonProperty("GridOffsetX")] public float GridOffsetX { get; private set; }
-        [JsonProperty("FieldTopRate")] public float FieldTopRate { get; private set; }
-        [JsonProperty("FieldBottomRate")] public float FieldBottomRate { get; private set; }
         [JsonProperty("EnemySpawnOffset")] public float EnemySpawnOffset { get; private set; }
         [JsonProperty("EnemySpawnJitter")] public float EnemySpawnJitter { get; private set; }
         [JsonProperty("EnemySpeedJitter")] public float EnemySpeedJitter { get; private set; }
@@ -46,28 +30,18 @@ namespace Game.DataLoader
         [JsonProperty("EnemyVisibleMargin")] public float EnemyVisibleMargin { get; private set; }
         [JsonProperty("ProjectileHitDistance")] public float ProjectileHitDistance { get; private set; }
         [JsonProperty("ProjectileSpawnHeight")] public float ProjectileSpawnHeight { get; private set; }
-        [JsonProperty("FieldLeftLimit")] public float FieldLeftLimit { get; private set; }
-        [JsonProperty("FieldRightMargin")] public float FieldRightMargin { get; private set; }
         [JsonProperty("ArriveDistance")] public float ArriveDistance { get; private set; }
-        [JsonProperty("GreatHeroOffsetY")] public float GreatHeroOffsetY { get; private set; }
         [JsonProperty("UnitPickMargin")] public float UnitPickMargin { get; private set; }
         [JsonProperty("GreatHeroPickRadius")] public float GreatHeroPickRadius { get; private set; }
-        [JsonProperty("WaveStartDelay")] public float WaveStartDelay { get; private set; }
         [JsonProperty("SameSideOverlapRate")] public float SameSideOverlapRate { get; private set; }
         [JsonProperty("OtherSideOverlapRate")] public float OtherSideOverlapRate { get; private set; }
         [JsonProperty("SummonDelay")] public float SummonDelay { get; private set; }
         [JsonProperty("SummonInterval")] public float SummonInterval { get; private set; }
         [JsonProperty("JackpotSummonInterval")] public float JackpotSummonInterval { get; private set; }
-        [JsonProperty("HeroLeashDistance")] public float HeroLeashDistance { get; private set; }
-        [JsonProperty("PrepareViewZoom")] public float PrepareViewZoom { get; private set; }
-        [JsonProperty("PrepareViewTopRate")] public float PrepareViewTopRate { get; private set; }
-        [JsonProperty("ViewMoveSeconds")] public float ViewMoveSeconds { get; private set; }
         [JsonProperty("GreatHeroId")] public int GreatHeroId { get; private set; }
-        [JsonProperty("WaveSeconds")] public float WaveSeconds { get; private set; }
         [JsonProperty("ChapterStageCount")] public int ChapterStageCount { get; private set; }
-        [JsonProperty("WaveViewZoom")] public float WaveViewZoom { get; private set; }
         [JsonProperty("SummonStoneHealth")] public float SummonStoneHealth { get; private set; }
-        [JsonProperty("BossDelaySeconds")] public float BossDelaySeconds { get; private set; }
+        [JsonProperty("StartHeroCount")] public int StartHeroCount { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

@@ -45,14 +45,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - game_data
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3bcdb0d452efe4e45b51369d6a2c6c8b
+    m_Address: SpawnConfigData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3feaa85acbc62ef45957666cd938eacd
     m_Address: UpgradeData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 64df82511e768aa4e89a68ef8a94fd1a
-    m_Address: WaveData
+  - m_GUID: 6389eb381a67cab4486b59cea2b7520c
+    m_Address: SpawnKindData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data
@@ -77,12 +83,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7c76533a25aedfb4288d317e6b620fb3
     m_Address: GradeData
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - game_data
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 94612789fcb598841bd618ea0610ce0f
-    m_Address: WaveGroupData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data

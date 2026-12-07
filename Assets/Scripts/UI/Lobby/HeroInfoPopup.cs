@@ -212,12 +212,7 @@ namespace Game.UI
                 return string.Empty;
             }
 
-            var cellCount = 0;
-            var columnArray = GameRoot.Instance.BattleConfigDataContainer.Data.FieldColumnCountArray;
-            for(int i = 0; i < columnArray.Length; ++i)
-            {
-                cellCount += columnArray[i];
-            }
+            var cellCount = Game.Battle.BattleManager.FieldCellCount;
             var percent = Mathf.RoundToInt(hero.HealRate * 100f);
             if (hero.IsHealAround)
             {

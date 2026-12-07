@@ -129,7 +129,7 @@ namespace Game.Battle
                     continue;
                 }
                 if (enemy == target
-                    || (skill.IsAllEnemy && enemy.X < _config.FieldWidth - _config.EnemyVisibleMargin)
+                    || (skill.IsAllEnemy && IsOnField(enemy))
                     || (skill.IsArea && Distance(enemy.X, enemy.Y, target.X, target.Y) < _heroConfig.SkillSplashRadius))
                 {
                     _workList.Add(enemy);

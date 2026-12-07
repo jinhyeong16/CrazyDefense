@@ -1,4 +1,4 @@
-using Game.DataLoader;
+﻿using Game.DataLoader;
 
 namespace Game.Core
 {
@@ -32,8 +32,8 @@ namespace Game.Core
         public HeroLevelDataContainer HeroLevelDataContainer => GetContainer<HeroLevelDataContainer>();
         public StageDataContainer StageDataContainer => GetContainer<StageDataContainer>();
         public UpgradeDataContainer UpgradeDataContainer => GetContainer<UpgradeDataContainer>();
-        public WaveDataContainer WaveDataContainer => GetContainer<WaveDataContainer>();
-        public WaveGroupDataContainer WaveGroupDataContainer => GetContainer<WaveGroupDataContainer>();
+        public SpawnConfigDataContainer SpawnConfigDataContainer => GetContainer<SpawnConfigDataContainer>();
+        public SpawnKindDataContainer SpawnKindDataContainer => GetContainer<SpawnKindDataContainer>();
 
         public static GameRoot Instance
         {

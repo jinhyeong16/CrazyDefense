@@ -8,6 +8,7 @@
         "ClearGold": 1000,
         "ClearCard": 10,
         "ClearMythicStone": 5,
+        "WaveCount": 10,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     },
@@ -20,6 +21,7 @@
         "ClearGold": 2000,
         "ClearCard": 15,
         "ClearMythicStone": 10,
+        "WaveCount": 10,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     },
@@ -32,6 +34,7 @@
         "ClearGold": 3000,
         "ClearCard": 20,
         "ClearMythicStone": 15,
+        "WaveCount": 10,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     }
