@@ -10,13 +10,16 @@ namespace Game.World
     public class FieldCellVisual : BaseComponent
     {
         public const string Path = "World/FieldCellVisual";
+        private const float GapRate = 0.94f;
 
         [SerializeField] private SpriteRenderer _renderer;
 
         public void Place(FieldCell cell)
         {
             CachedTransform.localPosition = new Vector3((float)cell.X, -(float)cell.Y, 0f);
-            CachedTransform.localScale = Vector3.one * ((float)cell.Radius * 2f / _renderer.sprite.bounds.size.x);
+            // 그림은 꼭짓점이 위아래인 육각이고 칸 배치는 꼭짓점이 좌우인 육각이다. 90도 돌려 맞추고 칸 사이를 조금 띄운다
+            CachedTransform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            CachedTransform.localScale = Vector3.one * ((float)cell.Radius * 2f * GapRate / _renderer.sprite.bounds.size.x);
         }
 
         public void SetColor(Color color)

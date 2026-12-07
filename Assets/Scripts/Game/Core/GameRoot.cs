@@ -10,7 +10,9 @@ namespace Game.Core
         public BattleConfigDataContainer BattleConfigDataContainer => GetContainer<BattleConfigDataContainer>();
         public EnemyDataContainer EnemyDataContainer => GetContainer<EnemyDataContainer>();
         public GradeDataContainer GradeDataContainer => GetContainer<GradeDataContainer>();
-        public GreatHeroConfigDataContainer GreatHeroConfigDataContainer => GetContainer<GreatHeroConfigDataContainer>();
+        public GreatHeroDataContainer GreatHeroDataContainer => GetContainer<GreatHeroDataContainer>();
+        // 싸우는 대영웅은 하나다. 누구인지는 BattleConfigData 가 정한다.
+        public GreatHeroData GreatHero => GreatHeroDataContainer.Get(BattleConfigDataContainer.Data.GreatHeroId);
         public HeroConfigDataContainer HeroConfigDataContainer => GetContainer<HeroConfigDataContainer>();
         public HeroDataContainer HeroDataContainer => GetContainer<HeroDataContainer>();
         public ProjectileDataContainer ProjectileDataContainer => GetContainer<ProjectileDataContainer>();

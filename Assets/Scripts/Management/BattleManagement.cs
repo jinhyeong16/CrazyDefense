@@ -84,8 +84,18 @@ namespace Game.UI
                 _selectedBenchIndex = -1;
             }
 
-            var isGridVisible = _hotCellIndex >= 0 || _selectedUnit != null || _selectedBenchIndex >= 0 || _isBenchDragging;
+            // 웨이브 중에는 병사를 옮길 수 없으니 병사를 골라도 칸을 보이지 않는다. 대기석 병사를 출전시킬 때만 보인다
+            var isGridVisible = _hotCellIndex >= 0 || (_selectedUnit != null && _manager.Phase != BattlePhaseType.Wave) || _selectedBenchIndex >= 0 || _isBenchDragging;
             _world.SetSelection(_selectedUnit, _isGreatHeroSelected, isGridVisible, _hotCellIndex);
+            if (_isDragging && _selectedUnit != null && _hotCellIndex >= 0)
+            {
+                var arrowCell = _manager.CellList[_hotCellIndex];
+                _world.SetDragArrow(true, _selectedUnit.X, _selectedUnit.Y, arrowCell.X, arrowCell.Y);
+            }
+            else
+            {
+                _world.SetDragArrow(false, 0d, 0d, 0d, 0d);
+            }
             _world.Tick(deltaTime);
 
             var canSell = _selectedUnit != null && _selectedUnit.IsMythic == false && _isDragging == false;
@@ -173,7 +183,8 @@ namespace Game.UI
 
         private void HandleFieldDragged(PointerEventData eventData)
         {
-            if (_pressedUnit == null)
+            // 웨이브 중에는 병사를 끌어 자리를 바꿀 수 없다. 출전은 대기석에서만 한다
+            if (_pressedUnit == null || _manager.Phase == BattlePhaseType.Wave)
             {
                 return;
             }

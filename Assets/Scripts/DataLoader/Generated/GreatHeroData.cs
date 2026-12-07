@@ -3,7 +3,7 @@ using Newtonsoft.Json;
 
 namespace Game.DataLoader
 {
-    public partial class GreatHeroConfigData : IDataKey<int>, IData
+    public partial class GreatHeroData : IDataKey<int>, IData
     {
         [JsonProperty("Id")] public int Id { get; private set; }
         [JsonProperty("Name")] public string Name { get; private set; }

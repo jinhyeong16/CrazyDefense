@@ -21,7 +21,7 @@ namespace Game.UI
 
         public static Sprite GetGreatHeroSprite()
         {
-            return SpriteLoader.Instance.Get(GameRoot.Instance.GreatHeroConfigDataContainer.Data.IconPath);
+            return SpriteLoader.Instance.Get(GameRoot.Instance.GreatHero.IconPath);
         }
     }
 }

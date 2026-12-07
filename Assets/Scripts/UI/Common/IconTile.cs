@@ -36,7 +36,7 @@ namespace Game.UI
             var root = GameRoot.Instance;
             Hero = null;
             SetIcon(BattleHelper.GetGreatHeroSprite(), HeroHelper.ParseColor(root.GradeDataContainer.Get(GradeType.Legendary).Color),
-                root.GreatHeroConfigDataContainer.Data.Name);
+                root.GreatHero.Name);
         }
 
         public void SetIcon(Sprite sprite, Color frameColor, string name)

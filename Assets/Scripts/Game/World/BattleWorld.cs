@@ -30,6 +30,10 @@ namespace Game.World
         [SerializeField] private Color _cellHotColor = Color.yellow;
         [SerializeField] private float _greatHeroIconSize = 40f;
         [SerializeField] private float _selectRingMargin = 5f;
+        [SerializeField] private int _arrowSortingOrder = 500;
+        [SerializeField] private float _arrowWidth = 3.5f;
+        [SerializeField] private float _arrowHeadLength = 16f;
+        [SerializeField] private float _arrowHeadWidth = 12f;
         [SerializeField] private float _hitShakeSeconds = 0.35f;
         [SerializeField] private float _hitShakeDistance = 2f;
         [Header("Effect")]
@@ -60,6 +64,11 @@ namespace Game.World
         private float _shake;
         private int _lastHealth = -1;
         private float _hitShakeRemain;
+        private float _baseScale;
+        private LineRenderer _arrowLine;
+        private LineRenderer _arrowHead;
+        private float _fieldHeight;
+        private float _prepareBlend;
 
         public double Bind(RectTransform fieldArea)
         {
@@ -70,6 +79,9 @@ namespace Game.World
 
             _fieldOrigin = new Vector3(_cornerArray[1].x, _cornerArray[1].y, 0f);
             _shake = 0f;
+            _baseScale = scale;
+            _fieldHeight = height;
+            _prepareBlend = 1f;
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
             _ground.localPosition = new Vector3(config.FieldWidth / 2f, -height / 2f, 0f);
@@ -170,6 +182,53 @@ namespace Game.World
             PlayEffect(EffectHelper.WorldSummon, unit.X, unit.Y, unit.Radius * _summonEffectRate);
         }
 
+        // 병사를 끌 때 병사에서 놓을 칸까지 잇는 화살표. 선은 월드 좌표라 폭에 전장 배율을 곱한다
+        public void SetDragArrow(bool isVisible, double fromX, double fromY, double toX, double toY)
+        {
+            if (_arrowLine == null)
+            {
+                _arrowLine = CreateArrowLine("DragArrowLine");
+                _arrowHead = CreateArrowLine("DragArrowHead");
+            }
+            var from = ToWorld(fromX, fromY);
+            var to = ToWorld(toX, toY);
+            var scale = _fieldRoot.localScale.x;
+            var length = Vector3.Distance(from, to);
+            var headLength = _arrowHeadLength * scale;
+            isVisible = isVisible && length > headLength;
+            _arrowLine.gameObject.SetActive(isVisible);
+            _arrowHead.gameObject.SetActive(isVisible);
+            if (isVisible == false)
+            {
+                return;
+            }
+
+            var direction = (to - from) / length;
+            var headBase = to - direction * headLength;
+            _arrowLine.startWidth = _arrowWidth * scale;
+            _arrowLine.endWidth = _arrowWidth * scale;
+            _arrowLine.SetPosition(0, from);
+            _arrowLine.SetPosition(1, headBase);
+            _arrowHead.startWidth = _arrowHeadWidth * scale;
+            _arrowHead.endWidth = 0f;
+            _arrowHead.SetPosition(0, headBase);
+            _arrowHead.SetPosition(1, to);
+        }
+
+        private LineRenderer CreateArrowLine(string objectName)
+        {
+            var line = new GameObject(objectName).AddComponent<LineRenderer>();
+            line.transform.SetParent(_fieldRoot, false);
+            line.useWorldSpace = true;
+            line.positionCount = 2;
+            line.numCapVertices = 0;
+            line.sharedMaterial = _greatHeroIcon.sharedMaterial;
+            line.startColor = _cellHotColor;
+            line.endColor = _cellHotColor;
+            line.sortingOrder = _arrowSortingOrder;
+            return line;
+        }
+
         public void SetSelection(BattleUnit selectedUnit, bool isGreatHeroSelected, bool isGridVisible, int hotCellIndex)
         {
             _cellRoot.gameObject.SetActive(isGridVisible);
@@ -195,7 +254,7 @@ namespace Game.World
             if (isGreatHeroSelected)
             {
                 _rangeCircle.localPosition = _greatHeroOrigin;
-                _rangeCircle.localScale = Vector3.one * (GameRoot.Instance.GreatHeroConfigDataContainer.Data.Range * 2f);
+                _rangeCircle.localScale = Vector3.one * (GameRoot.Instance.GreatHero.Range * 2f);
             }
         }
 
@@ -214,9 +273,18 @@ namespace Game.World
                 }
             }
 
+            // 정비 단계에서는 내 칸 위주로 가까이, 웨이브가 시작되면 전장 전체가 보이게 물러난다
+            var config = GameRoot.Instance.BattleConfigDataContainer.Data;
+            var blendTarget = _manager.Phase == BattlePhaseType.Prepare ? 1f : 0f;
+            _prepareBlend = Mathf.MoveTowards(_prepareBlend, blendTarget, deltaTime / config.ViewMoveSeconds);
+            var eased = Mathf.SmoothStep(0f, 1f, _prepareBlend);
+            var viewScale = _baseScale * Mathf.Lerp(1f, config.PrepareViewZoom, eased);
+            _fieldRoot.localScale = new Vector3(viewScale, viewScale, 1f);
+            var viewOrigin = _fieldOrigin + new Vector3(0f, config.PrepareViewTopRate * _fieldHeight * viewScale * eased, 0f);
+
             _shake = Mathf.Max(0f, _shake - _shakeDecay * deltaTime);
             var scale = _fieldRoot.localScale.x * _shake;
-            _fieldRoot.position = _fieldOrigin + new Vector3((float)RandomUtil.Range(-0.5d, 0.5d) * scale, (float)RandomUtil.Range(-0.5d, 0.5d) * scale, 0f);
+            _fieldRoot.position = viewOrigin + new Vector3((float)RandomUtil.Range(-0.5d, 0.5d) * scale, (float)RandomUtil.Range(-0.5d, 0.5d) * scale, 0f);
 
             for(int i = _projectileList.Count - 1; i >= 0; --i)
             {

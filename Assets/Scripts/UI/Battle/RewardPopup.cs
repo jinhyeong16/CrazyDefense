@@ -16,7 +16,6 @@ namespace Game.UI
 
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private GameObject _cardRoot;
-        [SerializeField] private Transform _heroTileRoot;
         [SerializeField] private IconTile _rouletteTile;
         [SerializeField] private GameObject _gambleRoot;
         [SerializeField] private Image _gambleIcon;
@@ -42,7 +41,8 @@ namespace Game.UI
             _gambleRoot.SetActive(false);
             for(int i = 0; i < offer.HeroList.Count; ++i)
             {
-                var tile = IconTile.Auto.CreateForUI(_heroTileRoot);
+                var tile = IconTile.Auto.CreateForUI(_cardRoot.transform);
+                tile.transform.SetSiblingIndex(i); // 룰렛 타일 앞에 같은 레이아웃으로
                 tile.SetHero(offer.HeroList[i]);
                 tile.SetState(true, false, false);
                 tile.Clicked += HandleHeroClicked;
@@ -76,12 +76,20 @@ namespace Game.UI
 
         private void HandleHeroClicked(IconTile tile)
         {
+            if (BattleHelper.Manager.RewardOffer == null)
+            {
+                return;
+            }
             BattleHelper.Manager.ClaimRewardHero(tile.Hero);
             ForcedClose();
         }
 
         private void HandleRouletteClicked(IconTile tile)
         {
+            if (BattleHelper.Manager.RewardOffer == null || _cardRoot.activeSelf == false)
+            {
+                return;
+            }
             _titleText.text = BattleHelper.Manager.RewardOffer.Roulette.Name;
             _result = BattleHelper.Manager.RollRewardRoulette();
             _cardRoot.SetActive(false);
@@ -108,6 +116,10 @@ namespace Game.UI
 
         private void HandleConfirmClicked()
         {
+            if (BattleHelper.Manager.RewardOffer == null)
+            {
+                return;
+            }
             BattleHelper.Manager.ClaimRewardRoulette(_result);
             ForcedClose();
         }

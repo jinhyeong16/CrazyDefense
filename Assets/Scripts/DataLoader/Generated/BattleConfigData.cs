@@ -58,6 +58,11 @@ namespace Game.DataLoader
         [JsonProperty("SummonDelay")] public float SummonDelay { get; private set; }
         [JsonProperty("SummonInterval")] public float SummonInterval { get; private set; }
         [JsonProperty("JackpotSummonInterval")] public float JackpotSummonInterval { get; private set; }
+        [JsonProperty("HeroLeashDistance")] public float HeroLeashDistance { get; private set; }
+        [JsonProperty("PrepareViewZoom")] public float PrepareViewZoom { get; private set; }
+        [JsonProperty("PrepareViewTopRate")] public float PrepareViewTopRate { get; private set; }
+        [JsonProperty("ViewMoveSeconds")] public float ViewMoveSeconds { get; private set; }
+        [JsonProperty("GreatHeroId")] public int GreatHeroId { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

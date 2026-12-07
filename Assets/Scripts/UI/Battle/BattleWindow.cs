@@ -33,6 +33,7 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _bannerText;
         [SerializeField] private TextMeshProUGUI _bannerSubText;
         [SerializeField] private Button _ultimateButton;
+        [SerializeField] private Image _ultimateIcon;
         [SerializeField] private Image _ultimateFill;
         [SerializeField] private TextMeshProUGUI _ultimateText;
         [SerializeField] private Button _sellButton;
@@ -275,6 +276,7 @@ namespace Game.UI
             _coinKey = -1;
             _costKey = -1;
             _ultimateKey = -1;
+            _ultimateIcon.sprite = BattleHelper.GetGreatHeroSprite();
             _selectedBenchIndex = -1;
             _hiddenUnitSet.Clear();
             _bannerGroup.alpha = 0f;
@@ -320,17 +322,19 @@ namespace Game.UI
                 _luckText.text = luckKey > 0 ? Localization.GetString(LocalKey.Battle_Luck, luckKey) : string.Empty;
             }
 
-            if (_coinKey != manager.Coin)
+            var isCoinChanged = _coinKey != manager.Coin;
+            if (isCoinChanged)
             {
                 _coinKey = manager.Coin;
                 _coinText.text = manager.Coin.ToString();
             }
 
             var costKey = manager.IsFreeSpin ? 0 : manager.SpinCost;
-            if (_costKey != costKey)
+            if (_costKey != costKey || isCoinChanged)
             {
                 _costKey = costKey;
-                _spinCostText.text = manager.IsFreeSpin ? Localization.GetString(LocalKey.Battle_Free) : costKey.ToString();
+                var need = manager.IsFreeSpin ? Localization.GetString(LocalKey.Battle_Free) : costKey.ToString();
+                _spinCostText.text = need + " / " + manager.Coin;
             }
 
             var isStop = manager.IsSpinning && _tabType == BattleTabType.Roulette;
@@ -342,7 +346,7 @@ namespace Game.UI
             }
 
             var ultimateKey = Mathf.CeilToInt((float)manager.UltimateSeconds);
-            _ultimateFill.fillAmount = (float)(manager.UltimateSeconds / GameRoot.Instance.GreatHeroConfigDataContainer.Data.UltimateCooldown);
+            _ultimateFill.fillAmount = (float)(manager.UltimateSeconds / GameRoot.Instance.GreatHero.UltimateCooldown);
             if (_ultimateKey != ultimateKey)
             {
                 _ultimateKey = ultimateKey;
@@ -377,7 +381,10 @@ namespace Game.UI
             }
             for(int i = 0; i < _tabOnMarkArray.Length; ++i)
             {
-                _tabOnMarkArray[i].SetActive(i == (int)tabType);
+                if (_tabOnMarkArray[i] != null)
+                {
+                    _tabOnMarkArray[i].SetActive(i == (int)tabType);
+                }
             }
         }
 

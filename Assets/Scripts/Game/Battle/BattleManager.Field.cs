@@ -142,7 +142,7 @@ namespace Game.Battle
 
         public void MoveField(BattleUnit unit, int cellIndex)
         {
-            if (unit.IsDead || cellIndex < 0)
+            if (unit.IsDead || cellIndex < 0 || Phase == BattlePhaseType.Wave)
             {
                 return;
             }
@@ -156,7 +156,7 @@ namespace Game.Battle
 
         public bool ReturnToBench(BattleUnit unit)
         {
-            if (unit.IsDead)
+            if (unit.IsDead || Phase == BattlePhaseType.Wave)
             {
                 return false;
             }

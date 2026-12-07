@@ -28,7 +28,7 @@ namespace Game.Battle
         private BattleConfigData _config;
         private RouletteConfigData _rouletteConfig;
         private HeroConfigData _heroConfig;
-        private GreatHeroConfigData _greatHeroConfig;
+        private GreatHeroData _greatHero;
         private List<BattleUnit> _unitList = new List<BattleUnit>(64);
         private List<BattleUnit> _allyList = new List<BattleUnit>(16);
         private List<BattleUnit> _enemyList = new List<BattleUnit>(48);
@@ -97,7 +97,7 @@ namespace Game.Battle
         public double FieldBottom => FieldHeight * _config.FieldBottomRate;
         public double GreatHeroX => _config.GreatHeroX;
         public double GreatHeroY => (FieldTop + FieldBottom) / 2d + _config.GreatHeroOffsetY;
-        public double GreatHeroMaxHealth => _greatHeroConfig.Health;
+        public double GreatHeroMaxHealth => _greatHero.Health;
         public double DryRate => Math.Min(_rouletteConfig.FailCap, _dryCount * (double)_rouletteConfig.FailStep);
 
         public void StartBattle(int stageId, double fieldHeight)
@@ -106,7 +106,7 @@ namespace Game.Battle
             _config = root.BattleConfigDataContainer.Data;
             _rouletteConfig = root.RouletteConfigDataContainer.Data;
             _heroConfig = root.HeroConfigDataContainer.Data;
-            _greatHeroConfig = root.GreatHeroConfigDataContainer.Data;
+            _greatHero = root.GreatHero;
             Stage = root.StageDataContainer.Get(stageId);
             _stageMultiplier = Math.Pow(_config.StageMultiplier, stageId - 1);
 
@@ -148,8 +148,8 @@ namespace Game.Battle
             _mythicMultiplier = 1d;
             _incomeSeconds = 0d;
             _greatHeroCooldown = 0d;
-            GreatHeroHealth = _greatHeroConfig.Health;
-            UltimateSeconds = _greatHeroConfig.UltimateStartCooldown;
+            GreatHeroHealth = _greatHero.Health;
+            UltimateSeconds = _greatHero.UltimateStartCooldown;
             RewardOffer = null;
 
             for(int row = 0; row < RouletteEvaluator.RowCount; ++row)
@@ -313,7 +313,7 @@ namespace Game.Battle
             for(int i = 0; i < _unitList.Count; ++i)
             {
                 var unit = _unitList[i];
-                if (unit.IsEnemy && unit.IsDead == false && unit.X - _config.FrontLineX < _greatHeroConfig.UltimateRange)
+                if (unit.IsEnemy && unit.IsDead == false && unit.X - _config.FrontLineX < _greatHero.UltimateRange)
                 {
                     _workList.Add(unit);
                 }
@@ -324,12 +324,12 @@ namespace Game.Battle
                 return false;
             }
 
-            UltimateSeconds = _greatHeroConfig.UltimateCooldown;
+            UltimateSeconds = _greatHero.UltimateCooldown;
             for(int i = 0; i < _workList.Count; ++i)
             {
-                Damage(_workList[i], _greatHeroConfig.UltimateDamage);
+                Damage(_workList[i], _greatHero.UltimateDamage);
             }
-            RaiseFloatText(GreatHeroX, FieldTop, _greatHeroConfig.UltimateName, FloatTextType.Notice);
+            RaiseFloatText(GreatHeroX, FieldTop, _greatHero.UltimateName, FloatTextType.Notice);
             return true;
         }
 

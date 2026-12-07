@@ -50,12 +50,12 @@ namespace Game.UI
             OpenInternal();
 
             var root = GameRoot.Instance;
-            var config = root.GreatHeroConfigDataContainer.Data;
+            var config = root.GreatHero;
             var color = HeroHelper.ParseColor(root.GradeDataContainer.Get(GradeType.Legendary).Color);
             _portraitTile.SetGreatHero();
             _gradeChip.color = color;
             _nameText.text = config.Name;
-            _gradeText.text = config.Name;
+            _gradeText.text = Localization.GetString(LocalKey.Lobby_GreatHero);
             _attackTypeText.text = Localization.GetString(LocalKey.Hero_Ranged);
             _raceChip.SetActive(false);
             _firstLabelText.text = Localization.GetString(LocalKey.GreatHero_AutoAttack);

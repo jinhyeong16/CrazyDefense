@@ -76,17 +76,17 @@ namespace Game.Battle
                 return;
             }
 
-            var target = FindNearest(GreatHeroX, GreatHeroY, true, _greatHeroConfig.Range, double.MaxValue);
+            var target = FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range, double.MaxValue);
             if (target == null)
             {
                 return;
             }
-            _greatHeroCooldown = _greatHeroConfig.Cooldown;
-            var data = GameRoot.Instance.ProjectileDataContainer.Get(_greatHeroConfig.ProjectileType);
-            SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, _greatHeroConfig.Attack * _stageMultiplier, false, false);
+            _greatHeroCooldown = _greatHero.Cooldown;
+            var data = GameRoot.Instance.ProjectileDataContainer.Get(_greatHero.ProjectileType);
+            SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, _greatHero.Attack * _stageMultiplier, false, false);
         }
 
-        private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double maxX)
+        private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double maxX, double homeX = 0d, double homeY = 0d, double maxHomeDistance = double.MaxValue)
         {
             BattleUnit best = null;
             var bestDistance = maxDistance;
@@ -94,6 +94,10 @@ namespace Game.Battle
             {
                 var unit = _unitList[i];
                 if (unit.IsDead || unit.IsEnemy != findEnemy || unit.X >= maxX)
+                {
+                    continue;
+                }
+                if (maxHomeDistance < double.MaxValue && Distance(homeX, homeY, unit.X, unit.Y) - unit.Radius > maxHomeDistance)
                 {
                     continue;
                 }
@@ -145,10 +149,18 @@ namespace Game.Battle
             if (Phase == BattlePhaseType.Wave)
             {
                 var search = Math.Max(unit.Range + unit.Radius + _config.SearchRangeBonus, _config.SearchRangeMinimum);
-                target = FindNearest(unit.X, unit.Y, true, search, _config.FieldWidth - _config.EnemyVisibleMargin);
+                var home = _cellList[unit.CellIndex];
+                var leash = _config.HeroLeashDistance + unit.Range + unit.Radius * _config.ReachRadiusRate;
+                target = FindNearest(unit.X, unit.Y, true, search, _config.FieldWidth - _config.EnemyVisibleMargin, home.X, home.Y, leash);
             }
             if (target == null)
             {
+                // 웨이브 중에는 싸우던 자리에 그대로 서 있고, 정비 단계가 되면 제 칸으로 돌아온다
+                if (Phase == BattlePhaseType.Wave)
+                {
+                    unit.IsMoving = false;
+                    return;
+                }
                 ReturnToCell(unit, dt);
                 return;
             }
@@ -157,6 +169,13 @@ namespace Game.Battle
 
         private void UpdateEnemy(BattleUnit unit, double dt)
         {
+            // 화면 밖에서는 쏘지 않고 걸어 들어온다. 아군이 화면 안의 적만 찾는 것과 같은 기준이다
+            if (unit.X > _config.FieldWidth - _config.EnemyVisibleMargin)
+            {
+                unit.X -= unit.MoveSpeed * dt;
+                unit.IsMoving = true;
+                return;
+            }
             var target = FindNearest(unit.X, unit.Y, false, _config.AggroRange + unit.Range, double.MaxValue);
             if (target != null)
             {
@@ -165,7 +184,7 @@ namespace Game.Battle
             }
             if (unit.X - unit.Range - unit.Radius * _config.ReachRadiusRate <= _config.FrontLineX)
             {
-                Engage(unit, null, unit.X, unit.Y, _greatHeroConfig.Radius, true, dt);
+                Engage(unit, null, unit.X, unit.Y, _greatHero.Radius, true, dt);
                 return;
             }
             unit.X -= unit.MoveSpeed * dt;
@@ -428,7 +447,7 @@ namespace Game.Battle
         {
             damage = Math.Max(1d, Math.Round(damage));
             GreatHeroHealth = Math.Max(0d, GreatHeroHealth - damage);
-            RaiseFloatText(GreatHeroX, GreatHeroY - _greatHeroConfig.Radius * 2d, Localization.GetString(LocalKey.Battle_Damage, damage), FloatTextType.AllyDamage);
+            RaiseFloatText(GreatHeroX, GreatHeroY - _greatHero.Radius * 2d, Localization.GetString(LocalKey.Battle_Damage, damage), FloatTextType.AllyDamage);
             GreatHeroDamaged?.Invoke();
             if (GreatHeroHealth <= 0d)
             {

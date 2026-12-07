@@ -82,7 +82,7 @@ MonoBehaviour:
     - game_data
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 952fd274370690b4fa4d3d5e1b8a7215
-    m_Address: GreatHeroConfigData
+    m_Address: GreatHeroData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data
