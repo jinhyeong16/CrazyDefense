@@ -45,7 +45,6 @@ namespace Game.World
         [SerializeField] private float _stoneHitEffectSize = 70f;
         [SerializeField] private float _deathEffectRate = 4f;
         [SerializeField] private float _bossDeathEffectRate = 6f;
-        [SerializeField] private float _summonEffectRate = 5f;
         [SerializeField] private float _splashEffectRate = 2.4f;
         [SerializeField] private float _healEffectRate = 3.4f;
         [SerializeField] private float _castEffectRate = 3.2f;
@@ -201,7 +200,6 @@ namespace Game.World
                 return;
             }
             visual.SetHidden(false);
-            PlayEffect(EffectHelper.WorldSummon, unit.X, unit.Y, unit.Radius * _summonEffectRate);
         }
 
         // 병사를 끌 때 병사에서 놓을 칸까지 잇는 화살표. 선은 월드 좌표라 폭에 전장 배율을 곱한다

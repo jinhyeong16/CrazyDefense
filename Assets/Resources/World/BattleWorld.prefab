@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 36, z: 0}
-  m_LocalScale: {x: 41.600002, y: 12, z: 1}
+  m_LocalScale: {x: 24, y: 12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1062829600123379732}
@@ -502,7 +502,6 @@ MonoBehaviour:
   _stoneHitEffectSize: 70
   _deathEffectRate: 3
   _bossDeathEffectRate: 6
-  _summonEffectRate: 5
   _splashEffectRate: 2.4
   _healEffectRate: 3.4
   _castEffectRate: 3.2
@@ -539,7 +538,7 @@ Transform:
   m_GameObject: {fileID: 4373469616161087533}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.800001, y: 36, z: 0}
+  m_LocalPosition: {x: -11, y: 36, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -618,8 +617,8 @@ Transform:
   m_GameObject: {fileID: 4940619786907493554}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 19.800001, y: 0, z: 0}
-  m_LocalScale: {x: 39.600002, y: 10, z: 1}
+  m_LocalPosition: {x: 11, y: 0, z: 0}
+  m_LocalScale: {x: 22, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1566896074045225086}
@@ -991,7 +990,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 36}
-  m_SizeDelta: {x: 41.600002, y: 12}
+  m_SizeDelta: {x: 24, y: 12}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2781610078407548047
 MeshRenderer:

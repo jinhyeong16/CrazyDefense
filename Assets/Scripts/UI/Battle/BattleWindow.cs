@@ -69,8 +69,10 @@ namespace Game.UI
         [SerializeField] private float _bannerSeconds = 1.4f;
         [Header("Effect")]
         [SerializeField] private float _winEffectSize = 420f;
-        [SerializeField] private float _slotWinEffectSize = 260f;
-        [SerializeField] private float _landEffectSize = 260f;
+        [SerializeField] private float _slotWinEffectSize = 230f;
+        [SerializeField] private float _pillarWidth = 220f;
+        [SerializeField] private float _pillarHeight = 440f;
+        [SerializeField] private float _summonRevealSeconds = 0.3f;
         [SerializeField] private float _confettiEffectSize = 1080f;
         [SerializeField] private float _coinFlyInterval = 0.035f;
         [SerializeField] private float _jackpotShake = 20f;
@@ -226,17 +228,32 @@ namespace Game.UI
 
         public void PlayFlight(Sprite sprite, RouletteCell cell, Vector3 worldPosition, float delay, Action onLand)
         {
+            GetFly(cell, worldPosition, out var from, out var to).Play(sprite, from, to, delay, onLand);
+        }
+
+        // 칸에서 구체가 날아가 자리에 빛기둥이 내려오고, 잠깐 뒤 병사가 나온다
+        public void PlaySummon(RouletteCell cell, Vector3 worldPosition, Action onReveal)
+        {
+            GetFly(cell, worldPosition, out var from, out var to).PlayOrb(from, to, 0f, () => HandleOrbLanded(worldPosition, onReveal));
+        }
+
+        private FlyIcon GetFly(RouletteCell cell, Vector3 worldPosition, out Vector3 from, out Vector3 to)
+        {
             var fly = PrefabLoader.Get<FlyIcon>(FlyIcon.Path);
             fly.CachedTransform.SetParent(_effectRoot, false);
             fly.gameObject.SetActive(true);
             var z = _effectRoot.position.z;
-            var from = _roulettePanel.GetCellPosition(cell);
-            fly.Play(sprite, new Vector3(from.x, from.y, z), new Vector3(worldPosition.x, worldPosition.y, z), delay, onLand);
+            var start = _roulettePanel.GetCellPosition(cell);
+            from = new Vector3(start.x, start.y, z);
+            to = new Vector3(worldPosition.x, worldPosition.y, z);
+            return fly;
         }
 
-        public void PlayLandEffect(Vector3 worldPosition)
+        private void HandleOrbLanded(Vector3 worldPosition, Action onReveal)
         {
-            EffectHelper.PlayUI(EffectHelper.UISummon, _effectRoot, worldPosition, _landEffectSize);
+            var pillar = EffectHelper.PlayUI(EffectHelper.UISummon, _effectRoot, worldPosition, _pillarWidth);
+            pillar.RectTransform.sizeDelta = new Vector2(_pillarWidth, _pillarHeight);
+            Tween.Delay(_summonRevealSeconds, onReveal).SetLink(this);
         }
 
         void IUpdate.OnUpdate(float deltaTime)

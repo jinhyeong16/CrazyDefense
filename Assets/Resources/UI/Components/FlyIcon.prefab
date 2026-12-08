@@ -89,6 +89,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.FlyIcon
   _image: {fileID: 3407732361128443519}
+  _orbSprite: {fileID: 21300000, guid: 8e59a31d5d8c1bd4b90a90a5ae14b439, type: 3}
+  _iconSize: 150
+  _orbSize: 110
   _seconds: 0.45
   _arcHeight: 210
   _startScale: 1.2

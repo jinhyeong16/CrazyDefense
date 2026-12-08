@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Game.Battle;
@@ -17,6 +18,10 @@ namespace Game.World
         [SerializeField] private GameObject _healthRoot;
         [SerializeField] private Transform _healthFill;
         [SerializeField] private SpriteRenderer _healthFillRenderer;
+        [SerializeField] private TextMeshPro _healthText;
+        [SerializeField] private float _healthHeightRate = 0.5f;
+        [SerializeField] private float _walkTilt = 9f;
+        [SerializeField] private float _walkSquash = 0.08f;
         [SerializeField] private Color _allyHealthColor = Color.green;
         [SerializeField] private Color _enemyHealthColor = Color.red;
         [SerializeField] private Color _hitColor = Color.red;
@@ -39,6 +44,7 @@ namespace Game.World
         private float _lungeRemain;
         private float _hitRemain;
         private UnitSpriteAnim _anim;
+        private int _shownHealth;
 
         public BattleUnit Unit => _unit;
 
@@ -65,6 +71,8 @@ namespace Game.World
                 _icon.transform.localScale = Vector3.one * (size / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
             }
             _icon.color = Color.white;
+            _healthRoot.transform.localPosition = new Vector3(0f, size * _healthHeightRate, 0f);
+            _shownHealth = -1;
             _healthFillRenderer.color = unit.IsEnemy ? _enemyHealthColor : _allyHealthColor;
             Tween.Kill(this);
             CachedTransform.localScale = Vector3.one * (float)unit.Radius;
@@ -113,15 +121,25 @@ namespace Game.World
                 }
             }
             var lunge = isAnimated ? 0f : Mathf.Sin(_lungeRemain / _lungeSeconds * Mathf.PI) * _lungeDistance * (_unit.IsEnemy ? -1f : 1f);
-            var bob = _unit.IsMoving && isAnimated == false ? Mathf.Abs(Mathf.Sin(_elapsed * _bobSpeed)) * _bobHeight : 0f;
+            // 걷는 그림이 없는 병사도 걷게 보이도록 이동 중에는 통통 뛰고 좌우로 기우뚱한다. 걷는 그림이 있으면 거기에 겹쳐 쓴다
+            var step = _unit.IsMoving ? Mathf.Sin(_elapsed * _bobSpeed) : 0f;
+            var bob = Mathf.Abs(step) * _bobHeight * (isAnimated ? 0.5f : 1f);
             var hit = _hitRemain / _hitSeconds;
             _motionRoot.localPosition = new Vector3(lunge + hit * _hitPush * (_unit.IsEnemy ? 1f : -1f), bob, 0f);
-            _motionRoot.localScale = new Vector3(1f - hit * _hitSquash, 1f + hit * _hitSquash, 1f);
+            _motionRoot.localRotation = Quaternion.Euler(0f, 0f, -step * _walkTilt);
+            var walkSquash = (1f - Mathf.Abs(step)) * _walkSquash;
+            _motionRoot.localScale = new Vector3(1f - hit * _hitSquash + walkSquash, 1f + hit * _hitSquash - walkSquash, 1f);
             _icon.color = _hitRemain > 0f ? _hitColor : Color.white;
 
             var rate = Mathf.Clamp01((float)(_unit.Health / _unit.MaxHealth));
             _healthRoot.SetActive(rate < 1f || _unit.IsBoss);
             _healthFill.localScale = new Vector3(rate, 1f, 1f);
+            var health = Mathf.CeilToInt((float)_unit.Health);
+            if (health != _shownHealth)
+            {
+                _shownHealth = health;
+                _healthText.SetText("{0}", health);
+            }
             return isHit;
         }
 

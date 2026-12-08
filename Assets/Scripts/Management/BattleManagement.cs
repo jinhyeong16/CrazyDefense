@@ -305,21 +305,15 @@ namespace Game.UI
 
         private void HandleHeroSummoned(BattleUnit unit, int benchIndex, RouletteCell cell)
         {
-            var sprite = BattleHelper.GetHeroSprite(unit.Hero);
             if (benchIndex >= 0)
             {
-                var position = _window.GetBenchPosition(benchIndex);
                 _window.SetBenchHidden(unit, true);
-                _window.PlayFlight(sprite, cell, position, 0f, () =>
-                {
-                    _window.SetBenchHidden(unit, false);
-                    _window.PlayLandEffect(position);
-                });
+                _window.PlaySummon(cell, _window.GetBenchPosition(benchIndex), () => _window.SetBenchHidden(unit, false));
                 return;
             }
 
             _world.SetUnitHidden(unit);
-            _window.PlayFlight(sprite, cell, _world.ToWorld(unit.X, unit.Y), 0f, () =>
+            _window.PlaySummon(cell, _world.ToWorld(unit.X, unit.Y), () =>
             {
                 if (_world != null)
                 {

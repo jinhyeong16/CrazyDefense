@@ -1519,8 +1519,10 @@ MonoBehaviour:
   _introEndSeconds: 0.45
   _bannerSeconds: 1.4
   _winEffectSize: 260
-  _slotWinEffectSize: 260
-  _landEffectSize: 260
+  _slotWinEffectSize: 230
+  _pillarWidth: 220
+  _pillarHeight: 440
+  _summonRevealSeconds: 0.3
   _confettiEffectSize: 620
   _coinFlyInterval: 0.035
   _jackpotShake: 8

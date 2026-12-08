@@ -11,6 +11,9 @@ namespace Game.UI
         public const string Path = "UI/Components/FlyIcon";
 
         [SerializeField] private Image _image;
+        [SerializeField] private Sprite _orbSprite;
+        [SerializeField] private float _iconSize = 150f;
+        [SerializeField] private float _orbSize = 110f;
         [SerializeField] private float _seconds = 0.45f;
         [SerializeField] private float _arcHeight = 210f;
         [SerializeField] private float _startScale = 1.2f;
@@ -25,6 +28,17 @@ namespace Game.UI
 
         public void Play(Sprite sprite, Vector3 from, Vector3 to, float delay, Action onLand)
         {
+            Launch(sprite, _iconSize, from, to, delay, onLand);
+        }
+
+        public void PlayOrb(Vector3 from, Vector3 to, float delay, Action onLand)
+        {
+            Launch(_orbSprite, _orbSize, from, to, delay, onLand);
+        }
+
+        private void Launch(Sprite sprite, float size, Vector3 from, Vector3 to, float delay, Action onLand)
+        {
+            RectTransform.sizeDelta = new Vector2(size, size);
             _from = from;
             _to = to;
             _onLand = onLand;

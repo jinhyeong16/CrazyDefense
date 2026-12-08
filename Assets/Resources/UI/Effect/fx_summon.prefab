@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.1}
 --- !u!222 &3109905425039577237
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -109,4 +109,7 @@ MonoBehaviour:
   - {fileID: -1407212873, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
   - {fileID: -2099176054, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
   - {fileID: 107758936, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: 1142542, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: 1150461, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
+  - {fileID: 1158380, guid: 752d8d94b16a44a4d8872c2b3467dbe5, type: 3}
   _frameSeconds: 0.027

@@ -10,8 +10,8 @@ namespace Game.Battle
     public partial class BattleManager
     {
         // 한 칸에 같은 영웅만 MergeCount 명까지 선다. 자리는 칸 가운데 둘레에 삼각형으로 잡는다 (칸 반지름 비율)
-        private static readonly double[] SlotX = { 0d, -0.5d, 0.5d };
-        private static readonly double[] SlotY = { -0.45d, 0.3d, 0.3d };
+        private static readonly double[] SlotX = { 0d, -1d, 1d };
+        private static readonly double[] SlotY = { -0.8d, 0.5d, 0.5d };
 
         public bool HasRoomFor(HeroData hero)
         {
