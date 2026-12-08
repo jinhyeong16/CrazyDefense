@@ -93,6 +93,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - game_data
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9795478cde09b7f45a63b609d0df4f0f
+    m_Address: GameConfigData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9a2c639be5d8e6c4d9f7043bc26b27cd
     m_Address: HeroAbilityData
     m_ReadOnly: 0

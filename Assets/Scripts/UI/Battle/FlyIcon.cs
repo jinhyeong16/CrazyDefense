@@ -4,22 +4,18 @@ using UnityEngine.UI;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.Core;
+using Game.DataLoader;
 namespace Game.UI
 {
     public class FlyIcon : BaseComponent
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public const string Path = "UI/Components/FlyIcon";
 
         [SerializeField] private Image _image;
         [SerializeField] private Sprite _orbSprite;
-        [SerializeField] private float _iconSize = 150f;
-        [SerializeField] private float _orbSize = 110f;
-        [SerializeField] private float _seconds = 0.45f;
-        [SerializeField] private float _arcHeight = 210f;
-        [SerializeField] private float _startScale = 1.2f;
-        [SerializeField] private float _endScale = 0.7f;
-        [SerializeField] private float _trailSeconds = 0.04f;
-        [SerializeField] private float _trailSize = 90f;
 
         private Action _onLand;
         private Vector3 _from;
@@ -28,12 +24,12 @@ namespace Game.UI
 
         public void Play(Sprite sprite, Vector3 from, Vector3 to, float delay, Action onLand)
         {
-            Launch(sprite, _iconSize, from, to, delay, onLand);
+            Launch(sprite, Config.FlyIconIconSize, from, to, delay, onLand);
         }
 
         public void PlayOrb(Vector3 from, Vector3 to, float delay, Action onLand)
         {
-            Launch(_orbSprite, _orbSize, from, to, delay, onLand);
+            Launch(_orbSprite, Config.FlyIconOrbSize, from, to, delay, onLand);
         }
 
         private void Launch(Sprite sprite, float size, Vector3 from, Vector3 to, float delay, Action onLand)
@@ -47,20 +43,20 @@ namespace Game.UI
             _image.enabled = false;
             CachedTransform.position = from;
             Tween.Kill(this);
-            Tween.Play(_seconds, HandleProgress).SetDelay(delay).SetLink(this).SetOnComplete(HandleComplete);
+            Tween.Play(Config.FlyIconSeconds, HandleProgress).SetDelay(delay).SetLink(this).SetOnComplete(HandleComplete);
         }
 
         private void HandleProgress(float rate)
         {
             _image.enabled = true;
-            var arc = Mathf.Sin(rate * Mathf.PI) * _arcHeight * CachedTransform.lossyScale.y / Mathf.Max(0.0001f, CachedTransform.localScale.y);
+            var arc = Mathf.Sin(rate * Mathf.PI) * Config.FlyIconArcHeight * CachedTransform.lossyScale.y / Mathf.Max(0.0001f, CachedTransform.localScale.y);
             var position = Vector3.LerpUnclamped(_from, _to, rate * rate) + Vector3.up * arc;
             CachedTransform.position = position;
-            CachedTransform.localScale = Vector3.one * Mathf.Lerp(_startScale, _endScale, rate);
-            if (rate - _trailRate >= _trailSeconds / _seconds)
+            CachedTransform.localScale = Vector3.one * Mathf.Lerp(Config.FlyIconStartScale, Config.FlyIconEndScale, rate);
+            if (rate - _trailRate >= Config.FlyIconTrailSeconds / Config.FlyIconSeconds)
             {
                 _trailRate = rate;
-                EffectHelper.PlayUI(EffectHelper.UITrail, CachedTransform.parent, position, _trailSize);
+                EffectHelper.PlayUI(EffectHelper.UITrail, CachedTransform.parent, position, Config.FlyIconTrailSize);
             }
         }
 

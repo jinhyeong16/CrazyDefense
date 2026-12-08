@@ -6,12 +6,14 @@ using Game.Core;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.DataLoader;
 namespace Game.UI
 {
     public class RoulettePanel : BaseComponent
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         [SerializeField] private Transform _reelRoot;
-        [SerializeField] private float _reelPitch = 198f;
         [SerializeField] private TextMeshProUGUI _noticeText;
         [SerializeField] private CanvasGroup _noticeGroup;
         [SerializeField] private GameObject _shutterRoot;
@@ -19,27 +21,6 @@ namespace Game.UI
         [SerializeField] private RectTransform _shutterRight;
         [SerializeField] private Sprite _coinSprite;
         [SerializeField] private Sprite _wildSprite;
-        [Header("Reel")]
-        [SerializeField] private float _firstStopSeconds = 0.7f;
-        [SerializeField] private float _stopStepSeconds = 0.25f;
-        [SerializeField] private float _lastStopSeconds = 1.75f;
-        [SerializeField] private float _reachStopSeconds = 3.4f;
-        [SerializeField] private int _fillBaseCount = 10;
-        [SerializeField] private int _fillStepCount = 5;
-        [SerializeField] private int _lastFillCount = 30;
-        [SerializeField] private int _reachFillCount = 40;
-        [SerializeField] private float _reachBeatSeconds = 0.43f;
-        [Header("Present")]
-        [SerializeField] private float _hitPauseSeconds = 0.26f;
-        [SerializeField] private float _winPauseSeconds = 0.13f;
-        [SerializeField] private float _presentStepSeconds = 0.38f;
-        [SerializeField] private float _presentStepShrinkSeconds = 0.04f;
-        [SerializeField] private float _presentStepMinimumSeconds = 0.18f;
-        [SerializeField] private float _bigWinSeconds = 0.6f;
-        [SerializeField] private float _noticeSeconds = 1.1f;
-        [SerializeField] private float _noticePopSeconds = 0.3f;
-        [SerializeField] private float _noticePopScale = 0.2f;
-        [SerializeField] private float _shutterSeconds = 0.7f;
 
         private RouletteReel[] _reelArray = new RouletteReel[RouletteEvaluator.ColumnCount];
         private Sprite[] _spriteArray = new Sprite[RouletteEvaluator.RowCount];
@@ -63,6 +44,7 @@ namespace Game.UI
         public event Action<SpinOutcome> SpinFinished;
 
         public bool IsBusy { get; private set; }
+        public bool IsJackpot => _outcome != null && _outcome.IsJackpot;
 
         public Vector3 GetCellPosition(RouletteCell cell)
         {
@@ -90,7 +72,7 @@ namespace Game.UI
 
         public void OpenShutter()
         {
-            Tween.Value(1f, 0f, _shutterSeconds, HandleShutter).SetEase(EaseType.InOutCubic).SetLink(this).SetOnComplete(HandleShutterOpened);
+            Tween.Value(1f, 0f, Config.RoulettePanelShutterSeconds, HandleShutter).SetEase(EaseType.InOutCubic).SetLink(this).SetOnComplete(HandleShutterOpened);
         }
 
         public void Spin()
@@ -117,11 +99,11 @@ namespace Game.UI
                 FillColumn(column);
                 if (column < last)
                 {
-                    reel.Spin(_spriteArray, _rollFiller, _fillBaseCount + _fillStepCount * column, _firstStopSeconds + _stopStepSeconds * column, false);
+                    reel.Spin(_spriteArray, _rollFiller, Config.RoulettePanelFillBaseCount + Config.RoulettePanelFillStepCount * column, Config.RoulettePanelFirstStopSeconds + Config.RoulettePanelStopStepSeconds * column, false);
                     continue;
                 }
                 var isReach = _reach != null;
-                reel.Spin(_spriteArray, _rollFiller, isReach ? _reachFillCount : _lastFillCount, isReach ? _reachStopSeconds : _lastStopSeconds, isReach);
+                reel.Spin(_spriteArray, _rollFiller, isReach ? Config.RoulettePanelReachFillCount : Config.RoulettePanelLastFillCount, isReach ? Config.RoulettePanelReachStopSeconds : Config.RoulettePanelLastStopSeconds, isReach);
             }
             _spinHandle = Tween.Loop(HandleSpin).SetLink(this);
             SpinStarted?.Invoke();
@@ -142,7 +124,7 @@ namespace Game.UI
             for(int column = 0; column < _reelArray.Length; ++column)
             {
                 _reelArray[column] = RouletteReel.Auto.CreateForUI(_reelRoot);
-                _reelArray[column].RectTransform.anchoredPosition = new Vector2((column - (_reelArray.Length - 1) / 2f) * _reelPitch, 0f);
+                _reelArray[column].RectTransform.anchoredPosition = new Vector2((column - (_reelArray.Length - 1) / 2f) * Config.RoulettePanelReelPitch, 0f);
             }
         }
 
@@ -183,8 +165,8 @@ namespace Game.UI
             _noticeText.text = Localization.GetString(key, args);
             _noticeGroup.alpha = 1f;
             Tween.Kill(_noticeGroup);
-            Tween.Value(_noticePopScale, 1f, _noticePopSeconds, HandleNoticeScale).SetEase(EaseType.OutBack).SetLink(_noticeGroup);
-            Tween.Fade(_noticeGroup, 0f, _noticeSeconds).SetEase(EaseType.InQuad).SetLink(_noticeGroup);
+            Tween.Value(Config.RoulettePanelNoticePopScale, 1f, Config.RoulettePanelNoticePopSeconds, HandleNoticeScale).SetEase(EaseType.OutBack).SetLink(_noticeGroup);
+            Tween.Fade(_noticeGroup, 0f, Config.RoulettePanelNoticeSeconds).SetEase(EaseType.InQuad).SetLink(_noticeGroup);
         }
 
         private void HandleNoticeScale(float scale)
@@ -231,7 +213,7 @@ namespace Game.UI
             if (_isReachShown && isAllStopped == false)
             {
                 _beatElapsed += deltaTime;
-                if (_beatElapsed >= _reachBeatSeconds)
+                if (_beatElapsed >= Config.RoulettePanelReachBeatSeconds)
                 {
                     _beatElapsed = 0f;
                     ReachBeat?.Invoke();
@@ -265,7 +247,7 @@ namespace Game.UI
             if (_reach != null && _reach.IsHit)
             {
                 ShowNotice(LocalKey.Battle_Hit);
-                Tween.Delay(_hitPauseSeconds, BeginPresent).SetLink(this);
+                Tween.Delay(Config.RoulettePanelHitPauseSeconds, BeginPresent).SetLink(this);
                 return;
             }
             BeginPresent();
@@ -283,7 +265,7 @@ namespace Game.UI
                 }
             }
             WinStarted?.Invoke();
-            Tween.Delay(_winPauseSeconds, PresentNext).SetLink(this);
+            Tween.Delay(Config.RoulettePanelWinPauseSeconds, PresentNext).SetLink(this);
         }
 
         private void PresentNext()
@@ -300,7 +282,7 @@ namespace Game.UI
                 GetCell(pattern.CellList[i]).SetState(true, false, false);
             }
             PatternPresented?.Invoke(pattern);
-            var seconds = Mathf.Max(_presentStepMinimumSeconds, _presentStepSeconds - _presentStepShrinkSeconds * _presentIndex);
+            var seconds = Mathf.Max(Config.RoulettePanelPresentStepMinimumSeconds, Config.RoulettePanelPresentStepSeconds - Config.RoulettePanelPresentStepShrinkSeconds * _presentIndex);
             ++_presentIndex;
             Tween.Delay(seconds, PresentNext).SetLink(this);
         }
@@ -331,7 +313,7 @@ namespace Game.UI
                 ShowNotice(LocalKey.Battle_Lines, count);
             }
             BigWinPresented?.Invoke(count, _outcome.IsJackpot);
-            Tween.Delay(_bigWinSeconds, Complete).SetLink(this);
+            Tween.Delay(Config.RoulettePanelBigWinSeconds, Complete).SetLink(this);
         }
 
         private void Complete()

@@ -5,11 +5,15 @@ using UnityEngine.UI;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.Core;
+using Game.DataLoader;
 namespace Game.UI
 {
     // 가로로 이어 붙인 쪽을 좌우로 밀거나 탭을 눌러 넘긴다
     public class PagePager : BaseComponent, IEndDragHandler, IBeginDragHandler, IDragHandler
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         [SerializeField] private RectTransform _pages;
         [SerializeField] private Button[] _tabButtonArray;
         [SerializeField] private Image[] _dotArray;
@@ -17,8 +21,6 @@ namespace Game.UI
         [SerializeField] private Sprite _tabOffSprite;
         [SerializeField] private Color _dotOnColor = Color.white;
         [SerializeField] private Color _dotOffColor = new Color(1f, 1f, 1f, 0.3f);
-        [SerializeField] private float _swipeDistance = 80f;
-        [SerializeField] private float _slideSeconds = 0.2f;
 
         private int _page;
 
@@ -36,7 +38,7 @@ namespace Game.UI
             }
             else
             {
-                Tween.Value(_pages.anchoredPosition.x, to, _slideSeconds, SetX).SetEase(EaseType.OutQuad).SetLink(this);
+                Tween.Value(_pages.anchoredPosition.x, to, Config.PagerSlideSeconds, SetX).SetEase(EaseType.OutQuad).SetLink(this);
             }
             for(int i = 0; i < _tabButtonArray.Length; ++i)
             {
@@ -49,7 +51,7 @@ namespace Game.UI
         public void OnEndDrag(PointerEventData eventData)
         {
             var delta = eventData.position - eventData.pressPosition;
-            if (IsLocked || Mathf.Abs(delta.x) < _swipeDistance || Mathf.Abs(delta.x) < Mathf.Abs(delta.y))
+            if (IsLocked || Mathf.Abs(delta.x) < Config.PagerSwipeDistance || Mathf.Abs(delta.x) < Mathf.Abs(delta.y))
             {
                 return;
             }

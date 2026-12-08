@@ -12,6 +12,8 @@ namespace Game.UI
 {
     public class RewardPopup : BaseWindow
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public static readonly WindowKey<RewardPopup> Key = new WindowKey<RewardPopup>("UI/Popup/RewardPopup");
 
         [SerializeField] private TextMeshProUGUI _titleText;
@@ -24,8 +26,6 @@ namespace Game.UI
         [SerializeField] private Sprite _rouletteSprite;
         [SerializeField] private Sprite _missSprite;
         [SerializeField] private Color _rouletteColor = Color.gray;
-        [SerializeField] private float _flickerSeconds = 0.07f;
-        [SerializeField] private int _flickerCount = 8;
 
         private List<IconTile> _tileList = new List<IconTile>(2);
         private IReadOnlyList<HeroData> _poolList;
@@ -102,7 +102,7 @@ namespace Game.UI
 
         private void HandleFlicker()
         {
-            if (_flickerIndex >= _flickerCount)
+            if (_flickerIndex >= Config.RewardFlickerCount)
             {
                 _gambleIcon.sprite = _result != null ? BattleHelper.GetHeroSprite(_result) : _missSprite;
                 _gambleText.text = _result != null ? _result.Name : Localization.GetString(LocalKey.Reward_Miss);
@@ -111,7 +111,7 @@ namespace Game.UI
             }
             ++_flickerIndex;
             _gambleIcon.sprite = RandomUtil.Chance(0.5d) ? _missSprite : BattleHelper.GetHeroSprite(RandomUtil.Pick(_poolList));
-            Tween.Delay(_flickerSeconds, HandleFlicker).SetLink(this);
+            Tween.Delay(Config.RewardFlickerSeconds, HandleFlicker).SetLink(this);
         }
 
         private void HandleConfirmClicked()

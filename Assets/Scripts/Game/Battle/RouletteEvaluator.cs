@@ -94,6 +94,19 @@ namespace Game.Battle
             return true;
         }
 
+        public static int GetJackpotSymbol(int[,] grid)
+        {
+            var symbol = WildSymbol;
+            for(int row = 0; row < RowCount; ++row)
+            {
+                for(int column = 0; column < ColumnCount; ++column)
+                {
+                    Merge(ref symbol, grid[row, column]);
+                }
+            }
+            return symbol;
+        }
+
         public static RouletteReach FindReach(int[,] grid, double missRate)
         {
             var reach = new RouletteReach();

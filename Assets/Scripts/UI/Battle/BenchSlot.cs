@@ -5,10 +5,14 @@ using UnityEngine.UI;
 using Game.Battle;
 using Game.UIFramework;
 
+using Game.Core;
+using Game.DataLoader;
 namespace Game.UI
 {
     public class BenchSlot : BaseComponent, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public static readonly PrefabAuto<BenchSlot> Auto = PrefabAuto.Get<BenchSlot>("UI/Components/BenchSlot");
 
         [SerializeField] private Image _frame;
@@ -18,7 +22,6 @@ namespace Game.UI
         [SerializeField] private GameObject _selectMark;
         [SerializeField] private CanvasGroup _group;
         [SerializeField] private Color _emptyColor = Color.gray;
-        [SerializeField] private float _dragAlpha = 0.3f;
 
         private BattleUnit _unit;
 
@@ -61,7 +64,7 @@ namespace Game.UI
             {
                 return;
             }
-            _group.alpha = _dragAlpha;
+            _group.alpha = Config.BenchSlotDragAlpha;
         }
 
         void IDragHandler.OnDrag(PointerEventData eventData)

@@ -4,27 +4,20 @@ using UnityEngine;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.Core;
+using Game.DataLoader;
 namespace Game.UI
 {
     public class RouletteReel : BaseComponent
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public static readonly PrefabAuto<RouletteReel> Auto = PrefabAuto.Get<RouletteReel>("UI/Components/RouletteReel");
 
         private const int VisibleCount = 3;
 
         [SerializeField] private RectTransform _strip;
         [SerializeField] private GameObject _lastMark;
-        [SerializeField] private float _pitch = 178f;
-        [SerializeField] private float _backOvershoot = 1.4f;
-        [SerializeField] private float _crawlPower = 4.2f;
-        [SerializeField] private float _anticipationDistance = 120f;
-        [SerializeField] private float _anticipationEndRate = 0.1f;
-        [SerializeField] private float _blurStartRate = 0.1f;
-        [SerializeField] private float _blurEndRate = 0.6f;
-        [SerializeField] private float _slamRate = 0.8f;
-        [SerializeField] private float _landSeconds = 0.28f;
-        [SerializeField] private float _landDistance = 32f;
-        [SerializeField] private float _landSquash = 0.96f;
 
         private RouletteCellItem[] _itemArray = new RouletteCellItem[VisibleCount + 2];
         private List<Sprite> _spriteList = new List<Sprite>(48);
@@ -64,9 +57,9 @@ namespace Game.UI
 
         public void Spin(Sprite[] finalArray, Func<Sprite> rollFiller, int fillCount, float seconds, bool isCrawl)
         {
-            _total = (fillCount + VisibleCount) * _pitch;
-            var overshoot = isCrawl ? 0f : 4f * _backOvershoot * _backOvershoot * _backOvershoot / (27f * (_backOvershoot + 1f) * (_backOvershoot + 1f));
-            _leadCount = 1 + Mathf.CeilToInt(_total * overshoot / _pitch);
+            _total = (fillCount + VisibleCount) * Config.RouletteReelPitch;
+            var overshoot = isCrawl ? 0f : 4f * Config.RouletteReelBackOvershoot * Config.RouletteReelBackOvershoot * Config.RouletteReelBackOvershoot / (27f * (Config.RouletteReelBackOvershoot + 1f) * (Config.RouletteReelBackOvershoot + 1f));
+            _leadCount = 1 + Mathf.CeilToInt(_total * overshoot / Config.RouletteReelPitch);
 
             _spriteList.Clear();
             for(int i = 0; i < _leadCount; ++i)
@@ -92,9 +85,9 @@ namespace Game.UI
 
         public void Slam()
         {
-            if (IsSpinning && _isCrawl == false && _elapsed < _seconds * _slamRate)
+            if (IsSpinning && _isCrawl == false && _elapsed < _seconds * Config.RouletteReelSlamRate)
             {
-                _elapsed = _seconds * _slamRate;
+                _elapsed = _seconds * Config.RouletteReelSlamRate;
             }
         }
 
@@ -112,26 +105,26 @@ namespace Game.UI
                 IsSpinning = false;
                 _lastMark.SetActive(false);
                 Rest();
-                Tween.Value(1f, 0f, _landSeconds, HandleLand).SetEase(EaseType.OutBack).SetLink(this);
+                Tween.Value(1f, 0f, Config.RouletteReelLandSeconds, HandleLand).SetEase(EaseType.OutBack).SetLink(this);
                 return true;
             }
 
-            var eased = _isCrawl ? 1f - Mathf.Pow(1f - rate, _crawlPower) : Back(rate);
-            var anticipation = _anticipationDistance * Mathf.Sin(Mathf.Min(1f, rate / _anticipationEndRate) * Mathf.PI);
-            Layout(_total * eased - anticipation, rate > _blurStartRate && rate < _blurEndRate);
+            var eased = _isCrawl ? 1f - Mathf.Pow(1f - rate, Config.RouletteReelCrawlPower) : Back(rate);
+            var anticipation = Config.RouletteReelAnticipationDistance * Mathf.Sin(Mathf.Min(1f, rate / Config.RouletteReelAnticipationEndRate) * Mathf.PI);
+            Layout(_total * eased - anticipation, rate > Config.RouletteReelBlurStartRate && rate < Config.RouletteReelBlurEndRate);
             return false;
         }
 
         private float Back(float rate)
         {
             var value = rate - 1f;
-            return 1f + (_backOvershoot + 1f) * value * value * value + _backOvershoot * value * value;
+            return 1f + (Config.RouletteReelBackOvershoot + 1f) * value * value * value + Config.RouletteReelBackOvershoot * value * value;
         }
 
         private void Layout(float position, bool isBlur)
         {
-            var offset = _leadCount * _pitch + _total - position;
-            var first = Mathf.FloorToInt(offset / _pitch);
+            var offset = _leadCount * Config.RouletteReelPitch + _total - position;
+            var first = Mathf.FloorToInt(offset / Config.RouletteReelPitch);
             for(int i = 0; i < _itemArray.Length; ++i)
             {
                 var index = first + i;
@@ -144,7 +137,7 @@ namespace Game.UI
                 }
                 item.SetSymbol(_spriteList[index]);
                 item.SetBlur(isBlur);
-                item.RectTransform.anchoredPosition = new Vector2(0f, offset - index * _pitch - _pitch * 0.5f);
+                item.RectTransform.anchoredPosition = new Vector2(0f, offset - index * Config.RouletteReelPitch - Config.RouletteReelPitch * 0.5f);
             }
         }
 
@@ -160,14 +153,14 @@ namespace Game.UI
                 }
                 item.SetSymbol(_restArray[i]);
                 item.SetBlur(false);
-                item.RectTransform.anchoredPosition = new Vector2(0f, -i * _pitch - _pitch * 0.5f);
+                item.RectTransform.anchoredPosition = new Vector2(0f, -i * Config.RouletteReelPitch - Config.RouletteReelPitch * 0.5f);
             }
         }
 
         private void HandleLand(float rate)
         {
-            _strip.anchoredPosition = new Vector2(0f, -_landDistance * rate);
-            _strip.localScale = new Vector3(1f, Mathf.LerpUnclamped(1f, _landSquash, rate), 1f);
+            _strip.anchoredPosition = new Vector2(0f, -Config.RouletteReelLandDistance * rate);
+            _strip.localScale = new Vector3(1f, Mathf.LerpUnclamped(1f, Config.RouletteReelLandSquash, rate), 1f);
         }
     }
 }

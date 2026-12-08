@@ -12,7 +12,6 @@ namespace Game.Battle
     {
         public List<RoulettePattern> PatternList = new List<RoulettePattern>(8);
         public bool IsJackpot;
-        public bool IsFiveLine;
         public int UnitCount;
         public int CoinCount;
     }
@@ -109,7 +108,7 @@ namespace Game.Battle
         public int WaveCount => Stage.WaveCount;
         public double WaveLength => _spawn.WaveSeconds;
         public double FieldWidth => _config.FieldWidth;
-        public int SpinCost => _rouletteConfig.SpinCost + _spinCount / _rouletteConfig.SpinCostIncreaseEvery;
+        public int SpinCost => _rouletteConfig.SpinCost + _spinCount * _rouletteConfig.SpinCostIncrease;
         public int LuckCost => (int)Math.Round(_rouletteConfig.LuckBaseCost * (1d + LuckLevel * _rouletteConfig.LuckCostGrowth));
         public bool IsLuckMax => LuckLevel >= _rouletteConfig.LuckMaxLevel;
         public bool IsFighting => Phase == BattlePhaseType.Wave;
@@ -280,52 +279,71 @@ namespace Game.Battle
         {
             var root = GameRoot.Instance;
             var outcome = _spinOutcome;
-            outcome.IsFiveLine = false;
             outcome.UnitCount = 0;
             outcome.CoinCount = 0;
             IsSpinning = false;
 
             RouletteEvaluator.Evaluate(_grid, outcome.PatternList);
-            var isAllSame = RouletteEvaluator.IsJackpot(_grid);
+            var isJackpot = RouletteEvaluator.IsJackpot(_grid);
             var hasHero = false;
             var delay = (double)_config.SummonDelay;
-            for(int i = 0; i < outcome.PatternList.Count; ++i)
+            if (isJackpot)
             {
-                var pattern = outcome.PatternList[i];
-                var line = root.RouletteLineDataContainer.Get(pattern.LineType);
-                if (pattern.Symbol == RouletteEvaluator.CoinSymbol)
-                {
-                    outcome.CoinCount += line.CoinCount * (isAllSame ? _rouletteConfig.JackpotCoinMultiplier : 1);
-                    continue;
-                }
-
+                // 15칸이 전부 같을 때만 잭팟이다. 그 영웅(영웅이 아니면 무작위 영웅)을 정해진 수만큼, 코인도 정해진 만큼 준다
                 hasHero = true;
-                if (pattern.LineType == RouletteLineType.Horizontal5 && outcome.IsFiveLine == false)
+                var symbol = RouletteEvaluator.GetJackpotSymbol(_grid);
+                _heroWorkList.Clear();
+                if (symbol > RouletteEvaluator.CoinSymbol)
                 {
-                    outcome.IsFiveLine = true;
-                    _heroWorkList.Clear();
+                    var jackpotHero = root.HeroDataContainer.Get(symbol);
+                    for(int j = 0; j < _rouletteConfig.JackpotHeroCount; ++j)
+                    {
+                        _heroWorkList.Add(jackpotHero);
+                    }
+                }
+                else
+                {
                     _heroWorkList.AddRange(root.HeroDataContainer.RouletteHeroList);
                     RandomUtil.Shuffle(_heroWorkList);
-                    var count = Math.Min(_rouletteConfig.JackpotHeroCount, _heroWorkList.Count);
-                    for(int j = 0; j < count; ++j)
+                    if (_heroWorkList.Count > _rouletteConfig.JackpotHeroCount)
                     {
-                        _summonList.Add(new SummonEntry { Hero = _heroWorkList[j], Delay = delay, Cell = pattern.CellList[j % pattern.CellList.Count] });
-                        delay += _config.JackpotSummonInterval;
+                        _heroWorkList.RemoveRange(_rouletteConfig.JackpotHeroCount, _heroWorkList.Count - _rouletteConfig.JackpotHeroCount);
                     }
-                    outcome.UnitCount += count;
-                    continue;
                 }
-
-                var hero = root.HeroDataContainer.Get(pattern.Symbol);
-                for(int j = 0; j < line.HeroCount; ++j)
+                for(int j = 0; j < _heroWorkList.Count; ++j)
                 {
-                    _summonList.Add(new SummonEntry { Hero = hero, Delay = delay, Cell = pattern.CellList[j % pattern.CellList.Count] });
-                    delay += _config.SummonInterval;
+                    var cell = new RouletteCell(j % RouletteEvaluator.RowCount, j / RouletteEvaluator.RowCount % RouletteEvaluator.ColumnCount);
+                    _summonList.Add(new SummonEntry { Hero = _heroWorkList[j], Delay = delay, Cell = cell });
+                    delay += _config.JackpotSummonInterval;
                 }
-                outcome.UnitCount += line.HeroCount;
+                outcome.UnitCount = _heroWorkList.Count;
+                outcome.CoinCount = _rouletteConfig.JackpotCoinCount;
+            }
+            else
+            {
+                // 이어진 칸 수가 3, 4, 5로 늘수록 영웅과 코인이 같이 는다. 코인 줄은 코인만 준다
+                for(int i = 0; i < outcome.PatternList.Count; ++i)
+                {
+                    var pattern = outcome.PatternList[i];
+                    var line = root.RouletteLineDataContainer.Get(pattern.LineType);
+                    outcome.CoinCount += line.CoinCount;
+                    if (pattern.Symbol == RouletteEvaluator.CoinSymbol)
+                    {
+                        continue;
+                    }
+
+                    hasHero = true;
+                    var hero = root.HeroDataContainer.Get(pattern.Symbol);
+                    for(int j = 0; j < line.HeroCount; ++j)
+                    {
+                        _summonList.Add(new SummonEntry { Hero = hero, Delay = delay, Cell = pattern.CellList[j % pattern.CellList.Count] });
+                        delay += _config.SummonInterval;
+                    }
+                    outcome.UnitCount += line.HeroCount;
+                }
             }
 
-            outcome.IsJackpot = isAllSame || outcome.IsFiveLine;
+            outcome.IsJackpot = isJackpot;
             _dryCount = hasHero ? 0 : _dryCount + 1;
             Coin += outcome.CoinCount;
             Touch();

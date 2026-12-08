@@ -5,16 +5,17 @@ using Game.UI;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.Core;
+using Game.DataLoader;
 namespace Game.World
 {
     public class FloatTextVisual : BaseComponent
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public const string Path = "World/FloatTextVisual";
 
         [SerializeField] private TextMeshPro _text;
-        [SerializeField] private float _seconds = 0.9f;
-        [SerializeField] private float _riseDistance = 32f;
-        [SerializeField] private float _fadeStartRate = 0.55f;
 
         private Vector3 _origin;
 
@@ -24,13 +25,13 @@ namespace Game.World
             _text.text = floatText.Text;
             _text.color = color;
             CachedTransform.localPosition = _origin;
-            Tween.Play(_seconds, HandleProgress).SetLink(this).SetOnComplete(HandleComplete);
+            Tween.Play(Config.FloatTextSeconds, HandleProgress).SetLink(this).SetOnComplete(HandleComplete);
         }
 
         private void HandleProgress(float rate)
         {
-            CachedTransform.localPosition = _origin + Vector3.up * (_riseDistance * rate);
-            _text.alpha = 1f - Mathf.Clamp01((rate - _fadeStartRate) / (1f - _fadeStartRate));
+            CachedTransform.localPosition = _origin + Vector3.up * (Config.FloatTextRiseDistance * rate);
+            _text.alpha = 1f - Mathf.Clamp01((rate - Config.FloatTextFadeStartRate) / (1f - Config.FloatTextFadeStartRate));
         }
 
         private void HandleComplete()

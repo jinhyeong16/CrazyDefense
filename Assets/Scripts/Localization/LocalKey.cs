@@ -71,8 +71,8 @@ namespace Game
         Battle_Owned,  // 보유
         Battle_NotOwned,  // 미보유
         Battle_Count,  // {0}/{1}
-        Battle_Reach,  // 리치!
-        Battle_Hit,  // HIT!
+        Battle_Reach,  // 한 칸만 더!
+        Battle_Hit,  // 성공!
         Battle_Jackpot,  // JACKPOT!!
         Battle_Double,  // DOUBLE!
         Battle_Triple,  // TRIPLE!

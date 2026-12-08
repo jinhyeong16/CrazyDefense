@@ -54,16 +54,21 @@ namespace Game.Core
             _titleWindow.SetConstantDepth();
             _titleWindow.Play(HandleTitleRevealed);
 
+            _titleWindow.SetProgress(0.05f, "데이터 읽는 중...");
             await DataManager.Instance.InitializeAsync(cancellationToken);
+            _titleWindow.SetProgress(0.5f, "그림 읽는 중...");
             await SpriteLoader.Instance.LoadAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
 
+            _titleWindow.SetProgress(0.8f, "화면 준비 중...");
+            await Task.Yield();
             var gameManager = GameManager.Instance;
             gameManager.transform.SetParent(_managerRoot);
             gameManager.Bootstrap();
 
             AddManagement<LobbyManagement>();
             AddManagement<BattleManagement>().BindObjectRoot(_objectRoot);
+            BaseManagement.Get<LobbyManagement>().Prepare();
             _titleWindow.CompleteTask();
         }
 

@@ -7,13 +7,13 @@ namespace Game.DataLoader
     {
         [JsonProperty("Id")] public int Id { get; private set; }
         [JsonProperty("SpinCost")] public int SpinCost { get; private set; }
-        [JsonProperty("SpinCostIncreaseEvery")] public int SpinCostIncreaseEvery { get; private set; }
+        [JsonProperty("SpinCostIncrease")] public int SpinCostIncrease { get; private set; }
         [JsonProperty("FailStep")] public float FailStep { get; private set; }
         [JsonProperty("FailCap")] public float FailCap { get; private set; }
         [JsonProperty("CoinWeight")] public double CoinWeight { get; private set; }
         [JsonProperty("WildWeight")] public double WildWeight { get; private set; }
         [JsonProperty("JackpotHeroCount")] public int JackpotHeroCount { get; private set; }
-        [JsonProperty("JackpotCoinMultiplier")] public int JackpotCoinMultiplier { get; private set; }
+        [JsonProperty("JackpotCoinCount")] public int JackpotCoinCount { get; private set; }
         [JsonProperty("LuckMaxLevel")] public int LuckMaxLevel { get; private set; }
         [JsonProperty("LuckBaseCost")] public int LuckBaseCost { get; private set; }
         [JsonProperty("LuckCostGrowth")] public float LuckCostGrowth { get; private set; }

@@ -15,6 +15,8 @@ namespace Game.DataLoader
         private Dictionary<Type, IDataContainer> _typeContainerDict = new Dictionary<Type, IDataContainer>(32);
         private bool _initialized;
 
+        public bool IsInitialized => _initialized;
+
         public const string GameDataLabel = "game_data";
 
         // 도메인 리로드 없이 플레이에 들어가면 정적 값이 남으므로 플레이마다 비운다.

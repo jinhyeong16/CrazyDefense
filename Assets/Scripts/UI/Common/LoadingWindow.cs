@@ -3,16 +3,17 @@ using UnityEngine;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.Core;
+using Game.DataLoader;
 namespace Game.UI
 {
     public class LoadingWindow : BaseWindow
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public static readonly WindowKey<LoadingWindow> Key = new WindowKey<LoadingWindow>("UI/Windows/LoadingWindow");
 
         [SerializeField] private CanvasGroup _canvasGroup;
-        [SerializeField] private float _fadeInSeconds = 0.38f;
-        [SerializeField] private float _holdSeconds = 0.42f;
-        [SerializeField] private float _fadeOutSeconds = 0.38f;
 
         private Action _onCovered;
         private Action _onRevealed;
@@ -29,7 +30,7 @@ namespace Game.UI
             _onRevealed = onRevealed;
             OpenInternal();
             _canvasGroup.alpha = 0f;
-            Tween.Fade(_canvasGroup, 1f, _fadeInSeconds).SetOnComplete(HandleCovered);
+            Tween.Fade(_canvasGroup, 1f, Config.LoadingFadeInSeconds).SetOnComplete(HandleCovered);
         }
 
         protected override void OnClose()
@@ -44,7 +45,7 @@ namespace Game.UI
             var covered = _onCovered;
             _onCovered = null;
             covered?.Invoke();
-            Tween.Delay(_holdSeconds, HandleRevealed).SetLink(_canvasGroup);
+            Tween.Delay(Config.LoadingHoldSeconds, HandleRevealed).SetLink(_canvasGroup);
         }
 
         private void HandleRevealed()
@@ -52,7 +53,7 @@ namespace Game.UI
             var revealed = _onRevealed;
             _onRevealed = null;
             revealed?.Invoke();
-            Tween.Fade(_canvasGroup, 0f, _fadeOutSeconds).SetOnComplete(ForcedClose);
+            Tween.Fade(_canvasGroup, 0f, Config.LoadingFadeOutSeconds).SetOnComplete(ForcedClose);
         }
     }
 }

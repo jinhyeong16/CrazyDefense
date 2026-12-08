@@ -8,10 +8,13 @@ using Game.UI;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.DataLoader;
 namespace Game.World
 {
     public class BattleWorld : BaseComponent
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public const string Path = "World/BattleWorld";
         private const string StoneIconPath = "summon_stone";
 
@@ -31,31 +34,6 @@ namespace Game.World
         [SerializeField] private Color _cellFreeColor = Color.white;
         [SerializeField] private Color _cellUsedColor = Color.gray;
         [SerializeField] private Color _cellHotColor = Color.yellow;
-        [SerializeField] private float _greatHeroIconSize = 40f;
-        [SerializeField] private float _stoneIconRate = 2f;
-        [SerializeField] private float _selectRingMargin = 5f;
-        [SerializeField] private int _arrowSortingOrder = 500;
-        [SerializeField] private float _arrowWidth = 3.5f;
-        [SerializeField] private float _arrowHeadLength = 16f;
-        [SerializeField] private float _arrowHeadWidth = 12f;
-        [SerializeField] private float _hitShakeSeconds = 0.35f;
-        [SerializeField] private float _hitShakeDistance = 2f;
-        [Header("Effect")]
-        [SerializeField] private float _hitEffectRate = 2.6f;
-        [SerializeField] private float _stoneHitEffectSize = 70f;
-        [SerializeField] private float _deathEffectRate = 4f;
-        [SerializeField] private float _bossDeathEffectRate = 6f;
-        [SerializeField] private float _splashEffectRate = 2.4f;
-        [SerializeField] private float _healEffectRate = 3.4f;
-        [SerializeField] private float _castEffectRate = 3.2f;
-        [SerializeField] private float _muzzleEffectSize = 16f;
-        [SerializeField] private float _muzzleOffset = 14f;
-        [SerializeField] private float _shakeDecay = 45f;
-        [SerializeField] private float _deathShake = 1.2f;
-        [SerializeField] private float _deathShakeLimit = 10f;
-        [SerializeField] private float _splashShake = 1.5f;
-        [SerializeField] private float _splashShakeLimit = 18f;
-        [SerializeField] private float _bossDeathShake = 26f;
 
         private Dictionary<BattleUnit, UnitVisual> _unitVisualDict = new Dictionary<BattleUnit, UnitVisual>(64);
         private List<ProjectileVisual> _projectileList = new List<ProjectileVisual>(32);
@@ -87,7 +65,7 @@ namespace Game.World
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
             // 악마가 화면 밖에서 걸어 들어오므로 바닥을 사방으로 늘려 둔다
-            var extend = config.FieldWidth;
+            var extend = config.FieldWidth * 2f;
             _ground.localPosition = new Vector3(config.FieldWidth / 2f, -height / 2f, 0f);
             _ground.localScale = new Vector3(config.FieldWidth + extend * 2f, height + extend * 2f, 1f);
             return height;
@@ -106,13 +84,13 @@ namespace Game.World
 
             var sprite = BattleHelper.GetGreatHeroSprite();
             _greatHeroIcon.sprite = sprite;
-            _greatHeroIcon.transform.localScale = Vector3.one * (_greatHeroIconSize / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
+            _greatHeroIcon.transform.localScale = Vector3.one * (Config.BattleWorldGreatHeroIconSize / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
             _greatHeroOrigin = new Vector3((float)_manager.GreatHeroX, -(float)_manager.GreatHeroY, 0f);
             _greatHeroRoot.localPosition = _greatHeroOrigin;
 
             var stoneSprite = SpriteLoader.Instance.Get(StoneIconPath);
             _stoneIcon.sprite = stoneSprite;
-            _stoneIcon.transform.localScale = Vector3.one * ((float)_manager.StoneRadius * _stoneIconRate / Mathf.Max(stoneSprite.bounds.size.x, stoneSprite.bounds.size.y));
+            _stoneIcon.transform.localScale = Vector3.one * ((float)_manager.StoneRadius * Config.BattleWorldStoneIconRate / Mathf.Max(stoneSprite.bounds.size.x, stoneSprite.bounds.size.y));
             _stoneOrigin = new Vector3((float)_manager.StoneX, -(float)_manager.StoneY, 0f);
             _stoneRoot.localPosition = _stoneOrigin;
             _lastHealth = -1;
@@ -214,7 +192,7 @@ namespace Game.World
             var to = ToWorld(toX, toY);
             var scale = _fieldRoot.localScale.x;
             var length = Vector3.Distance(from, to);
-            var headLength = _arrowHeadLength * scale;
+            var headLength = Config.BattleWorldArrowHeadLength * scale;
             isVisible = isVisible && length > headLength;
             _arrowLine.gameObject.SetActive(isVisible);
             _arrowHead.gameObject.SetActive(isVisible);
@@ -225,11 +203,11 @@ namespace Game.World
 
             var direction = (to - from) / length;
             var headBase = to - direction * headLength;
-            _arrowLine.startWidth = _arrowWidth * scale;
-            _arrowLine.endWidth = _arrowWidth * scale;
+            _arrowLine.startWidth = Config.BattleWorldArrowWidth * scale;
+            _arrowLine.endWidth = Config.BattleWorldArrowWidth * scale;
             _arrowLine.SetPosition(0, from);
             _arrowLine.SetPosition(1, headBase);
-            _arrowHead.startWidth = _arrowHeadWidth * scale;
+            _arrowHead.startWidth = Config.BattleWorldArrowHeadWidth * scale;
             _arrowHead.endWidth = 0f;
             _arrowHead.SetPosition(0, headBase);
             _arrowHead.SetPosition(1, to);
@@ -245,7 +223,7 @@ namespace Game.World
             line.sharedMaterial = _greatHeroIcon.sharedMaterial;
             line.startColor = _cellHotColor;
             line.endColor = _cellHotColor;
-            line.sortingOrder = _arrowSortingOrder;
+            line.sortingOrder = Config.BattleWorldArrowSortingOrder;
             return line;
         }
 
@@ -262,7 +240,7 @@ namespace Game.World
             {
                 var position = new Vector3((float)selectedUnit.X, -(float)selectedUnit.Y, 0f);
                 _selectRing.localPosition = position;
-                _selectRing.localScale = Vector3.one * (((float)selectedUnit.Radius + _selectRingMargin) * 2f);
+                _selectRing.localScale = Vector3.one * (((float)selectedUnit.Radius + Config.BattleWorldSelectRingMargin) * 2f);
                 _rangeCircle.localPosition = position;
                 _rangeCircle.localScale = Vector3.one * ((float)(selectedUnit.Range + selectedUnit.Radius) * 2f);
                 return;
@@ -285,11 +263,11 @@ namespace Game.World
                 var hitPath = EffectHelper.GetHitPath(pair.Key.HitStyle, pair.Key.HitProjectile);
                 if (hitPath != null)
                 {
-                    PlayEffect(hitPath, pair.Key.X, pair.Key.Y, pair.Key.Radius * _hitEffectRate);
+                    PlayEffect(hitPath, pair.Key.X, pair.Key.Y, pair.Key.Radius * Config.BattleWorldHitEffectRate);
                 }
             }
 
-            _shake = Mathf.Max(0f, _shake - _shakeDecay * deltaTime);
+            _shake = Mathf.Max(0f, _shake - Config.BattleWorldShakeDecay * deltaTime);
             var shakeRange = _fieldRoot.localScale.x * _shake;
             _fieldRoot.position = _fieldOrigin + new Vector3((float)RandomUtil.Range(-0.5d, 0.5d) * shakeRange, (float)RandomUtil.Range(-0.5d, 0.5d) * shakeRange, 0f);
 
@@ -300,8 +278,8 @@ namespace Game.World
                 {
                     if (projectile.SplashRadius > 0f)
                     {
-                        PlayEffect(projectile.SplashEffectPath, projectile.X, projectile.Y, projectile.SplashRadius * _splashEffectRate);
-                        AddShake(_splashShake, _splashShakeLimit);
+                        PlayEffect(projectile.SplashEffectPath, projectile.X, projectile.Y, projectile.SplashRadius * Config.BattleWorldSplashEffectRate);
+                        AddShake(Config.BattleWorldSplashShake, Config.BattleWorldSplashShakeLimit);
                     }
                     PrefabLoader.Release(projectile);
                     _projectileList.RemoveAt(i);
@@ -319,7 +297,7 @@ namespace Game.World
             }
 
             _hitShakeRemain = Mathf.Max(0f, _hitShakeRemain - deltaTime);
-            var shake = _hitShakeRemain > 0f ? Mathf.Sin(_hitShakeRemain * 60f) * _hitShakeDistance : 0f;
+            var shake = _hitShakeRemain > 0f ? Mathf.Sin(_hitShakeRemain * 60f) * Config.BattleWorldHitShakeDistance : 0f;
             _stoneRoot.localPosition = _stoneOrigin + Vector3.right * shake;
         }
 
@@ -358,12 +336,12 @@ namespace Game.World
             }
             if (unit.IsBoss)
             {
-                PlayEffect(EffectHelper.WorldExplosion, unit.X, unit.Y, unit.Radius * _bossDeathEffectRate);
-                AddShake(_bossDeathShake, _bossDeathShake);
+                PlayEffect(EffectHelper.WorldExplosion, unit.X, unit.Y, unit.Radius * Config.BattleWorldBossDeathEffectRate);
+                AddShake(Config.BattleWorldBossDeathShake, Config.BattleWorldBossDeathShake);
                 return;
             }
-            PlayEffect(EffectHelper.WorldPoof, unit.X, unit.Y, unit.Radius * _deathEffectRate);
-            AddShake(_deathShake, _deathShakeLimit);
+            PlayEffect(EffectHelper.WorldPoof, unit.X, unit.Y, unit.Radius * Config.BattleWorldDeathEffectRate);
+            AddShake(Config.BattleWorldDeathShake, Config.BattleWorldDeathShakeLimit);
         }
 
         private void PlayEffect(string path, double x, double y, double size)
@@ -381,7 +359,7 @@ namespace Game.World
             var castPath = HeroHelper.GetAttackStyle(unit.Hero).CastEffectPath;
             if (string.IsNullOrEmpty(castPath) == false)
             {
-                PlayEffect(castPath, unit.X, unit.Y, unit.Radius * _castEffectRate);
+                PlayEffect(castPath, unit.X, unit.Y, unit.Radius * Config.BattleWorldCastEffectRate);
             }
         }
 
@@ -392,7 +370,7 @@ namespace Game.World
                 return;
             }
             var position = new Vector3((float)target.X, -(float)target.Y, 0f);
-            var size = (float)target.Radius * _healEffectRate;
+            var size = (float)target.Radius * Config.BattleWorldHealEffectRate;
             EffectHelper.PlayWorld(EffectHelper.WorldHealGround, _unitRoot, position, size, visual.CachedTransform);
             EffectHelper.PlayWorld(HeroHelper.GetAttackStyle(healer.Hero).HitEffectPath, _unitRoot, position, size, visual.CachedTransform);
         }
@@ -404,7 +382,7 @@ namespace Game.World
             visual.gameObject.SetActive(true);
             visual.Bind(projectile);
             _projectileList.Add(visual);
-            PlayEffect(EffectHelper.WorldHit, projectile.X + projectile.DirectionX * _muzzleOffset, projectile.Y + projectile.DirectionY * _muzzleOffset, _muzzleEffectSize);
+            PlayEffect(EffectHelper.WorldHit, projectile.X + projectile.DirectionX * Config.BattleWorldMuzzleOffset, projectile.Y + projectile.DirectionY * Config.BattleWorldMuzzleOffset, Config.BattleWorldMuzzleEffectSize);
         }
 
         private void HandleFloatTextRaised(BattleFloatText floatText)
@@ -417,8 +395,8 @@ namespace Game.World
 
         private void HandleGreatHeroDamaged()
         {
-            _hitShakeRemain = _hitShakeSeconds;
-            PlayEffect(EffectHelper.WorldHit, _manager.StoneX, _manager.StoneY, _stoneHitEffectSize);
+            _hitShakeRemain = Config.BattleWorldHitShakeSeconds;
+            PlayEffect(EffectHelper.WorldHit, _manager.StoneX, _manager.StoneY, Config.BattleWorldStoneHitEffectSize);
         }
     }
 }

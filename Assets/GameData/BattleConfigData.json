@@ -2,7 +2,7 @@
     {
         "Id": 1,
         "StartCoin": 15,
-        "BenchCount": 6,
+        "BenchCount": 0,
         "EnemyGrowthPerWave": 0.09,
         "MythicGrowthPerWave": 1.12,
         "StageMultiplier": 1.1,

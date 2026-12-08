@@ -10,6 +10,8 @@ namespace Game.UI
 {
     public class IconTile : BaseComponent
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public static readonly PrefabAuto<IconTile> Auto = PrefabAuto.Get<IconTile>("UI/Components/IconTile");
 
         [SerializeField] private Image _frame;
@@ -19,7 +21,6 @@ namespace Game.UI
         [SerializeField] private GameObject _selectMark;
         [SerializeField] private Button _button;
         [SerializeField] private CanvasGroup _group;
-        [SerializeField] private float _dimAlpha = 0.45f;
 
         public event Action<IconTile> Clicked;
 
@@ -58,7 +59,7 @@ namespace Game.UI
         {
             _readyMark.SetActive(isReady);
             _selectMark.SetActive(isSelected);
-            _group.alpha = isDim ? _dimAlpha : 1f;
+            _group.alpha = isDim ? Config.IconTileDimAlpha : 1f;
         }
 
         protected override void Awake()

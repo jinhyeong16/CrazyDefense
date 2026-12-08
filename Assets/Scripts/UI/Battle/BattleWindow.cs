@@ -9,6 +9,7 @@ using Game.Core;
 using Game.UIFramework;
 using Game.Utility;
 
+using Game.DataLoader;
 namespace Game.UI
 {
     public enum BattleTabType
@@ -20,6 +21,8 @@ namespace Game.UI
 
     public class BattleWindow : BaseWindow, IUpdate
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         public static readonly WindowKey<BattleWindow> Key = new WindowKey<BattleWindow>("UI/Windows/BattleWindow");
 
         [Header("Field")]
@@ -37,13 +40,7 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _ultimateText;
         [SerializeField] private Button _sellButton;
         [SerializeField] private Button _mergeFieldButton;
-        [SerializeField] private float _selectButtonGap = 8f;
         [SerializeField] private TextMeshProUGUI _sellText;
-        [Header("Bench")]
-        [SerializeField] private RectTransform _benchArea;
-        [SerializeField] private float _benchSlotPitch = 149f;
-        [SerializeField] private Button _trashButton;
-        [SerializeField] private Image _dragGhost;
         [Header("Machine")]
         [SerializeField] private RoulettePanel _roulettePanel;
         [SerializeField] private CraftPanel _craftPanel;
@@ -57,32 +54,17 @@ namespace Game.UI
         [SerializeField] private Button _settingButton;
         [SerializeField] private GameObject _mythicRedDot;
         [SerializeField] private GameObject[] _tabOnMarkArray;
+        [SerializeField] private GameObject _spinRoot;
+        [SerializeField] private GameObject _stopRoot;
         [SerializeField] private TextMeshProUGUI _spinText;
-        [SerializeField] private GameObject _spinCostRoot;
+        [SerializeField] private TextMeshProUGUI _stopText;
+        [SerializeField] private GameObject _spinCostIcon;
         [SerializeField] private TextMeshProUGUI _spinCostText;
         [SerializeField] private TextMeshProUGUI _coinText;
-        [Header("Motion")]
-        [SerializeField] private float _introReadySeconds = 0.3f;
-        [SerializeField] private float _introOpenSeconds = 0.45f;
-        [SerializeField] private float _introGoSeconds = 0.95f;
-        [SerializeField] private float _introEndSeconds = 0.45f;
-        [SerializeField] private float _bannerSeconds = 1.4f;
-        [Header("Effect")]
-        [SerializeField] private float _winEffectSize = 420f;
-        [SerializeField] private float _slotWinEffectSize = 230f;
-        [SerializeField] private float _pillarWidth = 220f;
-        [SerializeField] private float _pillarHeight = 440f;
-        [SerializeField] private float _summonRevealSeconds = 0.3f;
-        [SerializeField] private float _confettiEffectSize = 1080f;
-        [SerializeField] private float _coinFlyInterval = 0.035f;
-        [SerializeField] private float _jackpotShake = 20f;
 
-        private BenchSlot[] _benchSlotArray;
         private List<CraftEntry> _entryList = new List<CraftEntry>(32);
-        private HashSet<BattleUnit> _hiddenUnitSet = new HashSet<BattleUnit>();
         private BattleTabType _tabType;
         private int _revision = -1;
-        private int _selectedBenchIndex = -1;
         private int _waveKey = -1;
         private int _phaseKey = -1;
         private int _luckKey = -1;
@@ -94,10 +76,6 @@ namespace Game.UI
         public event Action<PointerEventData> FieldPressed;
         public event Action<PointerEventData> FieldDragged;
         public event Action<PointerEventData> FieldReleased;
-        public event Action<int> BenchClicked;
-        public event Action<int, PointerEventData> BenchDragMoved;
-        public event Action<int, PointerEventData> BenchDragEnded;
-        public event Action TrashClicked;
         public event Action SellClicked;
         public event Action MergeClicked;
         public event Action SettingClicked;
@@ -115,7 +93,7 @@ namespace Game.UI
             _roulettePanel.ResetView();
             _slotDirector.ResetView();
             SetTab(BattleTabType.Roulette);
-            Tween.Delay(_introReadySeconds, HandleIntroReady).SetLink(this);
+            Tween.Delay(Config.BattleWindowIntroReadySeconds, HandleIntroReady).SetLink(this);
         }
 
         public void ShowBanner(string title, string subTitle)
@@ -124,12 +102,7 @@ namespace Game.UI
             _bannerSubText.text = subTitle;
             _bannerGroup.alpha = 1f;
             Tween.Kill(_bannerGroup);
-            Tween.Fade(_bannerGroup, 0f, _bannerSeconds).SetEase(EaseType.InQuad).SetLink(_bannerGroup);
-        }
-
-        public bool IsOverBench(PointerEventData eventData)
-        {
-            return RectTransformUtility.RectangleContainsScreenPoint(_benchArea, eventData.position, eventData.pressEventCamera);
+            Tween.Fade(_bannerGroup, 0f, Config.BattleWindowBannerSeconds).SetEase(EaseType.InQuad).SetLink(_bannerGroup);
         }
 
         public bool IsOverField(PointerEventData eventData)
@@ -143,14 +116,8 @@ namespace Game.UI
             return point;
         }
 
-        public void SetSelection(int selectedBenchIndex, bool canSellField, Vector3 sellWorldPosition, bool canMerge, bool isMergeReady)
+        public void SetSelection(bool canSellField, Vector3 sellWorldPosition, bool canMerge, bool isMergeReady)
         {
-            if (_selectedBenchIndex != selectedBenchIndex)
-            {
-                _selectedBenchIndex = selectedBenchIndex;
-                RefreshBench();
-            }
-
             _sellButton.gameObject.SetActive(canSellField);
             if (canSellField)
             {
@@ -163,7 +130,7 @@ namespace Game.UI
             {
                 // 판매 버튼 바로 위에 쌓는다. 누를 수 있으면 노란색, 아니면 회색
                 var sellRect = (RectTransform)_sellButton.transform;
-                var lift = (sellRect.rect.height + _selectButtonGap) * sellRect.lossyScale.y;
+                var lift = (sellRect.rect.height + Config.BattleWindowSelectButtonGap) * sellRect.lossyScale.y;
                 var mergePosition = _sellButton.transform.position;
                 _mergeFieldButton.transform.position = new Vector3(mergePosition.x, mergePosition.y + lift, mergePosition.z);
                 _mergeFieldButton.interactable = isMergeReady;
@@ -197,35 +164,6 @@ namespace Game.UI
             }
         }
 
-        public void ShowDragGhost(Sprite sprite, PointerEventData eventData)
-        {
-            var point = GetWorldPoint(eventData);
-            _dragGhost.gameObject.SetActive(true);
-            _dragGhost.sprite = sprite;
-            _dragGhost.transform.position = new Vector3(point.x, point.y, _dragGhost.transform.position.z);
-        }
-
-        public void HideDragGhost()
-        {
-            _dragGhost.gameObject.SetActive(false);
-        }
-
-        public Vector3 GetBenchPosition(int benchIndex)
-        {
-            return _benchSlotArray[benchIndex].RectTransform.position;
-        }
-
-        public void SetBenchHidden(BattleUnit unit, bool isHidden)
-        {
-            if (isHidden)
-            {
-                _hiddenUnitSet.Add(unit);
-                return;
-            }
-            _hiddenUnitSet.Remove(unit);
-            RefreshBench();
-        }
-
         public void PlayFlight(Sprite sprite, RouletteCell cell, Vector3 worldPosition, float delay, Action onLand)
         {
             GetFly(cell, worldPosition, out var from, out var to).Play(sprite, from, to, delay, onLand);
@@ -251,9 +189,9 @@ namespace Game.UI
 
         private void HandleOrbLanded(Vector3 worldPosition, Action onReveal)
         {
-            var pillar = EffectHelper.PlayUI(EffectHelper.UISummon, _effectRoot, worldPosition, _pillarWidth);
-            pillar.RectTransform.sizeDelta = new Vector2(_pillarWidth, _pillarHeight);
-            Tween.Delay(_summonRevealSeconds, onReveal).SetLink(this);
+            var pillar = EffectHelper.PlayUI(EffectHelper.UISummon, _effectRoot, worldPosition, Config.BattleWindowPillarWidth);
+            pillar.RectTransform.sizeDelta = new Vector2(Config.BattleWindowPillarWidth, Config.BattleWindowPillarHeight);
+            Tween.Delay(Config.BattleWindowSummonRevealSeconds, onReveal).SetLink(this);
         }
 
         void IUpdate.OnUpdate(float deltaTime)
@@ -271,7 +209,6 @@ namespace Game.UI
                 return;
             }
             _revision = manager.Revision;
-            RefreshBench();
             manager.BuildCraftList(_entryList);
             _mythicRedDot.SetActive(_entryList.Count > 0 && _entryList[0].IsReady);
             if (_tabType == BattleTabType.Mythic)
@@ -290,17 +227,6 @@ namespace Game.UI
             _fieldInput.Pressed += HandleFieldPressed;
             _fieldInput.Dragged += HandleFieldDragged;
             _fieldInput.Released += HandleFieldReleased;
-            _benchSlotArray = new BenchSlot[GameRoot.Instance.BattleConfigDataContainer.Data.BenchCount];
-            ((RectTransform)_trashButton.transform).anchoredPosition = new Vector2(_benchSlotArray.Length * _benchSlotPitch, 0f);
-            for(int i = 0; i < _benchSlotArray.Length; ++i)
-            {
-                _benchSlotArray[i] = BenchSlot.Auto.CreateForUI(_benchArea);
-                _benchSlotArray[i].RectTransform.anchoredPosition = new Vector2(i * _benchSlotPitch, 0f);
-                _benchSlotArray[i].Index = i;
-                _benchSlotArray[i].Clicked += HandleBenchClicked;
-                _benchSlotArray[i].DragMoved += HandleBenchDragMoved;
-                _benchSlotArray[i].DragEnded += HandleBenchDragEnded;
-            }
             _roulettePanel.SpinStarted += _slotDirector.BeginSpin;
             _roulettePanel.ReelStopped += HandleReelStopped;
             _roulettePanel.ReachStarted += HandleReachStarted;
@@ -315,7 +241,6 @@ namespace Game.UI
             _upgradeButton.onClick.AddListener(HandleUpgradeClicked);
             _spinButton.onClick.AddListener(HandleSpinClicked);
             _settingButton.onClick.AddListener(HandleSettingClicked);
-            _trashButton.onClick.AddListener(HandleTrashClicked);
             _sellButton.onClick.AddListener(HandleSellClicked);
             _ultimateButton.onClick.AddListener(HandleUltimateClicked);
         }
@@ -330,15 +255,15 @@ namespace Game.UI
             _costKey = -1;
             _ultimateKey = -1;
             _ultimateIcon.sprite = BattleHelper.GetGreatHeroSprite();
-            _selectedBenchIndex = -1;
-            _hiddenUnitSet.Clear();
             _bannerGroup.alpha = 0f;
             _sellButton.gameObject.SetActive(false);
             _mergeFieldButton.gameObject.SetActive(false);
-            _dragGhost.gameObject.SetActive(false);
             _spinText.text = Localization.GetString(LocalKey.Battle_Spin);
+            _stopText.text = Localization.GetString(LocalKey.Battle_Stop);
             _sellText.text = Localization.GetString(LocalKey.Battle_Sell, GameRoot.Instance.BattleConfigDataContainer.Data.SellCoin);
             _isSpinLabelStop = false;
+            _spinRoot.SetActive(true);
+            _stopRoot.SetActive(false);
             AddUpdate(this);
         }
 
@@ -380,19 +305,19 @@ namespace Game.UI
             }
 
             var costKey = manager.IsFreeSpin ? 0 : manager.SpinCost;
-            if (_costKey != costKey || isCoinChanged)
+            if (_costKey != costKey)
             {
                 _costKey = costKey;
-                var need = manager.IsFreeSpin ? Localization.GetString(LocalKey.Battle_Free) : costKey.ToString();
-                _spinCostText.text = need + " / " + manager.Coin;
+                _spinCostIcon.SetActive(manager.IsFreeSpin == false);
+                _spinCostText.text = manager.IsFreeSpin ? Localization.GetString(LocalKey.Battle_Free) : costKey.ToString();
             }
 
             var isStop = manager.IsSpinning && _tabType == BattleTabType.Roulette;
             if (_isSpinLabelStop != isStop)
             {
                 _isSpinLabelStop = isStop;
-                _spinText.text = Localization.GetString(isStop ? LocalKey.Battle_Stop : LocalKey.Battle_Spin);
-                _spinCostRoot.SetActive(isStop == false);
+                _spinRoot.SetActive(isStop == false);
+                _stopRoot.SetActive(isStop);
             }
 
             var ultimateKey = Mathf.CeilToInt((float)manager.UltimateSeconds);
@@ -402,18 +327,6 @@ namespace Game.UI
                 _ultimateKey = ultimateKey;
                 _ultimateText.text = ultimateKey > 0 ? ultimateKey.ToString() : string.Empty;
             }
-        }
-
-        private void RefreshBench()
-        {
-            var benchList = BattleHelper.Manager.BenchList;
-            for(int i = 0; i < _benchSlotArray.Length; ++i)
-            {
-                var unit = i < benchList.Count ? benchList[i] : null;
-                _benchSlotArray[i].SetUnit(unit != null && _hiddenUnitSet.Contains(unit) ? null : unit, i == _selectedBenchIndex);
-            }
-            var selected = _selectedBenchIndex >= 0 ? benchList[_selectedBenchIndex] : null;
-            _trashButton.interactable = selected != null && selected.IsMythic == false;
         }
 
         private void SetTab(BattleTabType tabType)
@@ -454,19 +367,19 @@ namespace Game.UI
         private void HandleIntroReady()
         {
             ShowBanner(Localization.GetString(LocalKey.Battle_Ready), string.Empty);
-            Tween.Delay(_introOpenSeconds, HandleIntroOpen).SetLink(this);
+            Tween.Delay(Config.BattleWindowIntroOpenSeconds, HandleIntroOpen).SetLink(this);
         }
 
         private void HandleIntroOpen()
         {
             _roulettePanel.OpenShutter();
-            Tween.Delay(_introGoSeconds, HandleIntroGo).SetLink(this);
+            Tween.Delay(Config.BattleWindowIntroGoSeconds, HandleIntroGo).SetLink(this);
         }
 
         private void HandleIntroGo()
         {
             ShowBanner(Localization.GetString(LocalKey.Battle_Go), string.Empty);
-            Tween.Delay(_introEndSeconds, BattleHelper.Manager.EndIntro).SetLink(this);
+            Tween.Delay(Config.BattleWindowIntroEndSeconds, BattleHelper.Manager.EndIntro).SetLink(this);
         }
 
         private void HandleReelStopped(int column)
@@ -500,16 +413,23 @@ namespace Game.UI
             var cellList = pattern.CellList;
             for(int i = 0; i < cellList.Count; ++i)
             {
-                EffectHelper.PlayUI(EffectHelper.UISlotWin, _effectRoot, _roulettePanel.GetCellPosition(cellList[i]), _slotWinEffectSize);
+                EffectHelper.PlayUI(EffectHelper.UISlotWin, _effectRoot, _roulettePanel.GetCellPosition(cellList[i]), Config.BattleWindowSlotWinEffectSize);
             }
             _slotDirector.ShakeSmall();
-            if (pattern.Symbol != RouletteEvaluator.CoinSymbol)
+            if (_roulettePanel.IsJackpot)
             {
                 return;
             }
-            for(int i = 0; i < cellList.Count; ++i)
+            // 줄마다 받는 코인 수만큼 코인이 날아간다
+            var coinCount = GameRoot.Instance.RouletteLineDataContainer.Get(pattern.LineType).CoinCount;
+            PlayCoinFlight(cellList, coinCount);
+        }
+
+        private void PlayCoinFlight(List<RouletteCell> cellList, int coinCount)
+        {
+            for(int i = 0; i < coinCount; ++i)
             {
-                PlayFlight(_coinIcon.sprite, cellList[i], _coinIcon.rectTransform.position, i * _coinFlyInterval, null);
+                PlayFlight(_coinIcon.sprite, cellList[i % cellList.Count], _coinIcon.rectTransform.position, i * Config.BattleWindowCoinFlyInterval, null);
             }
         }
 
@@ -520,13 +440,15 @@ namespace Game.UI
             PlayConfetti();
             if (isJackpot)
             {
-                WorldShakeRequested?.Invoke(_jackpotShake);
+                var cellList = new List<RouletteCell> { new RouletteCell(1, 2) };
+                PlayCoinFlight(cellList, GameRoot.Instance.RouletteConfigDataContainer.Data.JackpotCoinCount);
+                WorldShakeRequested?.Invoke(Config.BattleWindowJackpotShake);
             }
         }
 
         private void PlayConfetti()
         {
-            EffectHelper.PlayUI(EffectHelper.UIConfetti, _effectRoot, _slotDirector.RectTransform.position, _confettiEffectSize);
+            EffectHelper.PlayUI(EffectHelper.UIConfetti, _effectRoot, _slotDirector.RectTransform.position, Config.BattleWindowConfettiEffectSize);
         }
 
         private void HandleSpinFinished(SpinOutcome outcome)
@@ -540,7 +462,7 @@ namespace Game.UI
             var title = outcome.IsJackpot
                 ? Localization.GetString(LocalKey.Battle_Jackpot)
                 : count >= 2 ? Localization.GetString(LocalKey.Battle_BingoLines, count) : Localization.GetString(LocalKey.Battle_Bingo);
-            ShowBanner(title, Localization.GetString(outcome.IsFiveLine ? LocalKey.Battle_UnitDeployed : LocalKey.Battle_UnitGained, outcome.UnitCount));
+            ShowBanner(title, Localization.GetString(LocalKey.Battle_UnitGained, outcome.UnitCount));
         }
 
         private void HandleMythicClicked()
@@ -594,26 +516,6 @@ namespace Game.UI
         private void HandleFieldReleased(PointerEventData eventData)
         {
             FieldReleased?.Invoke(eventData);
-        }
-
-        private void HandleBenchClicked(BenchSlot slot)
-        {
-            BenchClicked?.Invoke(slot.Index);
-        }
-
-        private void HandleBenchDragMoved(BenchSlot slot, PointerEventData eventData)
-        {
-            BenchDragMoved?.Invoke(slot.Index, eventData);
-        }
-
-        private void HandleBenchDragEnded(BenchSlot slot, PointerEventData eventData)
-        {
-            BenchDragEnded?.Invoke(slot.Index, eventData);
-        }
-
-        private void HandleTrashClicked()
-        {
-            TrashClicked?.Invoke();
         }
 
         private void HandleSellClicked()

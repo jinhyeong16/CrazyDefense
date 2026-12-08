@@ -18,11 +18,9 @@ namespace Game.UI
         private BattleManager _manager;
         private BattleUnit _selectedUnit;
         private BattleUnit _pressedUnit;
-        private int _selectedBenchIndex = -1;
         private int _hotCellIndex = -1;
         private bool _isGreatHeroSelected;
         private bool _isDragging;
-        private bool _isBenchDragging;
 
         public void BindObjectRoot(Transform objectRoot)
         {
@@ -37,10 +35,6 @@ namespace Game.UI
                 _window.FieldPressed += HandleFieldPressed;
                 _window.FieldDragged += HandleFieldDragged;
                 _window.FieldReleased += HandleFieldReleased;
-                _window.BenchClicked += HandleBenchClicked;
-                _window.BenchDragMoved += HandleBenchDragMoved;
-                _window.BenchDragEnded += HandleBenchDragEnded;
-                _window.TrashClicked += HandleTrashClicked;
                 _window.SellClicked += HandleSellClicked;
                 _window.MergeClicked += HandleMergeClicked;
                 _window.SettingClicked += HandleSettingClicked;
@@ -80,10 +74,6 @@ namespace Game.UI
             {
                 _selectedUnit = null;
             }
-            if (_selectedBenchIndex >= 0 && _manager.BenchList[_selectedBenchIndex] == null)
-            {
-                _selectedBenchIndex = -1;
-            }
 
             _world.SetSelection(_selectedUnit, _isGreatHeroSelected, _hotCellIndex);
             if (_isDragging && _selectedUnit != null && _hotCellIndex >= 0)
@@ -105,7 +95,7 @@ namespace Game.UI
                 sellPosition = _world.ToWorld(anchorX, anchorY);
             }
             var canMerge = canSell && _manager.HasMerge(_selectedUnit.Hero);
-            _window.SetSelection(_selectedBenchIndex, canSell, sellPosition, canMerge, canMerge && _manager.CanMerge(_selectedUnit.Hero));
+            _window.SetSelection(canSell, sellPosition, canMerge, canMerge && _manager.CanMerge(_selectedUnit.Hero));
         }
 
         protected override void AddWindows()
@@ -120,11 +110,9 @@ namespace Game.UI
         {
             _selectedUnit = null;
             _pressedUnit = null;
-            _selectedBenchIndex = -1;
             _hotCellIndex = -1;
             _isGreatHeroSelected = false;
             _isDragging = false;
-            _isBenchDragging = false;
         }
 
         private void LeaveBattle()
@@ -173,16 +161,10 @@ namespace Game.UI
             {
                 _isGreatHeroSelected = _isGreatHeroSelected == false;
                 _selectedUnit = null;
-                _selectedBenchIndex = -1;
                 return;
             }
 
             _isGreatHeroSelected = false;
-            if (_selectedBenchIndex >= 0)
-            {
-                _manager.DeployBench(_selectedBenchIndex, _manager.FindNearestCell(point.x, point.y, true, _manager.BenchList[_selectedBenchIndex].Hero));
-                return;
-            }
             _selectedUnit = null;
         }
 
@@ -195,7 +177,6 @@ namespace Game.UI
             var point = GetLogicPoint(eventData);
             _isDragging = true;
             _selectedUnit = _pressedUnit;
-            _selectedBenchIndex = -1;
             _hotCellIndex = _manager.FindNearestCell(point.x, point.y, false);
         }
 
@@ -210,67 +191,13 @@ namespace Game.UI
             _pressedUnit = null;
             if (_isDragging)
             {
-                if (_window.IsOverBench(eventData))
-                {
-                    if (_manager.ReturnToBench(unit))
-                    {
-                        _selectedUnit = null;
-                    }
-                }
-                else
-                {
-                    _manager.MoveField(unit, _hotCellIndex);
-                }
+                _manager.MoveField(unit, _hotCellIndex);
                 _hotCellIndex = -1;
                 _isDragging = false;
                 return;
             }
 
             _selectedUnit = _selectedUnit == unit ? null : unit;
-            if (_selectedUnit != null)
-            {
-                _selectedBenchIndex = -1;
-            }
-        }
-
-        private void HandleBenchClicked(int benchIndex)
-        {
-            if (_manager.IsPaused)
-            {
-                return;
-            }
-            _selectedBenchIndex = _selectedBenchIndex == benchIndex ? -1 : benchIndex;
-            _selectedUnit = null;
-            _isGreatHeroSelected = false;
-        }
-
-        private void HandleBenchDragMoved(int benchIndex, PointerEventData eventData)
-        {
-            var point = GetLogicPoint(eventData);
-            _isBenchDragging = true;
-            _hotCellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true, _manager.BenchList[benchIndex].Hero) : -1;
-            _window.ShowDragGhost(BattleHelper.GetHeroSprite(_manager.BenchList[benchIndex].Hero), eventData);
-        }
-
-        private void HandleBenchDragEnded(int benchIndex, PointerEventData eventData)
-        {
-            var point = GetLogicPoint(eventData);
-            var cellIndex = _window.IsOverField(eventData) ? _manager.FindNearestCell(point.x, point.y, true, _manager.BenchList[benchIndex].Hero) : -1;
-            _isBenchDragging = false;
-            _hotCellIndex = -1;
-            _window.HideDragGhost();
-            if (cellIndex >= 0)
-            {
-                _manager.DeployBench(benchIndex, cellIndex);
-            }
-        }
-
-        private void HandleTrashClicked()
-        {
-            if (_selectedBenchIndex >= 0 && _manager.SellBench(_selectedBenchIndex))
-            {
-                _selectedBenchIndex = -1;
-            }
         }
 
         private void HandleSellClicked()
@@ -305,13 +232,6 @@ namespace Game.UI
 
         private void HandleHeroSummoned(BattleUnit unit, int benchIndex, RouletteCell cell)
         {
-            if (benchIndex >= 0)
-            {
-                _window.SetBenchHidden(unit, true);
-                _window.PlaySummon(cell, _window.GetBenchPosition(benchIndex), () => _window.SetBenchHidden(unit, false));
-                return;
-            }
-
             _world.SetUnitHidden(unit);
             _window.PlaySummon(cell, _world.ToWorld(unit.X, unit.Y), () =>
             {

@@ -9,15 +9,22 @@ namespace Game.UI
         private LobbyWindow _window;
         private int _startStageId;
 
+        // 타이틀이 차는 동안 로비 창을 미리 만들어 둬서 걷히는 순간에 멈칫하지 않게 한다
+        public void Prepare()
+        {
+            if (_window != null)
+            {
+                return;
+            }
+            _window = GetWindow(LobbyWindow.Key);
+            _window.StartClicked += HandleStartClicked;
+            _window.HeroClicked += HandleHeroClicked;
+            _window.ResetClicked += HandleResetClicked;
+        }
+
         public void EnterLobby()
         {
-            if (_window == null)
-            {
-                _window = GetWindow(LobbyWindow.Key);
-                _window.StartClicked += HandleStartClicked;
-                _window.HeroClicked += HandleHeroClicked;
-                _window.ResetClicked += HandleResetClicked;
-            }
+            Prepare();
             _window.Open();
         }
 
