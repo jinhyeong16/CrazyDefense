@@ -11,11 +11,11 @@ namespace Game.Core
     {
         public int Gem;
         public int OpenStageId = 1;
-        public int GreatHeroId; // 0 이면 고른 적 없음
+        public int GreatHeroId;
         public int Gold;
-        public int MythicStone; // 신화 영웅이 함께 쓰는 강화 재료
-        public Dictionary<int, int> HeroLevelDict = new Dictionary<int, int>(32); // 없으면 1레벨
-        public Dictionary<int, int> HeroCardDict = new Dictionary<int, int>(32); // 신화를 뺀 영웅의 카드 수
+        public int MythicStone;
+        public Dictionary<int, int> HeroLevelDict = new Dictionary<int, int>(32);
+        public Dictionary<int, int> HeroCardDict = new Dictionary<int, int>(32);
         public Dictionary<int, int> StageIdBestWaveDict = new Dictionary<int, int>(4);
     }
 
@@ -72,7 +72,6 @@ namespace Game.Core
             return _data.HeroLevelDict.TryGetValue(heroId, out var level) ? level : 1;
         }
 
-        // 신화는 영웅마다 카드가 아니라 공용 신화석을 센다
         public int GetHeroCard(HeroData hero)
         {
             if (hero.GradeType == GradeType.Mythic)

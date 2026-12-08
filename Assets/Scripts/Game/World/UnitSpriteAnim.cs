@@ -49,7 +49,6 @@ namespace Game.World
 
         public void Reset()
         {
-            // 같은 영웅이 한 칸에 겹쳐 서도 같은 프레임으로 움직이지 않게 시작 위치를 흩뜨린다.
             _idleElapsed = Random.value * _idle.Length * _idleFrameSeconds;
             _runElapsed = 0f;
             _attackRemain = 0f;

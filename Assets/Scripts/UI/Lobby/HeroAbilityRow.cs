@@ -28,7 +28,6 @@ namespace Game.UI
             Set(ability.NeedLevel, text, unlocked);
         }
 
-        // 풀린 줄은 밝은 바탕에 자물쇠가 없고, 못 푼 줄은 어두운 바탕에 자물쇠가 붙는다
         public void Set(int needLevel, string text, bool unlocked)
         {
             _levelText.text = Localization.GetString(LocalKey.Hero_AbilityLevel, needLevel);

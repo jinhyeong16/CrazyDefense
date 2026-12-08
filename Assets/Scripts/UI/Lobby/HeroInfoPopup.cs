@@ -34,7 +34,7 @@ namespace Game.UI
         [SerializeField] private ScrollRect _abilityScroll;
         [SerializeField] private GameObject _levelRoot;
         [SerializeField] private TextMeshProUGUI _levelText;
-        [SerializeField] private Image _cardFill;
+        [SerializeField] private SlicedFilledImage _cardFill;
         [SerializeField] private TextMeshProUGUI _cardText;
         [SerializeField] private Button _upgradeButton;
         [SerializeField] private TextMeshProUGUI _upgradeText;
@@ -156,7 +156,6 @@ namespace Game.UI
             rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
         }
 
-        // 스킬은 풀리는 레벨순으로, 레벨이 모자라면 잠긴 줄로 보인다
         private void SetSkillList(HeroData hero)
         {
             ClearSkillList();

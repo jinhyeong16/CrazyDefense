@@ -13,7 +13,7 @@ namespace Game.UI
         private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
 
         [SerializeField] private CanvasGroup _canvasGroup;
-        [SerializeField] private RectTransform _progressFill;
+        [SerializeField] private SlicedFilledImage _progressFill;
         [SerializeField] private TextMeshProUGUI _statusText;
 
         private Action _onRevealed;
@@ -22,7 +22,6 @@ namespace Game.UI
         private float _target;
         private bool _taskDone;
 
-        /// <summary> 일이 끝나 CompleteTask 가 불리고 게이지가 차면 onRevealed 를 부른 뒤 걷힌다. 인위적인 최소 시간은 없다 </summary>
         public void Play(Action onRevealed)
         {
             if (IsOpen())
@@ -41,7 +40,6 @@ namespace Game.UI
             Tween.Loop(Step).SetLink(this);
         }
 
-        /// <summary> 실제로 끝난 만큼을 알린다. 게이지는 이 값까지만 찬다 </summary>
         public void SetProgress(float progress, string status)
         {
             _target = Mathf.Max(_target, Mathf.Clamp01(progress));
@@ -63,7 +61,6 @@ namespace Game.UI
 
         private void Step(float elapsed)
         {
-            // 설정 표가 올라오기 전에는 게이지가 0 에서 기다린다
             if (DataManager.Instance.IsInitialized == false)
             {
                 return;
@@ -96,7 +93,7 @@ namespace Game.UI
 
         private void Draw()
         {
-            _progressFill.anchorMax = new Vector2(_progress, 1f);
+            _progressFill.fillAmount = _progress;
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Game.UI
 
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private TextMeshProUGUI _levelText;
-        [SerializeField] private Image _levelFill;
+        [SerializeField] private SlicedFilledImage _levelFill;
         [SerializeField] private TextMeshProUGUI _statText;
         [SerializeField] private Button _button;
         [SerializeField] private TextMeshProUGUI _costText;

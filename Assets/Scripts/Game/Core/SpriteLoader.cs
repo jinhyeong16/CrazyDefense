@@ -18,7 +18,6 @@ namespace Game.Core
         public const string SpriteLabel = "game_sprite";
         public const string AddressRoot = "Art/";
 
-        // 도메인 리로드 없이 플레이에 들어가면 정적 값이 남으므로 플레이마다 비운다.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatic()
         {

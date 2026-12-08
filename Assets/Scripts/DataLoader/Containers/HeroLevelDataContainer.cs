@@ -8,7 +8,6 @@ namespace Game.DataLoader
 
         public int MaxLevel { get; private set; }
 
-        // 현재 레벨에서 다음 레벨로 올리는 데 드는 값. 최대 레벨이면 null
         public HeroLevelData GetNeed(GradeType grade, int level)
         {
             return _gradeLevelDict.TryGetValue((grade, level), out var data) ? data : null;

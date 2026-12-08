@@ -106,12 +106,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.BenchSlot
   _frame: {fileID: 4098030141199749790}
   _icon: {fileID: 6588768916345888765}
-  _healthFill: {fileID: 3757124565741115301}
+  _healthFill: {fileID: 6667988410248514775}
   _healthRoot: {fileID: 6197603921696237132}
   _selectMark: {fileID: 1528811322080452129}
   _group: {fileID: 1659097462217500577}
   _emptyColor: {r: 0.19607843, g: 0.18039216, b: 0.2509804, a: 1}
-  _dragAlpha: 0.3
 --- !u!1 &1528811322080452129
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,7 +272,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7581769517416838064}
   - component: {fileID: 328627092157261278}
-  - component: {fileID: 3757124565741115301}
+  - component: {fileID: 6667988410248514775}
   m_Layer: 5
   m_Name: HealthFill
   m_TagString: Untagged
@@ -308,7 +307,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7044862748280798021}
   m_CullTransparentMesh: 1
---- !u!114 &3757124565741115301
+--- !u!114 &6667988410248514775
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -317,9 +316,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7044862748280798021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: e2c04dea3b8d9124087146add12cdd0d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.SlicedFilledImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -329,14 +328,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: dd009a70cc617a04098f8de8c855c70b, type: 3}
-  m_Type: 3
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 0
+  m_FillDirection: 0
   m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
+  m_FillCenter: 1
   m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7706790107134358229
 GameObject:

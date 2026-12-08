@@ -176,7 +176,6 @@ namespace Game.UI
             var hero = tile.Hero;
             if (hero == null)
             {
-                // 대영웅 카드는 누르면 그 대영웅으로 바뀐다. Refresh 가 띠와 선택 표시를 다시 그린다.
                 GameManager.Instance.SaveMgr.SelectGreatHero(tile.GreatHero.Id);
                 Refresh();
             }

@@ -68,7 +68,6 @@ namespace Game.World
             }
             _icon.transform.localScale = Vector3.one * scale;
             _icon.color = Color.white;
-            // 유닛 위치는 발밑이다. 그림은 발이 그 자리에 오도록 올리고, 등급 원판은 발밑에 깐다
             var foot = size * Config.UnitVisualFootRate;
             _icon.transform.localPosition = new Vector3(0f, foot, 0f);
             DiscSize = size * Config.UnitVisualDiscRate;
@@ -118,7 +117,6 @@ namespace Game.World
             CachedTransform.localPosition = BattleWorld.ToPlane(_unit.X, _unit.Y);
             _sortingGroup.sortingOrder = (int)_unit.Y;
 
-            // 그림은 영웅이 오른쪽, 악마가 왼쪽을 보는 쪽으로 그려져 있다. 향한 방향이 반대면 좌우를 뒤집는다
             if (_unit.FacingX != 0d)
             {
                 _icon.flipX = _unit.IsEnemy ? _unit.FacingX > 0d : _unit.FacingX < 0d;
@@ -133,14 +131,12 @@ namespace Game.World
                 }
             }
             var lunge = isAnimated ? 0f : Mathf.Sin(_lungeRemain / Config.UnitVisualLungeSeconds * Mathf.PI) * Config.UnitVisualLungeDistance * (_unit.IsEnemy ? -1f : 1f);
-            // 그림이 한 장뿐인 병사만 걷게 보이도록 이동 중에 통통 뛰고 기우뚱한다. 시트가 있으면 idle, run, attack 그림만 쓴다
             var step = _unit.IsMoving && isAnimated == false ? Mathf.Sin(_elapsed * Config.UnitVisualBobSpeed) : 0f;
             var bob = Mathf.Abs(step) * Config.UnitVisualBobHeight;
             var hit = _hitRemain / Config.UnitVisualHitSeconds;
             _motionRoot.localPosition = new Vector3(lunge + hit * Config.UnitVisualHitPush * (_unit.IsEnemy ? 1f : -1f), bob + _recallRate * Config.CoreBreakRecallRise, 0f);
             _motionRoot.localRotation = Quaternion.Euler(0f, 0f, -step * Config.UnitVisualWalkTilt);
             var walkSquash = step == 0f ? 0f : (1f - Mathf.Abs(step)) * Config.UnitVisualWalkSquash;
-            // 회수될 때는 가늘고 길게 늘어나며 위로 빨려 올라간다
             _motionRoot.localScale = new Vector3((1f - hit * Config.UnitVisualHitSquash + walkSquash) * (1f - _recallRate), (1f + hit * Config.UnitVisualHitSquash - walkSquash) * (1f + _recallRate * 1.5f), 1f);
             _block ??= new MaterialPropertyBlock();
             _icon.GetPropertyBlock(_block);
@@ -159,7 +155,6 @@ namespace Game.World
             return isHit;
         }
 
-        // 코어가 부서질 때 영웅이 하얗게 빛나며 위로 빨려 올라가듯 사라진다
         public void Recall(float delay)
         {
             Tween.Kill(this);

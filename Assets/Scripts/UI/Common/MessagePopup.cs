@@ -47,7 +47,6 @@ namespace Game.UI
             _cancelButton.onClick.AddListener(HandleCancelClicked);
         }
 
-        // 취소 버튼이 있는 팝업은 바깥을 눌러도 취소로 닫는다
         protected override void OnDimClicked()
         {
             if (_cancelButton.gameObject.activeSelf)

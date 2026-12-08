@@ -17,7 +17,7 @@ namespace Game.UI
 
         [SerializeField] private Image _frame;
         [SerializeField] private Image _icon;
-        [SerializeField] private Image _healthFill;
+        [SerializeField] private SlicedFilledImage _healthFill;
         [SerializeField] private GameObject _healthRoot;
         [SerializeField] private GameObject _selectMark;
         [SerializeField] private CanvasGroup _group;

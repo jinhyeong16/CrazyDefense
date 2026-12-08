@@ -2,8 +2,6 @@
 
 namespace Game.UIFramework
 {
-    // 도메인 리로드 없이 플레이에 들어가면 정적 값이 남는다. 플레이마다 번호를 올려 지난 플레이의 파괴 표시를 무효로 한다.
-    // 제네릭 클래스에는 RuntimeInitializeOnLoadMethod 를 붙일 수 없어 따로 둔다.
     internal static class SingletonSession
     {
         public static int Id;

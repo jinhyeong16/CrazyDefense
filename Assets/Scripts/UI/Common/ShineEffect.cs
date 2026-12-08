@@ -5,10 +5,8 @@ using Game.Utility;
 
 namespace Game.UI
 {
-    // 버튼 위를 비스듬한 빛줄기가 훑고 지나가길 되풀이한다. 같은 칸의 Mask 그림 모양 안에서만 보인다
     public class ShineEffect : MonoBehaviour
     {
-        // 빛줄기를 위아래로 넉넉히 늘려 기울여도 모서리가 비지 않게 한다
         private const float LengthPadding = 400f;
 
         [SerializeField] private RectTransform _streak;

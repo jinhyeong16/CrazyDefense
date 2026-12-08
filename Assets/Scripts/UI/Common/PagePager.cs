@@ -9,7 +9,6 @@ using Game.Core;
 using Game.DataLoader;
 namespace Game.UI
 {
-    // 가로로 이어 붙인 쪽을 좌우로 밀거나 탭을 눌러 넘긴다
     public class PagePager : BaseComponent, IEndDragHandler, IBeginDragHandler, IDragHandler
     {
         private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
@@ -47,7 +46,6 @@ namespace Game.UI
             }
         }
 
-        // 안쪽 스크롤이 드래그를 먼저 받아도 PageSwipe 가 여기로 넘겨 준다
         public void OnEndDrag(PointerEventData eventData)
         {
             var delta = eventData.position - eventData.pressPosition;

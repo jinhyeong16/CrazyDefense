@@ -3,8 +3,6 @@ using UnityEditor;
 
 namespace Game.Utility
 {
-    // Gear2 패키지가 짝 없는 .meta(package-lock.json.meta 등)를 담고 배포돼 매번 콘솔 경고가 난다.
-    // 패키지 캐시는 유니티가 못 지우므로(immutable) 에디터가 뜰 때 직접 지운다. 캐시를 다시 받아도 알아서 다시 지워진다.
     [InitializeOnLoad]
     internal static class PackageOrphanMetaCleaner
     {

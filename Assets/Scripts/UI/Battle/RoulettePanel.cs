@@ -165,8 +165,23 @@ namespace Game.UI
             _noticeText.text = Localization.GetString(key, args);
             _noticeGroup.alpha = 1f;
             Tween.Kill(_noticeGroup);
+            Tween.Kill(_noticeText);
             Tween.Value(Config.RoulettePanelNoticePopScale, 1f, Config.RoulettePanelNoticePopSeconds, HandleNoticeScale).SetEase(EaseType.OutBack).SetLink(_noticeGroup);
+            if (key != LocalKey.Battle_Reach)
+            {
+                FadeNotice();
+            }
+        }
+
+        private void FadeNotice()
+        {
             Tween.Fade(_noticeGroup, 0f, Config.RoulettePanelNoticeSeconds).SetEase(EaseType.InQuad).SetLink(_noticeGroup);
+        }
+
+        private void PulseNotice()
+        {
+            Tween.Kill(_noticeText);
+            Tween.Value(Config.RoulettePanelNoticePulseScale, 1f, Config.RoulettePanelNoticePulseSeconds, HandleNoticeScale).SetEase(EaseType.OutQuad).SetLink(_noticeText);
         }
 
         private void HandleNoticeScale(float scale)
@@ -216,6 +231,7 @@ namespace Game.UI
                 if (_beatElapsed >= Config.RoulettePanelReachBeatSeconds)
                 {
                     _beatElapsed = 0f;
+                    PulseNotice();
                     ReachBeat?.Invoke();
                 }
             }
@@ -237,6 +253,7 @@ namespace Game.UI
                     GetCell(_reach.CellList[i]).SetState(false, false, isMiss);
                 }
                 ReachEnded?.Invoke(_reach.IsHit && isMiss == false);
+                FadeNotice();
             }
             if (isMiss)
             {
@@ -256,7 +273,6 @@ namespace Game.UI
         private void BeginPresent()
         {
             _presentIndex = 0;
-            // 전부 어둡게 눕혀 두고 패턴이 하나씩 켜지게 해서, 불 켜진 칸이 곧 맞춰진 칸이 되게 한다
             for(int column = 0; column < _reelArray.Length; ++column)
             {
                 for(int row = 0; row < RouletteEvaluator.RowCount; ++row)

@@ -32,6 +32,9 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _phaseText;
         [SerializeField] private TextMeshProUGUI _luckText;
         [SerializeField] private TextMeshProUGUI _enemyText;
+        [SerializeField] private SlicedFilledImage _coreFill;
+        [SerializeField] private TextMeshProUGUI _coreText;
+        [SerializeField] private Image _screenFlash;
         [SerializeField] private Button _coinButton;
         [SerializeField] private Button _luckButton;
         [SerializeField] private Button _countButton;
@@ -83,6 +86,7 @@ namespace Game.UI
         private int _costKey = -1;
         private int _countKey = -1;
         private int _enemyKey = -1;
+        private int _coreKey = -1;
         private readonly Dictionary<TextMeshProUGUI, (Vector2 Position, Color Color)> _denyBaseDict = new Dictionary<TextMeshProUGUI, (Vector2, Color)>();
         private int _ultimateKey = -1;
         private bool _isSpinLabelStop;
@@ -111,12 +115,29 @@ namespace Game.UI
             Tween.Delay(Config.BattleWindowIntroReadySeconds, HandleIntroReady).SetLink(this);
         }
 
+        public void PlayScreenFlash()
+        {
+            _screenFlash.gameObject.SetActive(true);
+            SetScreenFlash(0f);
+            Tween.Delay(Config.CoreBreakFlashDelay, () => Tween.Value(0f, 1f, Config.CoreBreakFlashFadeIn, SetScreenFlash).SetEase(EaseType.OutQuad).SetLink(this)
+                .SetOnComplete(() => Tween.Value(1f, 0f, Config.CoreBreakFlashFadeOut, SetScreenFlash).SetEase(EaseType.InQuad).SetLink(this)
+                    .SetOnComplete(() => _screenFlash.gameObject.SetActive(false)))).SetLink(this);
+        }
+
+        private void SetScreenFlash(float alpha)
+        {
+            var color = _screenFlash.color;
+            color.a = alpha;
+            _screenFlash.color = color;
+        }
+
         public void ShowBanner(string title, string subTitle)
         {
             _bannerText.text = title;
             _bannerSubText.text = subTitle;
             _bannerGroup.alpha = 1f;
             Tween.Kill(_bannerGroup);
+            Tween.Value(Config.BattleWindowBannerPopScale, 1f, Config.BattleWindowBannerPopSeconds, scale => _bannerGroup.transform.localScale = Vector3.one * scale).SetEase(EaseType.OutBack).SetLink(_bannerGroup);
             Tween.Fade(_bannerGroup, 0f, Config.BattleWindowBannerSeconds).SetEase(EaseType.InQuad).SetLink(_bannerGroup);
         }
 
@@ -143,7 +164,6 @@ namespace Game.UI
             _mergeFieldButton.gameObject.SetActive(canMerge);
             if (canMerge)
             {
-                // 판매 버튼 바로 위에 쌓는다. 누를 수 있으면 노란색, 아니면 회색
                 var sellRect = (RectTransform)_sellButton.transform;
                 var lift = (sellRect.rect.height + Config.BattleWindowSelectButtonGap) * sellRect.lossyScale.y;
                 var mergePosition = _sellButton.transform.position;
@@ -157,7 +177,6 @@ namespace Game.UI
         private readonly Vector3[] _screenCorners = new Vector3[4];
         private readonly Vector3[] _buttonCorners = new Vector3[4];
 
-        // 맨 윗줄 병사면 버튼이 화면 위로 잘리니, 잘린 만큼만 내린다
         private void ClampSelectButtons(bool hasSell, bool hasMerge)
         {
             if (hasSell == false)
@@ -184,7 +203,6 @@ namespace Game.UI
             GetFly(cell, worldPosition, out var from, out var to).Play(sprite, from, to, delay, onLand);
         }
 
-        // 칸에서 구체가 날아가 자리에 빛기둥이 내려오고, 잠깐 뒤 병사가 나온다
         public void PlaySummon(RouletteCell cell, Vector3 worldPosition, Action onReveal)
         {
             GetFly(cell, worldPosition, out var from, out var to).PlayOrb(from, to, 0f, () => HandleOrbLanded(worldPosition, onReveal));
@@ -217,8 +235,6 @@ namespace Game.UI
             var isLocked = manager.IsLocked || _roulettePanel.IsBusy;
             _mythicButton.interactable = isLocked == false;
             _upgradeButton.interactable = isLocked == false;
-            // 못 돌릴 때도 눌리게 두어 왜 못 도는지 보여 준다
-            // 지금 돌릴 수 있을 때만 버튼 위로 빛이 훑고 지나가 눈길을 끈다
             _spinShine.SetActive(_tabType == BattleTabType.Roulette && manager.CanSpin && _roulettePanel.IsBusy == false);
             _spinButton.interactable = _tabType != BattleTabType.Roulette || manager.IsSpinning || (manager.CanAct && _roulettePanel.IsBusy == false);
 
@@ -270,6 +286,8 @@ namespace Game.UI
         {
             _revision = -1;
             _waveKey = -1;
+            _coreKey = -1;
+            _screenFlash.gameObject.SetActive(false);
             _phaseKey = -1;
             _luckKey = -1;
             _coinKey = -1;
@@ -341,6 +359,14 @@ namespace Game.UI
             {
                 _enemyKey = enemyKey;
                 _enemyText.text = Localization.GetString(LocalKey.Battle_Count, manager.WaveEnemyLeft, manager.WaveEnemyTotal);
+            }
+
+            var coreKey = Mathf.CeilToInt((float)manager.StoneHealth);
+            if (_coreKey != coreKey)
+            {
+                _coreKey = coreKey;
+                _coreText.text = coreKey.ToString();
+                _coreFill.fillAmount = Mathf.Clamp((float)(manager.StoneHealth / manager.StoneMaxHealth), Config.BattleWindowCoreFillMinimum, 1f);
             }
 
             var isCoinChanged = _coinKey != manager.Coin;
@@ -466,7 +492,6 @@ namespace Game.UI
             {
                 return;
             }
-            // 줄마다 받는 코인 수만큼 코인이 날아간다
             var coinCount = GameRoot.Instance.RouletteLineDataContainer.Get(pattern.LineType).CoinCount;
             PlayCoinFlight(cellList, coinCount);
         }
@@ -580,7 +605,6 @@ namespace Game.UI
             ShowTooltip((RectTransform)_countButton.transform, Localization.GetString(LocalKey.Battle_CountTip));
         }
 
-        // 못 도는 까닭이 되는 글자를 빨갛게 하고 좌우로 흔들며, 룰렛 위에 한 줄로 알린다
         private void DenySpin(SpinBlockType block)
         {
             if (block == SpinBlockType.Full)
@@ -643,7 +667,6 @@ namespace Game.UI
             ShowTooltip((RectTransform)_luckButton.transform, Localization.GetString(LocalKey.Battle_LuckTip));
         }
 
-        // 같은 칸을 다시 누르면 닫고, 아니면 그 칸 위에 한 줄 설명을 띄운다. 잠시 뒤 저절로 사라진다
         private void ShowTooltip(RectTransform target, string text)
         {
             Tween.Kill(_tooltip);
@@ -659,7 +682,6 @@ namespace Game.UI
             _tooltip.sizeDelta = new Vector2(size.x + padding * 2f, size.y + padding);
             _tooltip.gameObject.SetActive(true);
 
-            // 막대 위쪽 가운데에 붙이고, 화면 밖으로 나가면 안으로 민다
             target.GetWorldCorners(_buttonCorners);
             ((RectTransform)transform).GetWorldCorners(_screenCorners);
             var half = _tooltip.rect.width * _tooltip.lossyScale.x / 2f;

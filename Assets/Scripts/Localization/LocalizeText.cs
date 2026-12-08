@@ -42,7 +42,6 @@ namespace Game
             TranslationRuntime.OnLanguageChanged -= OnLanguageChanged;
         }
 
-        /// <summary> {0} {1} 자리에 넣을 값을 정하고 다시 표시한다. 언어가 바뀌어도 같은 값으로 다시 채운다 </summary>
         public void SetArgs(params object[] args)
         {
             _argArray = args;

@@ -18,7 +18,6 @@ namespace Game.UI
         private Action _onCovered;
         private Action _onRevealed;
 
-        /// <summary> 화면을 덮은 뒤 onCovered 에서 화면을 바꾸고, 걷히기 시작할 때 onRevealed 를 부른다 </summary>
         public void Play(Action onCovered, Action onRevealed = null)
         {
             if (IsOpen())

@@ -32,7 +32,6 @@ namespace Game.Battle
             return Math.Min(kind.RateLimit, kind.RateStep * (waveNumber - kind.OpenWave + 1));
         }
 
-        // 열린 종류가 비율만큼 나오고 나머지는 견습이다. 스테이지가 쓰는 등급 수를 넘는 등급은 열리지 않아 그 몫을 견습이 가져간다
         private EnemyData PickEnemy(int waveNumber, EnemyData apprentice)
         {
             var roll = RandomUtil.Range(0d, 1d);
@@ -47,7 +46,6 @@ namespace Game.Battle
             return apprentice;
         }
 
-        // 한 방향이 MainDirectionRate, 나머지 방향이 같은 몫으로 나눈다
         private int PickDirection()
         {
             if (RandomUtil.Chance(_spawn.MainDirectionRate))
@@ -58,7 +56,6 @@ namespace Game.Battle
             return index >= _mainDirection ? index + 1 : index;
         }
 
-        // 웨이브 하나 분량의 악마를 미리 짜 둔다. 호흡, 무리, 질주 떼, 보스를 모두 여기서 정한다
         private void PlanSpawn(int waveNumber)
         {
             _spawnList.Clear();
@@ -96,7 +93,6 @@ namespace Game.Battle
                     totalHealth += health;
                     _spawnList.Add(new BattleSpawn { Enemy = enemy, Time = time, Direction = direction, Along = along, Health = health });
                 }
-                // 무리로 나온 만큼 다음 간격을 늘려 초당 마릿수를 지킨다
                 time += interval * count;
             }
 
@@ -139,7 +135,6 @@ namespace Game.Battle
             }
         }
 
-        // 방향 0 위, 1 오른쪽, 2 아래, 3 왼쪽. 한 지점을 고르고 좌우상하로 흩뜨린다
         private void SpawnEnemy(BattleSpawn spawn)
         {
             var enemy = spawn.Enemy;
@@ -224,7 +219,6 @@ namespace Game.Battle
             SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, damage, false, false);
         }
 
-        // 근접 대영웅은 휘두른 칼이 닿는 사거리 안의 악마를 모두 벤다
         private void SweepByGreatHero(BattleUnit target)
         {
             var style = GameRoot.Instance.AttackStyleDataContainer.Get(_greatHero.AttackStyleId);
@@ -240,7 +234,6 @@ namespace Game.Battle
             GreatHeroAttacked?.Invoke(target);
         }
 
-        // 보낸 자리로 가서 사거리 안에 적이 있으면 머물러 싸우고, 없으면 제자리로 돌아온다
         public void SendGreatHero(double x, double y)
         {
             if (CanAct == false)
@@ -258,7 +251,6 @@ namespace Game.Battle
             var arrived = Distance(GreatHeroX, GreatHeroY, _greatHeroOrderX, _greatHeroOrderY) <= _config.ArriveDistance;
             if (_hasGreatHeroOrder && arrived)
             {
-                // 도착한 자리에서 적이 있으면 계속 싸우고, 없어진 뒤에도 잠깐 머문 다음 돌아온다
                 if (FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range) != null)
                 {
                     _greatHeroHoldRemain = _config.GreatHeroHoldSeconds;
@@ -359,7 +351,6 @@ namespace Game.Battle
                 return;
             }
 
-            // 영웅은 칸에서 움직이지 않는다. 새로 놓거나 옮긴 영웅만 칸까지 걸어가고, 그 뒤로는 사거리 안의 적만 친다
             GetHome(unit, out var homeX, out var homeY);
             if (Distance(unit.X, unit.Y, homeX, homeY) > _config.ArriveDistance)
             {
@@ -376,7 +367,6 @@ namespace Game.Battle
             Engage(unit, target, target.X, target.Y, target.Radius, false, true, dt);
         }
 
-        // 악마는 가장 가까운 영웅을 노리고, 영웅이 없거나 도발에 걸리면 소환석을 노린다. 화면 밖에서는 걷기만 한다
         private void UpdateEnemy(BattleUnit unit, double dt)
         {
             var target = _tauntSeconds > 0d ? null : FindNearest(unit.X, unit.Y, false, double.MaxValue);
@@ -435,7 +425,6 @@ namespace Game.Battle
                 return;
             }
             Face(unit, homeX);
-            // 칸으로 돌아갈 때는 답답하지 않게 빨리 걷는다
             var step = Math.Min(distance, unit.CurrentMoveSpeed * _config.RepositionSpeedRate * dt);
             unit.X += (homeX - unit.X) / distance * step;
             unit.Y += (homeY - unit.Y) / distance * step;
@@ -478,7 +467,6 @@ namespace Game.Battle
             }
         }
 
-        // 육각 격자라 붙은 칸의 중심 거리는 반지름의 √3배다. 1.8 은 오차 여유. 주변 치유는 한 줄 끝에서 끝(4칸, 세 걸음)까지 닿는다.
         private double GetHealAroundRange()
         {
             return _cellList.Count == 0 ? 0d : _cellList[0].Radius * 1.8d * 3d;

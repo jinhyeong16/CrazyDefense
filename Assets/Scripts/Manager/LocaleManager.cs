@@ -5,7 +5,6 @@ using Translation.Unity;
 
 namespace Game
 {
-    // 언어 선택 저장(PlayerPrefs)과 재로딩은 TranslationRuntime 이 한다. 여기는 목록 조회와 전환 중 가드만 둔다.
     public class LocaleManager
     {
         private static LocaleManager _instance;

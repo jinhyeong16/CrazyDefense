@@ -7,7 +7,6 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
-        // 전장에 선 신화 영웅의 패시브를 모아 팀 전체 보너스로 쌓는다
         private void UpdateTeamPassives()
         {
             _teamAttack = 0d;
@@ -55,7 +54,6 @@ namespace Game.Battle
             _enemySlow = Math.Min(0.9d, _enemySlow);
         }
 
-        // 영웅의 개인 스킬. 공격할 때마다 발동 스킬은 확률로, 궁수가 아닌 마나가 찬 궁극기는 바로 나간다.
         private void TriggerSkills(BattleUnit unit, BattleUnit target)
         {
             if (unit.SkillList == null || unit.SkillList.Count == 0 || target == null)
@@ -74,7 +72,6 @@ namespace Game.Battle
 
                 if (skill.IsUltimate)
                 {
-                    // 마나가 있는 신화는 마나가 차면, 마나가 없는 궁극기는 쿨타임이 차면 쓴다
                     var isReady = unit.Hero.Mana > 0f ? unit.Mana >= unit.Hero.Mana : skill.Cooldown > 0f && _battleSeconds >= unit.SkillReadyAt[i];
                     if (isReady)
                     {
@@ -155,7 +152,6 @@ namespace Game.Battle
             }
         }
 
-        // 아군(또는 자신)에게 거는 피해, 공격속도 증가와 마나 회복
         private void CastBuff(BattleUnit unit, SkillData skill)
         {
             var seconds = skill.GetParam(SkillParam.Duration, 3d);

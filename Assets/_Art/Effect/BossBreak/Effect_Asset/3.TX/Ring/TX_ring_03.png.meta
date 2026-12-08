@@ -1,31 +1,19 @@
 fileFormatVersion: 2
-guid: fdb68808ebaa69b47837c4ca0c880ea0
+guid: a3617ba95e6130f449aab50cae05e4f2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5428039725210965570
-    second: fx_core_rays_0
+      213: -363170504391153227
+    second: TX_ring6_0
   - first:
-      213: -2537289964578852650
-    second: fx_core_rays_1
+      213: -1040574044332375832
+    second: TX_ring6_1
   - first:
-      213: -3454136780761652808
-    second: fx_core_rays_2
+      213: 404078473556370504
+    second: TX_ring6_2
   - first:
-      213: -3902887757347685734
-    second: fx_core_rays_3
-  - first:
-      213: 8001781817289556974
-    second: fx_core_rays_4
-  - first:
-      213: 5895586290802546987
-    second: fx_core_rays_5
-  - first:
-      213: 8692616649574430214
-    second: fx_core_rays_6
-  - first:
-      213: 7495874178574499522
-    second: fx_core_rays_7
+      213: 4101164022953778492
+    second: TX_ring6_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -67,12 +55,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 512
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -131,19 +119,6 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
     buildTarget: iOS
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -160,13 +135,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fx_core_rays_0
+      name: TX_ring6_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 237
-        width: 255
-        height: 38
+        x: 17
+        y: 273
+        width: 222
+        height: 222
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -175,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 24698effe55445b40800000000000000
-      internalID: 5428039725210965570
+      spriteID: 5b9add4b952c5faf0800000000000000
+      internalID: -363170504391153227
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_core_rays_1
+      name: TX_ring6_1
       rect:
         serializedVersion: 2
-        x: 20
-        y: 258
-        width: 230
-        height: 108
+        x: 273
+        y: 273
+        width: 222
+        height: 222
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -197,20 +172,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6d03d19683cb9ccd0800000000000000
-      internalID: -2537289964578852650
+      spriteID: 8e0c31d7b632f81f0800000000000000
+      internalID: -1040574044332375832
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_core_rays_2
+      name: TX_ring6_2
       rect:
         serializedVersion: 2
-        x: 106
-        y: 255
-        width: 406
-        height: 257
+        x: 17
+        y: 17
+        width: 222
+        height: 222
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -219,20 +194,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b1271116e07010d0800000000000000
-      internalID: -3454136780761652808
+      spriteID: 844a5b51b339b9500800000000000000
+      internalID: 404078473556370504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fx_core_rays_3
+      name: TX_ring6_3
       rect:
         serializedVersion: 2
-        x: 28
-        y: 121
-        width: 225
-        height: 134
+        x: 273
+        y: 17
+        width: 149
+        height: 222
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -241,96 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a9af119534826d9c0800000000000000
-      internalID: -3902887757347685734
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fx_core_rays_4
-      rect:
-        serializedVersion: 2
-        x: 97
-        y: 46
-        width: 158
-        height: 208
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee349b5ea2a0c0f60800000000000000
-      internalID: 8001781817289556974
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fx_core_rays_5
-      rect:
-        serializedVersion: 2
-        x: 225
-        y: 0
-        width: 39
-        height: 256
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b29d2fdce7451d150800000000000000
-      internalID: 5895586290802546987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fx_core_rays_6
-      rect:
-        serializedVersion: 2
-        x: 257
-        y: 32
-        width: 138
-        height: 221
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 606b78e89c062a870800000000000000
-      internalID: 8692616649574430214
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: fx_core_rays_7
-      rect:
-        serializedVersion: 2
-        x: 260
-        y: 108
-        width: 212
-        height: 146
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2ceb4feb9d1b60860800000000000000
-      internalID: 7495874178574499522
+      spriteID: c3d95c133f24ae830800000000000000
+      internalID: 4101164022953778492
       vertices: []
       indices: 
       edges: []
@@ -339,7 +226,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -349,14 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fx_core_rays_0: 5428039725210965570
-      fx_core_rays_1: -2537289964578852650
-      fx_core_rays_2: -3454136780761652808
-      fx_core_rays_3: -3902887757347685734
-      fx_core_rays_4: 8001781817289556974
-      fx_core_rays_5: 5895586290802546987
-      fx_core_rays_6: 8692616649574430214
-      fx_core_rays_7: 7495874178574499522
+      TX_ring6_0: -363170504391153227
+      TX_ring6_1: -1040574044332375832
+      TX_ring6_2: 404078473556370504
+      TX_ring6_3: 4101164022953778492
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

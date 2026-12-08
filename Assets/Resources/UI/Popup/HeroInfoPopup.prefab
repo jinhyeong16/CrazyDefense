@@ -1499,8 +1499,6 @@ MonoBehaviour:
   _tabOffSprite: {fileID: 21300000, guid: 45fe5fa50ac55184e9b0443669592e41, type: 3}
   _dotOnColor: {r: 0.35, g: 0.25, b: 0.1, a: 1}
   _dotOffColor: {r: 0.75, g: 0.65, b: 0.48, a: 1}
-  _swipeDistance: 80
-  _slideSeconds: 0.2
 --- !u!1 &4104760920137679439
 GameObject:
   m_ObjectHideFlags: 0
@@ -1814,7 +1812,7 @@ MonoBehaviour:
   _abilityScroll: {fileID: 6274589487845501783}
   _levelRoot: {fileID: 3322139408245280998}
   _levelText: {fileID: 6736136257653064728}
-  _cardFill: {fileID: 4624437864511168577}
+  _cardFill: {fileID: 7924767340941331978}
   _cardText: {fileID: 1811383889525322085}
   _upgradeButton: {fileID: 2583757790436587678}
   _upgradeText: {fileID: 5110655866453949337}
@@ -1985,7 +1983,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8426212302285825461}
   - component: {fileID: 4437338458038637532}
-  - component: {fileID: 4624437864511168577}
+  - component: {fileID: 7924767340941331978}
   m_Layer: 0
   m_Name: Fill
   m_TagString: Untagged
@@ -2020,7 +2018,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6620341450065187788}
   m_CullTransparentMesh: 1
---- !u!114 &4624437864511168577
+--- !u!114 &7924767340941331978
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2029,9 +2027,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6620341450065187788}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: e2c04dea3b8d9124087146add12cdd0d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.SlicedFilledImage
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.8, b: 0.5, a: 1}
   m_RaycastTarget: 1
@@ -2041,14 +2039,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 29f52f57b63953a418d8918faa8f627d, type: 3}
-  m_Type: 3
-  m_PreserveAspect: 0
+  m_FillDirection: 0
+  m_FillAmount: 1
   m_FillCenter: 1
-  m_FillMethod: 0
-  m_FillAmount: 0.5
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6622366412470561162
 GameObject:

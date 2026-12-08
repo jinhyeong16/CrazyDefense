@@ -9,7 +9,6 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
-        // 한 칸에 같은 영웅만 MergeCount 명까지 선다. 한 명은 칸 한가운데, 둘은 가운데에서 같은 거리로 갈라서고, 셋은 삼각형이다 (칸 반지름 비율, 위치 수 - 순번)
         private static readonly double[][][] SlotArray =
         {
             new[] { new[] { 0d, 0d } },
@@ -155,7 +154,6 @@ namespace Game.Battle
             {
                 return;
             }
-            // 한 칸에 선 같은 영웅은 함께 움직인다. 같은 영웅 칸은 남은 자리만큼, 다른 영웅 칸은 통째로 맞바꾼다
             var oldCell = unit.CellIndex;
             var moveList = new List<BattleUnit>(_heroConfig.MergeCount);
             var otherList = new List<BattleUnit>(_heroConfig.MergeCount);
@@ -190,7 +188,6 @@ namespace Game.Battle
             }
         }
 
-        // 판매·합성 버튼이 설 자리: 칸 가운데 위, 꼭대기 병사 머리 위. 버튼이 병사를 가리면 끌기가 버튼에 걸린다
         public void GetButtonAnchor(BattleUnit unit, out double x, out double y)
         {
             var top = unit.Y;
@@ -254,7 +251,6 @@ namespace Game.Battle
             entryList.Sort(CompareCraft);
         }
 
-        // 재료는 영웅을 얻을 때 센다. 소환하면 그 신화의 센 수만 0으로 돌아가고 재료 영웅은 그대로 둔다
         public bool Craft(HeroData mythic)
         {
             var entry = BuildCraftEntry(mythic);
@@ -369,7 +365,6 @@ namespace Game.Battle
             return entry;
         }
 
-        // 영웅을 얻는 모든 경우에 그 영웅이 든 신화마다 재료 하나를 채운다. 필요한 수까지만 센다
         private void CountMaterial(HeroData hero)
         {
             var mythicList = GameRoot.Instance.HeroDataContainer.MythicHeroList;
@@ -471,14 +466,12 @@ namespace Game.Battle
             return count;
         }
 
-        // 빈 칸이거나, 같은 영웅만 서 있고 자리가 남은 칸이면 둘 수 있다
         private bool CanPlace(int cellIndex, HeroData hero)
         {
             var first = FindCellUnit(cellIndex);
             return first == null || (hero != null && first.Hero == hero && GetCellCount(cellIndex) < _heroConfig.MergeCount);
         }
 
-        // 같은 영웅이 선 칸의 남은 자리를 먼저 채우고, 없으면 빈 칸. 원거리와 힐러는 소환석에서 가까운 칸부터, 근거리는 먼 칸부터
         private int FindFreeCell(HeroData hero)
         {
             if (HeroCount >= _config.MaxHeroCount)
@@ -510,7 +503,6 @@ namespace Game.Battle
             unit.CellIndex = cellIndex;
         }
 
-        // 칸에 선 사람 수와 먼저 온 순서로 자리가 정해지므로 사람이 늘고 줄 때마다 모두 새 자리로 걸어간다
         private void GetHome(BattleUnit unit, out double x, out double y)
         {
             var cell = _cellList[unit.CellIndex];
@@ -560,7 +552,6 @@ namespace Game.Battle
             {
                 speed += RandomUtil.Range((double)_heroConfig.MoveSpeedJitterMinimum, _heroConfig.MoveSpeedJitterMaximum);
             }
-            // 영웅 레벨이 해금 레벨에 닿은 스킬만 쓴다
             var level = HeroHelper.GetLevel(hero);
             var skillList = new List<SkillData>(4);
             var allSkillList = GameRoot.Instance.SkillDataContainer.GetHeroList(hero.Id);

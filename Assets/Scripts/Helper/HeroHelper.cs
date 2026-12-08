@@ -12,7 +12,6 @@ namespace Game.UI
             return GameManager.Instance.SaveMgr.GetHeroLevel(hero.Id);
         }
 
-        // 레벨까지 풀린 능력 가운데 공격력/공격속도 증가를 모두 더한다
         public static double GetLevelRate(HeroData hero, bool isSpeed)
         {
             var list = GameRoot.Instance.HeroAbilityDataContainer.GetHeroList(hero.Id);
@@ -28,7 +27,6 @@ namespace Game.UI
             return rate;
         }
 
-        // 원본 표대로 레벨마다 UpAttack 을 더하고, 풀린 공격력 증가 능력을 곱한다
         public static double GetLevelAttack(HeroData hero)
         {
             return (hero.Attack + hero.UpAttack * (GetLevel(hero) - 1)) * (1d + GetLevelRate(hero, false));
@@ -37,7 +35,6 @@ namespace Game.UI
         public static double GetBaseAttack(HeroData hero)
         {
             var config = GameRoot.Instance.HeroConfigDataContainer.Data;
-            // 등급 차이만 지수로 누르고, 레벨로 오른 몫은 누르지 않고 그대로 곱한다
             var attack = config.AttackScale * Math.Pow(hero.Attack / config.AttackBase, config.AttackExponent) * (GetLevelAttack(hero) / hero.Attack);
             return Math.Round(attack, 1);
         }

@@ -9,7 +9,6 @@ using Game.UIFramework;
 
 namespace Game.UI
 {
-    // 신화 합성 화면. 위에 고른 신화의 재료와 소환 버튼, 아래에 신화 목록
     public class CraftPanel : BaseComponent
     {
         [SerializeField] private RectTransform _cardRect;
@@ -77,7 +76,6 @@ namespace Game.UI
             _summonButton.onClick.AddListener(HandleSummonClicked);
         }
 
-        // 고른 것이 없으면 첫 항목을 보여 준다
         private CraftEntry FindSelected()
         {
             for(int i = 0; i < _entryList.Count; ++i)
@@ -117,7 +115,6 @@ namespace Game.UI
 
             _nameText.text = entry.Hero.Name;
             _resultIcon.sprite = BattleHelper.GetHeroSprite(entry.Hero);
-            // 누를 수 있는 버튼은 노란색, 못 누르는 버튼은 회색
             var isReady = entry.IsReady && canAct;
             _summonButton.interactable = isReady;
 

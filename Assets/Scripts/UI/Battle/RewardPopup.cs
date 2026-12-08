@@ -42,7 +42,7 @@ namespace Game.UI
             for(int i = 0; i < offer.HeroList.Count; ++i)
             {
                 var tile = IconTile.Auto.CreateForUI(_cardRoot.transform);
-                tile.transform.SetSiblingIndex(i); // 룰렛 타일 앞에 같은 레이아웃으로
+                tile.transform.SetSiblingIndex(i);
                 tile.SetHero(offer.HeroList[i]);
                 tile.SetState(true, false, false);
                 tile.Clicked += HandleHeroClicked;

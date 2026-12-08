@@ -96,7 +96,6 @@ namespace Game.UI
             base.Awake();
             _origin = _machine.anchoredPosition;
 
-            // 윗줄은 왼쪽에서 오른쪽, 아랫줄은 오른쪽에서 왼쪽으로 놓아 불빛이 한 바퀴 돈다.
             var half = _bulbRoot.rect.size / 2f - new Vector2(Config.SlotDirectorBulbMarginX, Config.SlotDirectorBulbMarginY);
             _bulbArray = new SlotBulb[Config.SlotDirectorBulbRowCount * 2];
             for(int i = 0; i < _bulbArray.Length; ++i)

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7519474417048340811}
   - component: {fileID: 2269478018168168232}
-  - component: {fileID: 454628170739691514}
+  - component: {fileID: 7327484445784741608}
   m_Layer: 0
   m_Name: Fill
   m_TagString: Untagged
@@ -45,7 +45,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 476704919969040797}
   m_CullTransparentMesh: 1
---- !u!114 &454628170739691514
+--- !u!114 &7327484445784741608
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -54,9 +54,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 476704919969040797}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: e2c04dea3b8d9124087146add12cdd0d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.SlicedFilledImage
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
@@ -66,14 +66,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 725a4804b76014448b12c63d166fa670, type: 3}
-  m_Type: 3
-  m_PreserveAspect: 0
+  m_FillDirection: 0
+  m_FillAmount: 1
   m_FillCenter: 1
-  m_FillMethod: 0
-  m_FillAmount: 0
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1669317180654396178
 GameObject:
@@ -831,7 +826,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.UpgradeCard
   _nameText: {fileID: 3032396238307546908}
   _levelText: {fileID: 7759445157832676746}
-  _levelFill: {fileID: 454628170739691514}
+  _levelFill: {fileID: 7327484445784741608}
   _statText: {fileID: 5802771406230884709}
   _button: {fileID: 842951111010282528}
   _costText: {fileID: 8021995757740928224}

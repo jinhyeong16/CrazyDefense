@@ -82,7 +82,7 @@ namespace Game.Battle
         public event Action<BattleUnit> GreatHeroAttacked;
         public event Action<BattleUnit, int, RouletteCell> HeroSummoned;
 
-        public StageData Stage { get; private set; } // 챕터 행. 스테이지 번호는 StageNumber
+        public StageData Stage { get; private set; }
         public int StageNumber { get; private set; }
         public BattlePhaseType Phase { get; private set; }
         public BattleRewardOffer RewardOffer { get; private set; }
@@ -116,7 +116,6 @@ namespace Game.Battle
         public int WaveCount => Stage.WaveCount;
         public double WaveLength => _spawn.WaveSeconds;
         public int WaveEnemyTotal { get; private set; }
-        // 아직 나오지 않은 악마와 필드에 살아 있는 악마를 합친 이번 웨이브의 남은 수
         public int WaveEnemyLeft
         {
             get
@@ -142,7 +141,6 @@ namespace Game.Battle
         public bool CanSpin => CanAct && IsSpinning == false && SpinBlock == SpinBlockType.None;
         public int HeroCount => CountField();
         public int MaxHeroCount => _config.MaxHeroCount;
-        // 소환 대기 중인 영웅도 자리를 차지한 것으로 센다
         public bool IsHeroFull => HeroCount + _summonList.Count >= _config.MaxHeroCount;
         public SpinBlockType SpinBlock => IsHeroFull ? SpinBlockType.Full : IsFreeSpin == false && Coin < SpinCost ? SpinBlockType.Coin : SpinBlockType.None;
         public double NoticeX => _config.FieldWidth / 2d;
@@ -320,7 +318,6 @@ namespace Game.Battle
             var delay = (double)_config.SummonDelay;
             if (isJackpot)
             {
-                // 15칸이 전부 같을 때만 잭팟이다. 그 영웅(영웅이 아니면 무작위 영웅)을 정해진 수만큼, 코인도 정해진 만큼 준다
                 hasHero = true;
                 var symbol = RouletteEvaluator.GetJackpotSymbol(_grid);
                 _heroWorkList.Clear();
@@ -352,7 +349,6 @@ namespace Game.Battle
             }
             else
             {
-                // 이어진 칸 수가 3, 4, 5로 늘수록 영웅과 코인이 같이 는다. 코인 줄은 코인만 준다
                 for(int i = 0; i < outcome.PatternList.Count; ++i)
                 {
                     var pattern = outcome.PatternList[i];
@@ -388,7 +384,6 @@ namespace Game.Battle
                 return false;
             }
 
-            // 대영웅 궁극기는 사거리와 상관없이 화면 안의 악마 전체에 닿는다
             _workList.Clear();
             for(int i = 0; i < _unitList.Count; ++i)
             {
@@ -524,8 +519,6 @@ namespace Game.Battle
             unit.MaxHealth = Math.Round(unit.MaxHealth * rate);
         }
 
-        // 벌집으로 이은 칸 18개를 소환석 둘레에 놓는다. 꼭짓점이 좌우인 육각을 세로로 쌓은 줄(열)이 가운데 5, 그 옆 4, 바깥 3인
-        // 큰 육각형이고 가운데 줄의 한가운데가 소환석 자리다. 옆 열은 반 칸 어긋나야 이어진다.
         private void BuildCells()
         {
             _cellList.Clear();
@@ -543,7 +536,6 @@ namespace Game.Battle
             GreatHeroFacingX = 1d;
             GreatHeroY = GreatHeroHomeY;
 
-            // 열 번호, 그 열에서 칸 높이 단위의 세로 위치 (가운데 줄의 0 은 소환석 자리)
             var columnArray = new[]
             {
                 new[] { -1d, 0d, 1d },
@@ -566,7 +558,6 @@ namespace Game.Battle
                 throw new InvalidOperationException($"BattleConfigData.FieldCellCount {_config.FieldCellCount} 와 배치한 칸 수 {_cellList.Count} 가 다르다");
             }
 
-            // 소환석에서 가까운 칸 순서. 원거리와 힐러는 이 순서로, 근거리는 거꾸로 채운다
             _cellOrder = new int[_cellList.Count];
             for(int i = 0; i < _cellOrder.Length; ++i)
             {
@@ -636,7 +627,6 @@ namespace Game.Battle
             var waveNumber = WaveIndex + 1;
             WaveSeconds = 0d;
             _mainDirection = RandomUtil.Index(_spawn.DirectionCount);
-            // 스테이지 배율은 웨이브가 갈수록 서서히 걸려 마지막 웨이브에 다 걸린다. 처음부터 다 걸면 영웅이 모이기 전에 승패가 갈린다
             var stageScale = Math.Pow(_stageMultiplier, waveNumber / (double)WaveCount);
             _waveHealthScale = stageScale * Math.Pow(_spawn.HealthGrowth, waveNumber - 1);
             _waveAttackScale = stageScale * (1d + (waveNumber - 1) * (double)_config.EnemyGrowthPerWave) * _config.EnemyAttackRate;
@@ -644,7 +634,6 @@ namespace Game.Battle
             Touch();
         }
 
-        // 웨이브 번호가 바뀌는 순간이 앞 웨이브의 끝이자 다음 웨이브의 시작이다
         private void AdvanceWave()
         {
             var finished = WaveIndex + 1;
@@ -702,7 +691,6 @@ namespace Game.Battle
             var save = GameManager.Instance.SaveMgr;
             var heroList = GameRoot.Instance.HeroDataContainer.RouletteHeroList;
             save.AddGold(Stage.ClearGold);
-            // 카드는 한 영웅에게 몰아주지 않고 룰렛에 나오는 모든 영웅에게 같은 장수를 준다
             for(int i = 0; i < heroList.Count; ++i)
             {
                 if (heroList[i].GradeType != GradeType.Mythic)

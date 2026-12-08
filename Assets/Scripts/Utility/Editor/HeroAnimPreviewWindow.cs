@@ -8,7 +8,6 @@ using UnityEngine;
 
 namespace Game.Utility
 {
-    // UnitVisual 이 쓰는 모든 병사(대영웅, 영웅, 적)의 idle, run, attack 시트를 나란히 돌려 보고 프레임 시간을 맞춘다
     public class HeroAnimPreviewWindow : EditorWindow
     {
         private const string ArtRoot = "Assets/_Art/Game";
@@ -71,7 +70,6 @@ namespace Game.Utility
             SelectEntry(Mathf.Min(_entryIndex, _entryArray[_category].Count - 1));
         }
 
-        // IconPath 의 파일 이름이 시트 이름이 된다. 런타임 UnitSpriteAnim 과 같은 규칙이다
         private static List<Entry> ReadEntries(string path)
         {
             if (File.Exists(path) == false)
@@ -93,14 +91,12 @@ namespace Game.Utility
             {
                 _clipArray[i] = iconName == null ? new Sprite[0] : LoadFrames(iconName + "_" + ClipNames[i]);
             }
-            // 시트가 없는 병사는 한 장짜리 그림을 idle 로 보인다
             if (iconName != null && _clipArray.All(c => c.Length == 0))
             {
                 _clipArray[0] = LoadFrames(iconName);
             }
         }
 
-        // 이름_0, 이름_1 ... 순으로 모은다. 한 장짜리 png 는 이름 그대로 한 장
         private static Sprite[] LoadFrames(string clipName)
         {
             var path = AssetDatabase.FindAssets(clipName + " t:Texture2D", new[] { ArtRoot })
@@ -171,7 +167,6 @@ namespace Game.Utility
             EditorGUILayout.EndHorizontal();
         }
 
-        // 프레임 시간은 DB(엑셀 GameConfigData)가 든다. 여기서는 읽기만 하고, 고치려면 엑셀을 고친 뒤 내보낸다
         private void DrawFrameSettings()
         {
             EditorGUILayout.LabelField($"프레임 시간(GameConfigData)  idle {_frameSecondsArray[0]}초, run {_frameSecondsArray[1]}초, attack {_frameSecondsArray[2]}초");
@@ -209,7 +204,6 @@ namespace Game.Utility
             EditorGUI.DrawRect(rect, new Color(0.2f, 0.2f, 0.2f));
             if (frames.Length == 0)
             {
-                // 런타임은 run 이나 attack 이 없으면 idle 로 대신 쓴다
                 EditorGUILayout.HelpBox("프레임 없음 — 게임에서는 idle 로 대신 나옴", MessageType.Warning);
             }
             else
@@ -224,7 +218,6 @@ namespace Game.Utility
             return _frameSecondsArray[index];
         }
 
-        // 프레임마다 잘린 크기가 달라서 칸 전체로 늘리면 찌그러진다. 가로세로 같은 배율로 칸 가운데에 그린다
         private static void DrawSprite(Rect rect, Sprite sprite)
         {
             var texture = sprite.texture;

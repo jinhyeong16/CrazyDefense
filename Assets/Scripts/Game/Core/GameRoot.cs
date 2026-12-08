@@ -12,7 +12,6 @@ namespace Game.Core
         public GameConfigDataContainer GameConfigDataContainer => GetContainer<GameConfigDataContainer>();
         public GradeDataContainer GradeDataContainer => GetContainer<GradeDataContainer>();
         public GreatHeroDataContainer GreatHeroDataContainer => GetContainer<GreatHeroDataContainer>();
-        // 싸우는 대영웅은 하나다. 플레이어가 고른 것, 고른 적 없으면 BattleConfigData 의 기본값.
         public GreatHeroData GreatHero
         {
             get

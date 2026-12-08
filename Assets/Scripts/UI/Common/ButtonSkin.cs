@@ -4,7 +4,6 @@ using Game.UIFramework;
 
 namespace Game.UI
 {
-    // 누를 수 없는 버튼은 색을 흐리지 않고 같은 모양의 회색 버튼으로 바꾼다 (테두리가 같아야 한다)
     [RequireComponent(typeof(Button))]
     public class ButtonSkin : BaseComponent
     {

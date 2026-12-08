@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Game.Battle;
 using Game.Core;
 using Game.UI;
@@ -18,7 +16,6 @@ namespace Game.World
 
         public const string Path = "World/BattleWorld";
 
-        // 땅을 비스듬히 내려다보는 시점. 땅 위 세로 거리를 이 비율로 줄여 보이고, 그림은 그대로 세워 둔다
         public static float TiltRate { get; private set; } = 1f;
 
         public static Vector3 ToPlane(double x, double y)
@@ -37,12 +34,10 @@ namespace Game.World
         [SerializeField] private SpriteRenderer _greatHeroIcon;
         [SerializeField] private Transform _stoneRoot;
         [SerializeField] private SpriteRenderer _stoneIcon;
-        [FormerlySerializedAs("_greatHeroHealthFill")] [SerializeField] private Transform _stoneHealthFill;
-        [FormerlySerializedAs("_greatHeroHealthText")] [SerializeField] private TextMeshPro _stoneHealthText;
         [SerializeField] private Transform _rangeCircle;
         [SerializeField] private Transform _selectRing;
-        [SerializeField] private SpriteRenderer _coreRays;
-        [SerializeField] private SpriteRenderer _coreGlow;
+        [SerializeField] private ParticleSystem _breakVfx;
+        [SerializeField] private ParticleSystem _breakEndVfx;
         [SerializeField] private Color[] _floatColorArray;
         [SerializeField] private Color _cellFreeColor = Color.white;
         [SerializeField] private Color _cellHotColor = Color.yellow;
@@ -57,15 +52,13 @@ namespace Game.World
         private float _stoneFlashRemain;
         private float _greatHeroFlashRemain;
         private bool _isCoreFlashHeld;
-        private float _rumbleRemain;
-        private float _chargeRate;
+        private float _breakShakeElapsed = -1f;
+        private float _boingElapsed = -1f;
         private Vector3 _greatHeroIconOrigin;
-        private float _rumbleTotal;
         private MaterialPropertyBlock _flashBlock;
         private static readonly int FlashId = Shader.PropertyToID("_Flash");
         private Vector3 _fieldOrigin;
         private float _shake;
-        private int _lastHealth = -1;
         private float _hitShakeRemain;
         private LineRenderer _arrowLine;
         private LineRenderer _arrowHead;
@@ -79,29 +72,23 @@ namespace Game.World
             var screenHeight = _cornerArray[1].y - _cornerArray[0].y;
             var height = screenHeight / (screenWidth / config.FieldWidth * TiltRate);
 
-            // 화면 가로에 전장 ViewWidth 만큼이 담긴다. 전장은 가운데에 놓이고 바깥은 바닥이 이어진다
             var scale = screenWidth / config.ViewWidth;
-            // 사용자는 화면 중앙에서 중앙 하단을 주로 보므로 전장을 장면 높이의 일부만큼 아래로 내린다
             var center = new Vector3((_cornerArray[1].x + _cornerArray[2].x) / 2f, (_cornerArray[0].y + _cornerArray[1].y) / 2f - screenHeight * Config.BattleWorldFieldDropRate, 0f);
             _fieldOrigin = center + new Vector3(-config.FieldWidth * scale / 2f, height * TiltRate * scale / 2f, 0f);
             _cellRoot.localScale = new Vector3(1f, TiltRate, 1f);
             _shake = 0f;
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
-            // 악마가 화면 밖에서 걸어 들어오므로 바닥을 사방으로 늘려 둔다
             var extend = config.FieldWidth * 4f;
-            // 바닥 풀은 타일로 깔아 어디까지 늘려도 늘어지지 않고, 흙은 전장 칸이 놓인 영역만 덮는다
             _ground.localPosition = new Vector3(config.FieldWidth / 2f, -height * TiltRate / 2f, 0f);
             _ground.GetComponent<SpriteRenderer>().size = new Vector2(config.FieldWidth + extend * 2f, height * TiltRate + extend * 2f);
             var dirtSize = _dirt.GetComponent<SpriteRenderer>().sprite.bounds.size;
             _dirt.localPosition = _ground.localPosition;
-            // 흙은 큰 육각형 벌집(가로 8칸 반지름, 세로 5칸 높이)을 타원 가장자리까지 넉넉히 덮는다
             var radius = Mathf.Min(config.FieldWidth / config.FieldCellWidthDivisor, height / config.FieldCellHeightDivisor);
             var dirtWidth = radius * 8f * Config.BattleWorldDirtRate;
             var dirtHeight = radius * Mathf.Sqrt(3f) * 5f * TiltRate * Config.BattleWorldDirtRate;
             _dirt.localScale = new Vector3(dirtWidth / dirtSize.x, dirtHeight / dirtSize.y, 1f);
 
-            // 풀과 나무를 한 장으로 그린 배경을 화면 전체(UI 뒤 포함)에 덮는다. 비율이 다르면 가장자리가 잘린다
             var cam = Camera.main;
             var halfH = cam.orthographicSize;
             var halfW = halfH * cam.aspect;
@@ -128,7 +115,6 @@ namespace Game.World
 
             var sprite = BattleHelper.GetGreatHeroSprite();
             _greatHeroIcon.sprite = sprite;
-            // 병사 배율은 256 칸 기준이고 그림은 칸의 일부만 채운다. 대영웅 그림은 통째로 몸이라 같은 기준으로 맞춘다
             _greatHeroIcon.transform.localScale = Vector3.one * (Config.UnitVisualGreatHeroIconScale * UnitSpriteAnim.CellPixels / sprite.rect.width * Config.UnitVisualCellFillRate);
             _greatHeroRoot.localPosition = ToPlane(_manager.GreatHeroX, _manager.GreatHeroY);
 
@@ -137,16 +123,16 @@ namespace Game.World
             _stoneIcon.transform.localScale = Vector3.one * ((float)_manager.StoneRadius * Config.BattleWorldStoneIconRate / Mathf.Max(stoneSprite.bounds.size.x, stoneSprite.bounds.size.y));
             _stoneOrigin = ToPlane(_manager.StoneX, _manager.StoneY);
             _stoneRoot.localPosition = _stoneOrigin;
-            _lastHealth = -1;
             _hitShakeRemain = 0f;
             _stoneRoot.gameObject.SetActive(true);
             _isCoreFlashHeld = false;
             _stoneFlashRemain = 0f;
             _greatHeroFlashRemain = 0f;
-            _rumbleRemain = 0f;
-            _chargeRate = 0f;
-            _coreRays.gameObject.SetActive(false);
-            _coreGlow.gameObject.SetActive(false);
+            _breakShakeElapsed = -1f;
+            _boingElapsed = -1f;
+            _stoneRoot.localScale = Vector3.one;
+            _breakVfx.gameObject.SetActive(false);
+            _breakEndVfx.gameObject.SetActive(false);
 
             for(int i = 0; i < _manager.CellList.Count; ++i)
             {
@@ -156,13 +142,11 @@ namespace Game.World
                 cell.Place(_manager.CellList[i]);
                 _cellList.Add(cell);
             }
-            // 가운데 코어 자리도 같은 벌집이지만 영웅은 놓을 수 없는 칸이다
             _coreCell = PrefabLoader.Get<FieldCellVisual>(FieldCellVisual.Path);
             _coreCell.CachedTransform.SetParent(_cellRoot, false);
             _coreCell.gameObject.SetActive(true);
             _coreCell.Place(_manager.CoreCell);
             _coreCell.SetColor(_cellFreeColor);
-            // 시작 영웅은 StartBattle 안에서 이미 놓였으므로 구독 전에 생긴 유닛의 모습을 여기서 만든다
             for(int i = 0; i < _manager.UnitList.Count; ++i)
             {
                 HandleUnitSpawned(_manager.UnitList[i]);
@@ -211,30 +195,37 @@ namespace Game.World
             return _fieldRoot.TransformPoint(ToPlane(x, y));
         }
 
-        // 병사 머리 위에 뜨는 버튼 자리. 발밑 기준 위치에서 그림 키만큼 올린다
         public Vector3 GetButtonWorld(double x, double y)
         {
             return ToWorld(x, y) + Vector3.up * (Config.BattleWorldButtonLift * _fieldRoot.localScale.x);
         }
 
-        // 코어가 부서진다: 코어가 붉게 달아오르며 빛줄기가 뻗고 땅이 떨리다가, 펑 터지며 영웅이 모두 회수된다. 대영웅은 그 자리에 선다
-        public void PlayCoreBreak()
+        public void PlayCoreBreak(Action onBurst)
         {
-            var seconds = Config.CoreBreakFlashSeconds;
             _isCoreFlashHeld = true;
-            _chargeRate = 0f;
             var center = _stoneIcon.transform.position;
-            _coreRays.transform.position = center;
-            _coreGlow.transform.position = center;
-            _coreRays.gameObject.SetActive(true);
-            _coreGlow.gameObject.SetActive(true);
-            Tween.Value(0f, 1f, seconds, t =>
-            {
-                _chargeRate = t;
-                var pulse = 0.5f + 0.5f * Mathf.Sin(t * seconds * 30f);
-                SetCoreFx(_coreRays, Config.CoreBreakRaySize * (0.35f + 0.65f * t), Config.CoreBreakRayAlpha * t, new Color(1f, 0.55f, 0.5f), t * seconds * Config.CoreBreakRaySpin);
-                SetCoreFx(_coreGlow, Config.CoreBreakGlowSize * (0.3f + 0.4f * t) * (0.92f + 0.08f * pulse), 0.2f + 0.6f * t, new Color(1f, 0.8f, 0.75f), 0f);
-            }).SetEase(EaseType.InQuad).SetLink(this).SetOnComplete(HandleCoreBurst);
+            PlayVfx(_breakVfx, center);
+            _breakShakeElapsed = 0f;
+            _boingElapsed = 0f;
+            Tween.Delay(Config.CoreBreakFlashSeconds, () => HandleCoreBurst(onBurst)).SetLink(this);
+        }
+
+        private void PlayVfx(ParticleSystem vfx, Vector3 position)
+        {
+            vfx.transform.position = position;
+            vfx.transform.localScale = Vector3.one * Config.CoreBreakVfxScale;
+            vfx.gameObject.SetActive(true);
+            vfx.Play(true);
+        }
+
+        private void HandleCoreBurst(Action onBurst)
+        {
+            _isCoreFlashHeld = false;
+            _boingElapsed = -1f;
+            _breakVfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            PlayVfx(_breakEndVfx, _stoneIcon.transform.position);
+            Tween.Value(1f, 0f, Config.CoreBreakShrinkSeconds, t => _stoneRoot.localScale = Vector3.one * t).SetEase(EaseType.OutCubic).SetLink(this)
+                .SetOnComplete(() => _stoneRoot.gameObject.SetActive(false));
             foreach (var pair in _unitVisualDict)
             {
                 if (pair.Key.IsEnemy)
@@ -242,59 +233,43 @@ namespace Game.World
                     continue;
                 }
                 var distance = (float)Math.Sqrt(Math.Pow(pair.Key.X - _manager.StoneX, 2d) + Math.Pow(pair.Key.Y - _manager.StoneY, 2d));
-                pair.Value.Recall(Config.CoreBreakFlashSeconds + Config.CoreBreakRecallDelay + distance * Config.CoreBreakRecallStep);
+                pair.Value.Recall(Config.CoreBreakRecallDelay + distance * Config.CoreBreakRecallStep);
             }
+            onBurst?.Invoke();
         }
 
-        private void HandleCoreBurst()
+        private Vector3 GetBoingScale(float time)
         {
-            _isCoreFlashHeld = false;
-            _chargeRate = 0f;
-            _stoneRoot.gameObject.SetActive(false);
-            // 모였던 빛이 한꺼번에 터지고 곧바로 사그라든다
-            var rayStart = _coreRays.transform.localScale.x;
-            Tween.Value(0f, 1f, Config.CoreBreakBurstSeconds, t =>
+            var weightSum = 0f;
+            for(int i = 0; i < Config.CoreBreakBoingCycles; ++i)
             {
-                SetCoreFx(_coreGlow, Config.CoreBreakGlowSize * (1f + 1.6f * t), 1f - t, Color.white, 0f);
-                SetCoreFx(_coreRays, rayStart * (1f + 0.5f * t), Config.CoreBreakRayAlpha * (1f - t), new Color(1f, 0.55f, 0.5f), 0f);
-            }).SetEase(EaseType.OutQuad).SetLink(this).SetScaled().SetOnComplete(() =>
-            {
-                _coreRays.gameObject.SetActive(false);
-                _coreGlow.gameObject.SetActive(false);
-            });
-            _rumbleTotal = Config.CoreBreakRumbleSeconds;
-            _rumbleRemain = _rumbleTotal;
-            for(int i = 0; i < Config.CoreBreakExplosionCount; ++i)
-            {
-                var x = _manager.StoneX + RandomUtil.Range(-Config.CoreBreakExplosionSpread, Config.CoreBreakExplosionSpread) * (i == 0 ? 0d : 1d);
-                var y = _manager.StoneY + RandomUtil.Range(-Config.CoreBreakExplosionSpread, Config.CoreBreakExplosionSpread) * (i == 0 ? 0d : 1d);
-                var size = Config.CoreBreakExplosionSize * (i == 0 ? 1.3f : 0.8f);
-                var path = i % 2 == 0 ? EffectHelper.WorldExplosion : EffectHelper.WorldPoof;
-                Tween.Delay(i * Config.CoreBreakExplosionStep, () => PlayEffect(path, x, y, size, true)).SetLink(this).SetScaled();
+                weightSum += Mathf.Pow(Config.CoreBreakBoingSlowdown, i);
             }
-            var ring = Instantiate(_selectRing, _fieldRoot);
-            ring.gameObject.SetActive(true);
-            var ringRenderer = ring.GetComponentInChildren<SpriteRenderer>();
-            ring.localPosition = ToPlane(_manager.StoneX, _manager.StoneY);
-            ringRenderer.color = Color.white;
-            Tween.Value(0f, 1f, Config.CoreBreakRingSeconds, t =>
+            for(int i = 0; i < Config.CoreBreakBoingCycles; ++i)
             {
-                ring.localScale = new Vector3(1f, TiltRate, 1f) * (Config.CoreBreakRingSize * t);
-                var color = Color.white;
-                color.a = 1f - t;
-                ringRenderer.color = color;
-            }).SetEase(EaseType.OutQuad).SetLink(ring.gameObject).SetScaled().SetOnComplete(() => Destroy(ring.gameObject));
-        }
-
-        private void SetCoreFx(SpriteRenderer renderer, float size, float alpha, Color color, float angle)
-        {
-            color.a = alpha;
-            renderer.color = color;
-            renderer.transform.localScale = new Vector3(size, size, 1f);
-            if (angle != 0f)
-            {
-                renderer.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+                var duration = Config.CoreBreakBoingSeconds * Mathf.Pow(Config.CoreBreakBoingSlowdown, i) / weightSum;
+                if (time >= duration)
+                {
+                    time -= duration;
+                    continue;
+                }
+                var amplitude = Mathf.Pow(Config.CoreBreakBoingDamping, i);
+                var squash = new Vector3(1f + (Config.CoreBreakBoingSquashX - 1f) * amplitude, 1f + (Config.CoreBreakBoingSquashY - 1f) * amplitude, 1f);
+                var stretch = new Vector3(1f + (Config.CoreBreakBoingStretchX - 1f) * amplitude, 1f + (Config.CoreBreakBoingStretchY - 1f) * amplitude, 1f);
+                var squashEnd = duration * 0.3f;
+                var stretchEnd = squashEnd + duration * 0.35f;
+                if (time < squashEnd)
+                {
+                    var u = time / squashEnd - 1f;
+                    return Vector3.LerpUnclamped(Vector3.one, squash, 1f + 2.70158f * u * u * u + 1.70158f * u * u);
+                }
+                if (time < stretchEnd)
+                {
+                    return Vector3.Lerp(squash, stretch, 0.5f - 0.5f * Mathf.Cos((time - squashEnd) / (stretchEnd - squashEnd) * Mathf.PI));
+                }
+                return Vector3.Lerp(stretch, Vector3.one, 0.5f - 0.5f * Mathf.Cos((time - stretchEnd) / (duration - stretchEnd) * Mathf.PI));
             }
+            return Vector3.one;
         }
 
         public void AddShake(float amount, float limit)
@@ -319,7 +294,6 @@ namespace Game.World
             visual.SetHidden(false);
         }
 
-        // 병사를 끌 때 병사에서 놓을 칸까지 잇는 화살표. 선은 월드 좌표라 폭에 전장 배율을 곱한다
         public void SetDragArrow(bool isVisible, double fromX, double fromY, double toX, double toY)
         {
             if (_arrowLine == null)
@@ -407,17 +381,20 @@ namespace Game.World
                 }
             }
 
-            if (_chargeRate > 0f)
+            if (_breakShakeElapsed >= 0f)
             {
-                var pulse = 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 40f);
-                _shake = Mathf.Max(_shake, Config.CoreBreakRumbleAmount * Config.CoreBreakChargeRumble * _chargeRate * pulse);
+                _breakShakeElapsed += Time.deltaTime;
+                var u = _breakShakeElapsed / Config.CoreBreakRumbleSeconds;
+                _shake = Mathf.Max(_shake, Config.CoreBreakRumbleAmount * Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, u)));
+                if (u >= 1f)
+                {
+                    _breakShakeElapsed = -1f;
+                }
             }
-            if (_rumbleRemain > 0f)
+            if (_boingElapsed >= 0f)
             {
-                // 쿠구구궁: 가라앉으며 일렁이는 긴 진동. 느려진 시간과 상관없이 실제 시간으로 센다
-                _rumbleRemain -= Time.unscaledDeltaTime;
-                var pulse = 0.65f + 0.35f * Mathf.Sin((_rumbleTotal - _rumbleRemain) * Config.CoreBreakRumblePulse);
-                _shake = Mathf.Max(_shake, Config.CoreBreakRumbleAmount * pulse * Mathf.Clamp01(_rumbleRemain / _rumbleTotal));
+                _boingElapsed += Time.unscaledDeltaTime;
+                _stoneRoot.localScale = GetBoingScale(_boingElapsed);
             }
             _shake = Mathf.Max(0f, _shake - Config.BattleWorldShakeDecay * deltaTime);
             var shakeRange = _fieldRoot.localScale.x * _shake;
@@ -440,14 +417,6 @@ namespace Game.World
                 projectile.Tick();
             }
 
-            var health = Mathf.CeilToInt((float)_manager.StoneHealth);
-            if (health != _lastHealth)
-            {
-                _lastHealth = health;
-                _stoneHealthText.text = health.ToString();
-                _stoneHealthFill.localScale = new Vector3((float)(_manager.StoneHealth / _manager.StoneMaxHealth), 1f, 1f);
-            }
-
             _greatHeroRoot.localPosition = ToPlane(_manager.GreatHeroX, _manager.GreatHeroY);
             _greatHeroIcon.flipX = _manager.GreatHeroFacingX < 0d;
             _stoneFlashRemain = Mathf.Max(0f, _stoneFlashRemain - deltaTime);
@@ -456,8 +425,7 @@ namespace Game.World
             SetFlash(_greatHeroIcon, _greatHeroFlashRemain > 0f);
             _hitShakeRemain = Mathf.Max(0f, _hitShakeRemain - deltaTime);
             var shake = _hitShakeRemain > 0f ? Mathf.Sin(_hitShakeRemain * 60f) * Config.BattleWorldHitShakeDistance : 0f;
-            var jitter = new Vector3((float)RandomUtil.Range(-1d, 1d), (float)RandomUtil.Range(-1d, 1d), 0f) * (_chargeRate * Config.BattleWorldHitShakeDistance);
-            _stoneRoot.localPosition = _stoneOrigin + Vector3.right * shake + jitter;
+            _stoneRoot.localPosition = _stoneOrigin + Vector3.right * shake;
         }
 
         private void SetFlash(SpriteRenderer renderer, bool isOn)
@@ -504,7 +472,6 @@ namespace Game.World
             EffectHelper.PlayWorld(path, _unitRoot, ToPlane(x, y), (float)size, null, isScaled);
         }
 
-        // 대영웅이 휘두를 때 맞는 쪽으로 몸을 찌르듯 내밀었다 돌아온다
         private void HandleGreatHeroAttacked(BattleUnit target)
         {
             var dx = (float)(target.X - _manager.GreatHeroX);

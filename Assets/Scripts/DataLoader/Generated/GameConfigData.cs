@@ -6,6 +6,8 @@ namespace Game.DataLoader
     public partial class GameConfigData : IDataKey<int>, IData
     {
         [JsonProperty("Id")] public int Id { get; private set; }
+        [JsonProperty("BattleWindowBannerPopScale")] public float BattleWindowBannerPopScale { get; private set; }
+        [JsonProperty("BattleWindowBannerPopSeconds")] public float BattleWindowBannerPopSeconds { get; private set; }
         [JsonProperty("BattleWindowBannerSeconds")] public float BattleWindowBannerSeconds { get; private set; }
         [JsonProperty("BattleWindowBenchSlotPitch")] public float BattleWindowBenchSlotPitch { get; private set; }
         [JsonProperty("BattleWindowCoinFlyInterval")] public float BattleWindowCoinFlyInterval { get; private set; }
@@ -83,6 +85,8 @@ namespace Game.DataLoader
         [JsonProperty("RoulettePanelLastStopSeconds")] public float RoulettePanelLastStopSeconds { get; private set; }
         [JsonProperty("RoulettePanelNoticePopScale")] public float RoulettePanelNoticePopScale { get; private set; }
         [JsonProperty("RoulettePanelNoticePopSeconds")] public float RoulettePanelNoticePopSeconds { get; private set; }
+        [JsonProperty("RoulettePanelNoticePulseScale")] public float RoulettePanelNoticePulseScale { get; private set; }
+        [JsonProperty("RoulettePanelNoticePulseSeconds")] public float RoulettePanelNoticePulseSeconds { get; private set; }
         [JsonProperty("RoulettePanelNoticeSeconds")] public float RoulettePanelNoticeSeconds { get; private set; }
         [JsonProperty("RoulettePanelPresentStepMinimumSeconds")] public float RoulettePanelPresentStepMinimumSeconds { get; private set; }
         [JsonProperty("RoulettePanelPresentStepSeconds")] public float RoulettePanelPresentStepSeconds { get; private set; }
@@ -157,7 +161,7 @@ namespace Game.DataLoader
         [JsonProperty("BattleWindowTooltipSeconds")] public float BattleWindowTooltipSeconds { get; private set; }
         [JsonProperty("BattleWindowTooltipPadding")] public float BattleWindowTooltipPadding { get; private set; }
         [JsonProperty("BattleWindowTooltipGap")] public float BattleWindowTooltipGap { get; private set; }
-        [JsonProperty("FloatTextPopScale")] public float FloatTextPopScale { get; private set; }
+        [JsonProperty("FloatTextPopStartScale")] public float FloatTextPopStartScale { get; private set; }
         [JsonProperty("FloatTextPopSeconds")] public float FloatTextPopSeconds { get; private set; }
         [JsonProperty("FloatTextSpreadX")] public float FloatTextSpreadX { get; private set; }
         [JsonProperty("FloatTextOutlineWidth")] public float FloatTextOutlineWidth { get; private set; }
@@ -178,26 +182,27 @@ namespace Game.DataLoader
         [JsonProperty("CoreBreakFlashSeconds")] public float CoreBreakFlashSeconds { get; private set; }
         [JsonProperty("CoreBreakRumbleSeconds")] public float CoreBreakRumbleSeconds { get; private set; }
         [JsonProperty("CoreBreakRumbleAmount")] public float CoreBreakRumbleAmount { get; private set; }
-        [JsonProperty("CoreBreakRumblePulse")] public float CoreBreakRumblePulse { get; private set; }
-        [JsonProperty("CoreBreakExplosionSize")] public float CoreBreakExplosionSize { get; private set; }
-        [JsonProperty("CoreBreakExplosionCount")] public int CoreBreakExplosionCount { get; private set; }
-        [JsonProperty("CoreBreakExplosionSpread")] public float CoreBreakExplosionSpread { get; private set; }
-        [JsonProperty("CoreBreakExplosionStep")] public float CoreBreakExplosionStep { get; private set; }
-        [JsonProperty("CoreBreakRingSize")] public float CoreBreakRingSize { get; private set; }
-        [JsonProperty("CoreBreakRingSeconds")] public float CoreBreakRingSeconds { get; private set; }
         [JsonProperty("CoreBreakRecallDelay")] public float CoreBreakRecallDelay { get; private set; }
         [JsonProperty("CoreBreakRecallStep")] public float CoreBreakRecallStep { get; private set; }
         [JsonProperty("CoreBreakRecallSeconds")] public float CoreBreakRecallSeconds { get; private set; }
         [JsonProperty("CoreBreakRecallRise")] public float CoreBreakRecallRise { get; private set; }
         [JsonProperty("CoreBreakResultDelay")] public float CoreBreakResultDelay { get; private set; }
         [JsonProperty("BattleWorldFieldDropRate")] public float BattleWorldFieldDropRate { get; private set; }
-        [JsonProperty("CoreBreakRaySize")] public float CoreBreakRaySize { get; private set; }
-        [JsonProperty("CoreBreakRaySpin")] public float CoreBreakRaySpin { get; private set; }
-        [JsonProperty("CoreBreakRayAlpha")] public float CoreBreakRayAlpha { get; private set; }
-        [JsonProperty("CoreBreakGlowSize")] public float CoreBreakGlowSize { get; private set; }
-        [JsonProperty("CoreBreakBurstSeconds")] public float CoreBreakBurstSeconds { get; private set; }
-        [JsonProperty("CoreBreakChargeRumble")] public float CoreBreakChargeRumble { get; private set; }
         [JsonProperty("BattleWorldGreatHeroLunge")] public float BattleWorldGreatHeroLunge { get; private set; }
+        [JsonProperty("BattleWindowCoreFillMinimum")] public float BattleWindowCoreFillMinimum { get; private set; }
+        [JsonProperty("CoreBreakVfxScale")] public float CoreBreakVfxScale { get; private set; }
+        [JsonProperty("CoreBreakBoingSeconds")] public float CoreBreakBoingSeconds { get; private set; }
+        [JsonProperty("CoreBreakBoingCycles")] public int CoreBreakBoingCycles { get; private set; }
+        [JsonProperty("CoreBreakBoingSlowdown")] public float CoreBreakBoingSlowdown { get; private set; }
+        [JsonProperty("CoreBreakBoingDamping")] public float CoreBreakBoingDamping { get; private set; }
+        [JsonProperty("CoreBreakBoingSquashX")] public float CoreBreakBoingSquashX { get; private set; }
+        [JsonProperty("CoreBreakBoingSquashY")] public float CoreBreakBoingSquashY { get; private set; }
+        [JsonProperty("CoreBreakBoingStretchX")] public float CoreBreakBoingStretchX { get; private set; }
+        [JsonProperty("CoreBreakBoingStretchY")] public float CoreBreakBoingStretchY { get; private set; }
+        [JsonProperty("CoreBreakShrinkSeconds")] public float CoreBreakShrinkSeconds { get; private set; }
+        [JsonProperty("CoreBreakFlashDelay")] public float CoreBreakFlashDelay { get; private set; }
+        [JsonProperty("CoreBreakFlashFadeIn")] public float CoreBreakFlashFadeIn { get; private set; }
+        [JsonProperty("CoreBreakFlashFadeOut")] public float CoreBreakFlashFadeOut { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 
