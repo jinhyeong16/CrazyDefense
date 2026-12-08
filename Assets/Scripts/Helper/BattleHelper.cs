@@ -16,7 +16,12 @@ namespace Game.UI
 
         public static Sprite GetHeroSprite(HeroData hero)
         {
-            return SpriteLoader.Instance.Get(hero.IconPath);
+            var loader = SpriteLoader.Instance;
+            if (loader.TryGet(hero.IconPath, out var sprite))
+            {
+                return sprite;
+            }
+            return loader.Get(System.IO.Path.GetFileName(hero.IconPath) + "_idle_0");
         }
 
         public static Sprite GetGreatHeroSprite()

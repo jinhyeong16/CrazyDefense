@@ -76,8 +76,8 @@ namespace Game.World
             var discColor = HeroHelper.ParseColor(GameRoot.Instance.GradeDataContainer.Get(grade).Color);
             discColor.a = Config.UnitVisualDiscAlpha;
             _base.color = discColor;
-            _healthRoot.transform.localScale = Vector3.one * Config.UnitVisualHealthScale;
-            _healthRoot.transform.localPosition = new Vector3(0f, foot + size * Config.UnitVisualHealthHeightRate, 0f);
+            _healthRoot.transform.localScale = Vector3.one * (unit.IsEnemy ? Config.UnitVisualHealthScale : Config.UnitVisualAllyHealthScale);
+            _healthRoot.transform.localPosition = new Vector3(0f, unit.IsEnemy ? foot + size * Config.UnitVisualHealthHeightRate : size * Config.UnitVisualAllyHealthHeightRate, 0f);
             _shownHealth = -1;
             _healthFillRenderer.color = unit.IsEnemy ? _enemyHealthColor : _allyHealthColor;
             Tween.Kill(this);
@@ -99,7 +99,7 @@ namespace Game.World
                 CachedTransform.localScale = Vector3.zero;
                 return;
             }
-            Tween.Value(0f, 1f, Config.UnitVisualPopSeconds, HandlePop).SetEase(EaseType.OutBack).SetLink(this);
+            Tween.Value(0f, 1f, Config.PopSeconds, HandlePop).SetEase(EaseType.OutBack).SetLink(this);
         }
 
         public bool Tick(float deltaTime)

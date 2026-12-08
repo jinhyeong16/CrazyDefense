@@ -550,6 +550,7 @@ GameObject:
   - component: {fileID: 4298773954132409106}
   - component: {fileID: 2583757790436587678}
   - component: {fileID: 6053821228156726400}
+  - component: {fileID: 6250612967818972075}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -674,6 +675,18 @@ MonoBehaviour:
   _button: {fileID: 2583757790436587678}
   _image: {fileID: 4298773954132409106}
   _disabledSprite: {fileID: 21300000, guid: 45fe5fa50ac55184e9b0443669592e41, type: 3}
+--- !u!114 &6250612967818972075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666968038874932532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af8844aec6d1564bb4a6e8752c0b813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PressMotion
 --- !u!1 &2147827175312027183
 GameObject:
   m_ObjectHideFlags: 0
@@ -1309,6 +1322,7 @@ GameObject:
   - component: {fileID: 2864517175131401312}
   - component: {fileID: 1851400714173694053}
   - component: {fileID: 5810382617805062956}
+  - component: {fileID: 2371409711245162693}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1384,6 +1398,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 2.166667
+--- !u!114 &2371409711245162693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3625957799090595631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02b6ca7be45162a4ca67499e9036d029, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PopMotion
 --- !u!1 &3985653099898404209
 GameObject:
   m_ObjectHideFlags: 0

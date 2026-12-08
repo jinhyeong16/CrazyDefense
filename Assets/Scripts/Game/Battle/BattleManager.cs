@@ -81,6 +81,7 @@ namespace Game.Battle
         public event Action StoneDamaged;
         public event Action<BattleUnit> GreatHeroAttacked;
         public event Action<BattleUnit, int, RouletteCell> HeroSummoned;
+        public event Action<BattleUnit> HeroMerged;
 
         public StageData Stage { get; private set; }
         public int StageNumber { get; private set; }

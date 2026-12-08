@@ -73,12 +73,11 @@ namespace Game
         Battle_Count,  // {0}/{1}
         Battle_Reach,  // 과연!!
         Battle_Hit,  // 대박!
+        Battle_ReachMiss,  // 아쉽다
         Battle_Jackpot,  // JACKPOT!!
         Battle_Double,  // DOUBLE!
         Battle_Triple,  // TRIPLE!
         Battle_Lines,  // {0} LINES!
-        Battle_Bingo,  // 빙고!
-        Battle_BingoLines,  // {0}줄 빙고!!
         Battle_UnitGained,  // +{0}명 획득
         Battle_UnitDeployed,  // +{0}명 출격
         Battle_UpgradeLevel,  // Lv.{0}/{1}
@@ -98,7 +97,7 @@ namespace Game
         Setting_ToLobby,  // 로비로
         Loading_Progress,  // 로딩 중
         Battle_SkipPrepare,  // 바로 시작
-        Battle_Progress,  // 진행률 {0}%
+        Battle_Progress,  // {0}%
         Hero_AbilityTitle,  // 특수 능력
         Hero_AbilityLevel,  // Lv.{0}
         Hero_LevelValue,  // Lv.{0}/{1}

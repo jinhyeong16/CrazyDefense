@@ -34,10 +34,9 @@ namespace Game.World
         [SerializeField] private SpriteRenderer _greatHeroIcon;
         [SerializeField] private Transform _stoneRoot;
         [SerializeField] private SpriteRenderer _stoneIcon;
+        [SerializeField] private Transform _coreFxRoot;
         [SerializeField] private Transform _rangeCircle;
         [SerializeField] private Transform _selectRing;
-        [SerializeField] private ParticleSystem _breakVfx;
-        [SerializeField] private ParticleSystem _breakEndVfx;
         [SerializeField] private Color[] _floatColorArray;
         [SerializeField] private Color _cellFreeColor = Color.white;
         [SerializeField] private Color _cellHotColor = Color.yellow;
@@ -46,6 +45,9 @@ namespace Game.World
         private List<ProjectileVisual> _projectileList = new List<ProjectileVisual>(32);
         private List<FieldCellVisual> _cellList = new List<FieldCellVisual>(16);
         private FieldCellVisual _coreCell;
+        private LoopFlipbook _coreGlow;
+        private ParticleFx _breakVfx;
+        private ParticleFx _breakEndVfx;
         private Vector3[] _cornerArray = new Vector3[4];
         private BattleManager _manager;
         private Vector3 _stoneOrigin;
@@ -125,14 +127,19 @@ namespace Game.World
             _stoneRoot.localPosition = _stoneOrigin;
             _hitShakeRemain = 0f;
             _stoneRoot.gameObject.SetActive(true);
+            ReleaseCoreGlow();
+            _coreGlow = PrefabLoader.Get<LoopFlipbook>(EffectHelper.WorldCoreGlow);
+            _coreGlow.CachedTransform.SetParent(_coreFxRoot, false);
+            _coreGlow.CachedTransform.localPosition = _stoneIcon.transform.localPosition;
+            _coreGlow.gameObject.SetActive(true);
+            _coreGlow.Play(stoneSprite.bounds.size.x * _stoneIcon.transform.localScale.x * Config.CoreGlowSizeRate, Config.CoreGlowAlpha);
             _isCoreFlashHeld = false;
             _stoneFlashRemain = 0f;
             _greatHeroFlashRemain = 0f;
             _breakShakeElapsed = -1f;
             _boingElapsed = -1f;
             _stoneRoot.localScale = Vector3.one;
-            _breakVfx.gameObject.SetActive(false);
-            _breakEndVfx.gameObject.SetActive(false);
+            ReleaseBreakVfx();
 
             for(int i = 0; i < _manager.CellList.Count; ++i)
             {
@@ -182,6 +189,14 @@ namespace Game.World
             _cellList.Clear();
             PrefabLoader.Release(_coreCell);
             _coreCell = null;
+            ReleaseCoreGlow();
+            ReleaseBreakVfx();
+        }
+
+        private void ReleaseCoreGlow()
+        {
+            PrefabLoader.Release(_coreGlow);
+            _coreGlow = null;
         }
 
         public Vector2 ToLogic(Vector3 worldPosition)
@@ -204,26 +219,34 @@ namespace Game.World
         {
             _isCoreFlashHeld = true;
             var center = _stoneIcon.transform.position;
-            PlayVfx(_breakVfx, center);
+            _breakVfx = PlayVfx(EffectHelper.WorldCoreBreak, center);
             _breakShakeElapsed = 0f;
             _boingElapsed = 0f;
             Tween.Delay(Config.CoreBreakFlashSeconds, () => HandleCoreBurst(onBurst)).SetLink(this);
         }
 
-        private void PlayVfx(ParticleSystem vfx, Vector3 position)
+        private ParticleFx PlayVfx(string path, Vector3 position)
         {
-            vfx.transform.position = position;
-            vfx.transform.localScale = Vector3.one * Config.CoreBreakVfxScale;
-            vfx.gameObject.SetActive(true);
-            vfx.Play(true);
+            var vfx = PrefabLoader.Get<ParticleFx>(path);
+            vfx.Play(_fieldRoot, position, Config.CoreBreakVfxScale);
+            return vfx;
+        }
+
+        private void ReleaseBreakVfx()
+        {
+            PrefabLoader.Release(_breakVfx);
+            PrefabLoader.Release(_breakEndVfx);
+            _breakVfx = null;
+            _breakEndVfx = null;
         }
 
         private void HandleCoreBurst(Action onBurst)
         {
             _isCoreFlashHeld = false;
             _boingElapsed = -1f;
-            _breakVfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-            PlayVfx(_breakEndVfx, _stoneIcon.transform.position);
+            _breakVfx.StopEmit();
+            ReleaseCoreGlow();
+            _breakEndVfx = PlayVfx(EffectHelper.WorldCoreBreakEnd, _stoneIcon.transform.position);
             Tween.Value(1f, 0f, Config.CoreBreakShrinkSeconds, t => _stoneRoot.localScale = Vector3.one * t).SetEase(EaseType.OutCubic).SetLink(this)
                 .SetOnComplete(() => _stoneRoot.gameObject.SetActive(false));
             foreach (var pair in _unitVisualDict)
@@ -275,6 +298,11 @@ namespace Game.World
         public void AddShake(float amount, float limit)
         {
             _shake = Mathf.Max(_shake, Mathf.Min(limit, _shake + amount));
+        }
+
+        public void PlayMerge(BattleUnit unit)
+        {
+            EffectHelper.PlayWorld(EffectHelper.WorldMerge, _unitRoot, ToPlane(unit.X, unit.Y) + Vector3.up * Config.MergeEffectLift, Config.MergeEffectSize, null, true);
         }
 
         public void SetUnitHidden(BattleUnit unit)

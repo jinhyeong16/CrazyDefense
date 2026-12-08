@@ -83,6 +83,7 @@ GameObject:
   - component: {fileID: 5406832696630682052}
   - component: {fileID: 842951111010282528}
   - component: {fileID: 797018719993552295}
+  - component: {fileID: 5675360322947694033}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -208,6 +209,18 @@ MonoBehaviour:
   _button: {fileID: 842951111010282528}
   _image: {fileID: 5406832696630682052}
   _disabledSprite: {fileID: 21300000, guid: 45fe5fa50ac55184e9b0443669592e41, type: 3}
+--- !u!114 &5675360322947694033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669317180654396178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af8844aec6d1564bb4a6e8752c0b813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PressMotion
 --- !u!1 &3264767759134777799
 GameObject:
   m_ObjectHideFlags: 0

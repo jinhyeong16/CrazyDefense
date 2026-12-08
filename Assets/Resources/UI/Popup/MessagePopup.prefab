@@ -311,6 +311,7 @@ GameObject:
   - component: {fileID: 1825710529803020596}
   - component: {fileID: 4372849641809269115}
   - component: {fileID: 2058870310371760588}
+  - component: {fileID: 111284320372639661}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -379,6 +380,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 2.1666667
+--- !u!114 &111284320372639661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6086024546201978588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02b6ca7be45162a4ca67499e9036d029, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PopMotion
 --- !u!1 &6339418501108406151
 GameObject:
   m_ObjectHideFlags: 0

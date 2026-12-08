@@ -19,16 +19,15 @@ namespace Game.UI
         [SerializeField] private RectTransform _machine;
         [SerializeField] private CanvasGroup _flashGroup;
         [SerializeField] private CanvasGroup _dimGroup;
-        [SerializeField] private RectTransform _bulbRoot;
+        [SerializeField] private CanvasGroup _frameGlow;
 
-        private SlotBulb[] _bulbArray;
-        private TweenHandle _bulbHandle;
+        private TweenHandle _glowHandle;
         private Vector2 _origin;
         private float _shakeDistance;
         private float _baseScale = 1f;
         private float _scale = 1f;
-        private float _bulbPhase;
-        private float _bulbElapsed;
+        private float _glowPhase;
+        private float _glowElapsed;
         private bool _isReach;
 
         public void ResetView()
@@ -37,7 +36,9 @@ namespace Game.UI
             Tween.Kill(_machine);
             Tween.Kill(_flashGroup);
             Tween.Kill(_dimGroup);
-            _bulbHandle = null;
+            Tween.Kill(_frameGlow);
+            _glowHandle?.Kill();
+            _glowHandle = null;
             _isReach = false;
             _baseScale = 1f;
             _scale = 1f;
@@ -45,18 +46,19 @@ namespace Game.UI
             _machine.localScale = Vector3.one;
             _flashGroup.alpha = 0f;
             _dimGroup.alpha = 0f;
-            SetBulbs(0f, false);
+            _frameGlow.alpha = 0f;
         }
 
         public void BeginSpin()
         {
             _isReach = false;
             SetFocus(Config.SlotDirectorSpinScale, 0f);
-            if (_bulbHandle == null || _bulbHandle.Done)
+            Tween.Kill(_frameGlow);
+            if (_glowHandle == null || _glowHandle.Done)
             {
-                _bulbPhase = 0f;
-                _bulbElapsed = 0f;
-                _bulbHandle = Tween.Loop(HandleBulb).SetLink(this);
+                _glowPhase = 0f;
+                _glowElapsed = 0f;
+                _glowHandle = Tween.Loop(HandleGlow).SetLink(this);
             }
         }
 
@@ -70,7 +72,9 @@ namespace Game.UI
         {
             _isReach = false;
             SetFocus(1f, 0f);
-            Tween.Delay(Config.SlotDirectorBulbOffDelaySeconds, HandleBulbOff).SetLink(this);
+            _glowHandle?.Kill();
+            _glowHandle = null;
+            Tween.Fade(_frameGlow, 0f, Config.SlotDirectorFrameGlowFadeSeconds).SetLink(_frameGlow);
         }
 
         public void ShakeSmall()
@@ -95,16 +99,6 @@ namespace Game.UI
         {
             base.Awake();
             _origin = _machine.anchoredPosition;
-
-            var half = _bulbRoot.rect.size / 2f - new Vector2(Config.SlotDirectorBulbMarginX, Config.SlotDirectorBulbMarginY);
-            _bulbArray = new SlotBulb[Config.SlotDirectorBulbRowCount * 2];
-            for(int i = 0; i < _bulbArray.Length; ++i)
-            {
-                var isTop = i < Config.SlotDirectorBulbRowCount;
-                var rate = (isTop ? i : _bulbArray.Length - 1 - i) / (float)(Config.SlotDirectorBulbRowCount - 1);
-                _bulbArray[i] = SlotBulb.Auto.CreateForUI(_bulbRoot);
-                _bulbArray[i].RectTransform.anchoredPosition = new Vector2(Mathf.Lerp(-half.x, half.x, rate), isTop ? half.y : -half.y);
-            }
         }
 
         private void SetFocus(float scale, float dimAlpha)
@@ -119,15 +113,6 @@ namespace Game.UI
         {
             _shakeDistance = distance;
             Tween.Play(seconds, HandleShake).SetLink(this);
-        }
-
-        private void SetBulbs(float phase, bool isOn)
-        {
-            for(int i = 0; i < _bulbArray.Length; ++i)
-            {
-                var rate = Mathf.Repeat(phase + i / (float)_bulbArray.Length * 2f, 1f);
-                _bulbArray[i].SetAlpha(isOn && rate < Config.SlotDirectorBulbOnRate ? 1f : Config.SlotDirectorBulbOffAlpha);
-            }
         }
 
         private void HandleFocus(float scale)
@@ -149,22 +134,11 @@ namespace Game.UI
             _machine.anchoredPosition = _origin + Vector2.Lerp(ShakeOffsetArray[index], ShakeOffsetArray[index + 1], position - index) * _shakeDistance;
         }
 
-        private void HandleBulb(float elapsed)
+        private void HandleGlow(float elapsed)
         {
-            _bulbPhase += (elapsed - _bulbElapsed) / (_isReach ? Config.SlotDirectorReachBulbCycleSeconds : Config.SlotDirectorBulbCycleSeconds);
-            _bulbElapsed = elapsed;
-            SetBulbs(_bulbPhase, true);
-        }
-
-        private void HandleBulbOff()
-        {
-            if (BattleHelper.Manager.IsSpinning)
-            {
-                return;
-            }
-            _bulbHandle?.Kill();
-            _bulbHandle = null;
-            SetBulbs(0f, false);
+            _glowPhase += (elapsed - _glowElapsed) / (_isReach ? Config.SlotDirectorReachFrameGlowPulseSeconds : Config.SlotDirectorFrameGlowPulseSeconds);
+            _glowElapsed = elapsed;
+            _frameGlow.alpha = Mathf.Lerp(Config.SlotDirectorFrameGlowMinimumAlpha, Config.SlotDirectorFrameGlowMaximumAlpha, 0.5f - 0.5f * Mathf.Cos(_glowPhase * Mathf.PI * 2f));
         }
     }
 }

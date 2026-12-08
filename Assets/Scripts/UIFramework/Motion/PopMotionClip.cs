@@ -1,4 +1,5 @@
 using System;
+using Game.UI;
 using Game.Utility;
 using UnityEngine;
 
@@ -7,8 +8,6 @@ namespace Game.UIFramework
     [Serializable]
     public class PopMotionClip : UIMotionClip
     {
-        [SerializeField] private float _duration = 0.22f;
-
         [SerializeField] private float _closeDuration = 0.13f;
 
         [SerializeField] private float _fromScale = 0.86f;
@@ -18,8 +17,7 @@ namespace Game.UIFramework
             var from = baseScale * _fromScale;
             root.anchoredPosition = basePosition;
             root.localScale = from;
-            return Tween.Play(_duration, t => root.localScale = Vector3.LerpUnclamped(from, baseScale, t))
-                .SetEase(EaseType.OutBack);
+            return Tween.Play(PopHelper.Seconds, t => root.localScale = baseScale * PopHelper.Evaluate(t, _fromScale));
         }
 
         public override TweenHandle PlayClose(RectTransform root, Vector3 baseScale, Vector2 basePosition)

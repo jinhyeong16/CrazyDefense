@@ -163,6 +163,7 @@ GameObject:
   - component: {fileID: 6454991420349024870}
   - component: {fileID: 5452563071478761071}
   - component: {fileID: 210748379687340681}
+  - component: {fileID: 631865883043837787}
   m_Layer: 5
   m_Name: TabButton
   m_TagString: Untagged
@@ -273,6 +274,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &631865883043837787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8410192353293580284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af8844aec6d1564bb4a6e8752c0b813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PressMotion
 --- !u!1 &8418065074912284062
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,6 +17,7 @@ namespace Game.UI
 
         private Transform _objectRoot;
         private BattleWindow _window;
+        private ToastWindow _toastWindow;
         private BattleWorld _world;
         private BattleManager _manager;
         private BattleUnit _selectedUnit;
@@ -46,7 +47,10 @@ namespace Game.UI
                 _window.SettingClicked += HandleSettingClicked;
                 _window.WorldShakeRequested += HandleWorldShakeRequested;
             }
+            _toastWindow = GetWindow(ToastWindow.Key);
+            _window.BindToast(_toastWindow);
             _window.Open();
+            _toastWindow.Open();
             Canvas.ForceUpdateCanvases();
 
             _manager = BattleHelper.Manager;
@@ -60,6 +64,7 @@ namespace Game.UI
             _manager.RewardOffered += HandleRewardOffered;
             _manager.Ended += HandleEnded;
             _manager.HeroSummoned += HandleHeroSummoned;
+            _manager.HeroMerged += HandleHeroMerged;
             ClearSelection();
         }
 
@@ -111,6 +116,7 @@ namespace Game.UI
         protected override void AddWindows()
         {
             RegisterWindow(BattleWindow.Key, WindowType.Normal);
+            RegisterWindow(ToastWindow.Key, WindowType.Toast);
             RegisterWindow(RewardPopup.Key, WindowType.Popup);
             RegisterWindow(MessagePopup.Key, WindowType.Popup);
             RegisterWindow(LoadingWindow.Key, WindowType.GlobalPopup);
@@ -146,10 +152,12 @@ namespace Game.UI
             _manager.RewardOffered -= HandleRewardOffered;
             _manager.Ended -= HandleEnded;
             _manager.HeroSummoned -= HandleHeroSummoned;
+            _manager.HeroMerged -= HandleHeroMerged;
             _manager.StopBattle();
             _world.End();
             PrefabLoader.Release(_world);
             _world = null;
+            _toastWindow.Close();
             _window.Close();
             Get<LobbyManagement>().EnterLobby();
         }
@@ -252,7 +260,7 @@ namespace Game.UI
         {
             if (_selectedUnit != null)
             {
-                _manager.Merge(_selectedUnit.Hero);
+                _manager.Merge(_selectedUnit.Hero, _selectedUnit.CellIndex);
             }
         }
 
@@ -280,6 +288,19 @@ namespace Game.UI
                     _world.RevealUnit(unit);
                 }
             });
+        }
+
+        private void HandleHeroMerged(BattleUnit unit)
+        {
+            _world.SetUnitHidden(unit);
+            _world.PlayMerge(unit);
+            Tween.Delay(Config.MergeRevealSeconds, () =>
+            {
+                if (_world != null)
+                {
+                    _world.RevealUnit(unit);
+                }
+            }).SetLink(this);
         }
 
         private void HandleRewardOffered(BattleRewardOffer offer)

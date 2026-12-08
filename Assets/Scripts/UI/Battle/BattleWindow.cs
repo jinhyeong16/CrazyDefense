@@ -39,14 +39,8 @@ namespace Game.UI
         [SerializeField] private Button _luckButton;
         [SerializeField] private Button _countButton;
         [SerializeField] private TextMeshProUGUI _countText;
-        [SerializeField] private RectTransform _toast;
-        [SerializeField] private CanvasGroup _toastGroup;
-        [SerializeField] private TextMeshProUGUI _toastText;
         [SerializeField] private RectTransform _tooltip;
         [SerializeField] private TextMeshProUGUI _tooltipText;
-        [SerializeField] private CanvasGroup _bannerGroup;
-        [SerializeField] private TextMeshProUGUI _bannerText;
-        [SerializeField] private TextMeshProUGUI _bannerSubText;
         [SerializeField] private Button _ultimateButton;
         [SerializeField] private Image _ultimateIcon;
         [SerializeField] private Image _ultimateFill;
@@ -91,6 +85,7 @@ namespace Game.UI
         private int _ultimateKey = -1;
         private bool _isSpinLabelStop;
         private RectTransform _tooltipTarget;
+        private ToastWindow _toastWindow;
 
         public event Action<PointerEventData> FieldPressed;
         public event Action<PointerEventData> FieldDragged;
@@ -131,14 +126,15 @@ namespace Game.UI
             _screenFlash.color = color;
         }
 
+        public void BindToast(ToastWindow toastWindow)
+        {
+            _toastWindow = toastWindow;
+            _roulettePanel.BindToast(toastWindow);
+        }
+
         public void ShowBanner(string title, string subTitle)
         {
-            _bannerText.text = title;
-            _bannerSubText.text = subTitle;
-            _bannerGroup.alpha = 1f;
-            Tween.Kill(_bannerGroup);
-            Tween.Value(Config.BattleWindowBannerPopScale, 1f, Config.BattleWindowBannerPopSeconds, scale => _bannerGroup.transform.localScale = Vector3.one * scale).SetEase(EaseType.OutBack).SetLink(_bannerGroup);
-            Tween.Fade(_bannerGroup, 0f, Config.BattleWindowBannerSeconds).SetEase(EaseType.InQuad).SetLink(_bannerGroup);
+            _toastWindow.ShowCenter(title, subTitle);
         }
 
         public bool IsOverField(PointerEventData eventData)
@@ -236,7 +232,7 @@ namespace Game.UI
             _mythicButton.interactable = isLocked == false;
             _upgradeButton.interactable = isLocked == false;
             _spinShine.SetActive(_tabType == BattleTabType.Roulette && manager.CanSpin && _roulettePanel.IsBusy == false);
-            _spinButton.interactable = _tabType != BattleTabType.Roulette || manager.IsSpinning || (manager.CanAct && _roulettePanel.IsBusy == false);
+            _spinButton.interactable = _tabType != BattleTabType.Roulette || manager.IsSpinning || _roulettePanel.IsBusy || manager.CanAct;
 
             if (_revision == manager.Revision)
             {
@@ -293,10 +289,8 @@ namespace Game.UI
             _coinKey = -1;
             _costKey = -1;
             _countKey = -1;
-            _toast.gameObject.SetActive(false);
             _ultimateKey = -1;
             _ultimateIcon.sprite = BattleHelper.GetGreatHeroSprite();
-            _bannerGroup.alpha = 0f;
             HideTooltip();
             _sellButton.gameObject.SetActive(false);
             _mergeFieldButton.gameObject.SetActive(false);
@@ -314,7 +308,6 @@ namespace Game.UI
             RemoveUpdate(this);
             Tween.Kill(this);
             Tween.Kill(_tooltip);
-            Tween.Kill(_toastGroup);
             foreach (var pair in _denyBaseDict)
             {
                 Tween.Kill(pair.Key);
@@ -384,7 +377,7 @@ namespace Game.UI
                 _spinCostText.text = manager.IsFreeSpin ? Localization.GetString(LocalKey.Battle_Free) : costKey.ToString();
             }
 
-            var isStop = manager.IsSpinning && _tabType == BattleTabType.Roulette;
+            var isStop = (manager.IsSpinning || _roulettePanel.IsBusy) && _tabType == BattleTabType.Roulette;
             if (_isSpinLabelStop != isStop)
             {
                 _isSpinLabelStop = isStop;
@@ -506,6 +499,8 @@ namespace Game.UI
 
         private void HandleBigWinPresented(int lineCount, bool isJackpot)
         {
+            var key = isJackpot ? LocalKey.Battle_Jackpot : lineCount == 2 ? LocalKey.Battle_Double : lineCount == 3 ? LocalKey.Battle_Triple : LocalKey.Battle_Lines;
+            ShowBanner(Localization.GetString(key, lineCount), Localization.GetString(LocalKey.Battle_UnitGained, _roulettePanel.UnitCount));
             _slotDirector.Flash();
             _slotDirector.ShakeBig();
             PlayConfetti();
@@ -529,11 +524,11 @@ namespace Game.UI
             {
                 return;
             }
-            var count = outcome.PatternList.Count;
-            var title = outcome.IsJackpot
-                ? Localization.GetString(LocalKey.Battle_Jackpot)
-                : count >= 2 ? Localization.GetString(LocalKey.Battle_BingoLines, count) : Localization.GetString(LocalKey.Battle_Bingo);
-            ShowBanner(title, Localization.GetString(LocalKey.Battle_UnitGained, outcome.UnitCount));
+            if (outcome.IsJackpot || outcome.PatternList.Count >= 2)
+            {
+                return;
+            }
+            ShowBanner(Localization.GetString(LocalKey.Battle_UnitGained, outcome.UnitCount), string.Empty);
         }
 
         private void HandleMythicClicked()
@@ -562,9 +557,9 @@ namespace Game.UI
                 return;
             }
             var manager = BattleHelper.Manager;
-            if (manager.IsSpinning)
+            if (manager.IsSpinning || _roulettePanel.IsBusy)
             {
-                _roulettePanel.Slam();
+                _roulettePanel.Skip();
                 return;
             }
             if (manager.CanAct && manager.SpinBlock != SpinBlockType.None)
@@ -646,20 +641,7 @@ namespace Game.UI
 
         private void ShowToast(string text)
         {
-            Tween.Kill(_toastGroup);
-            _toastText.text = text;
-            var padding = Config.BattleWindowTooltipPadding;
-            var size = _toastText.GetPreferredValues(text);
-            _toast.sizeDelta = new Vector2(size.x + padding * 2f, size.y + padding);
-            _toast.anchoredPosition = Vector2.zero;
-            _toastGroup.alpha = 1f;
-            _toast.gameObject.SetActive(true);
-            var rise = Config.BattleWindowToastRise;
-            Tween.Value(0f, 1f, Config.BattleWindowToastSeconds, t =>
-            {
-                _toast.anchoredPosition = new Vector2(0f, rise * t);
-                _toastGroup.alpha = t < 0.6f ? 1f : (1f - t) / 0.4f;
-            }).SetLink(_toastGroup).SetOnComplete(() => _toast.gameObject.SetActive(false));
+            _toastWindow.ShowCenter(text, string.Empty);
         }
 
         private void HandleLuckClicked()

@@ -35,8 +35,7 @@ namespace Game.World
         private void HandleProgress(float rate)
         {
             var time = rate * Config.FloatTextSeconds;
-            var pop = Tween.Ease(Mathf.Clamp01(time / Config.FloatTextPopSeconds), EaseType.OutBack);
-            CachedTransform.localScale = Vector3.one * Mathf.LerpUnclamped(Config.FloatTextPopStartScale, 1f, pop);
+            CachedTransform.localScale = Vector3.one * PopHelper.Evaluate(Mathf.Clamp01(time / Config.PopSeconds));
             var rise = 1f - (1f - rate) * (1f - rate);
             CachedTransform.localPosition = _origin + new Vector3(_spread * rise, Config.FloatTextRiseDistance * rise, 0f);
             _text.alpha = 1f - Mathf.Clamp01((rate - Config.FloatTextFadeStartRate) / (1f - Config.FloatTextFadeStartRate));

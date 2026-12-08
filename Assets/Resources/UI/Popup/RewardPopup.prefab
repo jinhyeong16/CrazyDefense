@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2852863035352706633}
   - component: {fileID: 628210241613297651}
   - component: {fileID: 8874946935715685437}
+  - component: {fileID: 7030794061820876341}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -79,6 +80,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 2.1666667
+--- !u!114 &7030794061820876341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790995690646667519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02b6ca7be45162a4ca67499e9036d029, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PopMotion
 --- !u!1 &2780224049680472464
 GameObject:
   m_ObjectHideFlags: 0
@@ -599,8 +612,6 @@ MonoBehaviour:
   _rouletteSprite: {fileID: 21300000, guid: 90ae4797aa30f2c4c879c7d837c94f6b, type: 3}
   _missSprite: {fileID: 21300000, guid: 65186ab42f9950d408b1095cbb395a2c, type: 3}
   _rouletteColor: {r: 0.4862745, g: 0.42352942, b: 0.9411765, a: 1}
-  _flickerSeconds: 0.07
-  _flickerCount: 8
 --- !u!1 &8141577687817351835
 GameObject:
   m_ObjectHideFlags: 0

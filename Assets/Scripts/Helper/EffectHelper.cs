@@ -14,6 +14,10 @@ namespace Game.UI
         public const string WorldHealGround = "World/Effect/fx_heal_ground";
         public const string WorldPoof = "World/Effect/fx_poof";
         public const string WorldExplosion = "World/Effect/fx_explosion";
+        public const string WorldMerge = "World/Effect/fx_merge";
+        public const string WorldCoreGlow = "World/Effect/fx_core_glow";
+        public const string WorldCoreBreak = "World/Effect/fx_core_break";
+        public const string WorldCoreBreakEnd = "World/Effect/fx_core_break_end";
         public const string UIWin = "UI/Effect/fx_win";
         public const string UISlotWin = "UI/Effect/fx_slot_win";
         public const string UISummon = "UI/Effect/fx_summon";

@@ -6,8 +6,6 @@ namespace Game.DataLoader
     public partial class GameConfigData : IDataKey<int>, IData
     {
         [JsonProperty("Id")] public int Id { get; private set; }
-        [JsonProperty("BattleWindowBannerPopScale")] public float BattleWindowBannerPopScale { get; private set; }
-        [JsonProperty("BattleWindowBannerPopSeconds")] public float BattleWindowBannerPopSeconds { get; private set; }
         [JsonProperty("BattleWindowBannerSeconds")] public float BattleWindowBannerSeconds { get; private set; }
         [JsonProperty("BattleWindowBenchSlotPitch")] public float BattleWindowBenchSlotPitch { get; private set; }
         [JsonProperty("BattleWindowCoinFlyInterval")] public float BattleWindowCoinFlyInterval { get; private set; }
@@ -74,7 +72,6 @@ namespace Game.DataLoader
         [JsonProperty("RouletteCellHotPulseSeconds")] public float RouletteCellHotPulseSeconds { get; private set; }
         [JsonProperty("RouletteCellLoseAlpha")] public float RouletteCellLoseAlpha { get; private set; }
         [JsonProperty("RouletteCellPopScale")] public float RouletteCellPopScale { get; private set; }
-        [JsonProperty("RouletteCellPopSeconds")] public float RouletteCellPopSeconds { get; private set; }
         [JsonProperty("RouletteCellWinScale")] public float RouletteCellWinScale { get; private set; }
         [JsonProperty("RoulettePanelBigWinSeconds")] public float RoulettePanelBigWinSeconds { get; private set; }
         [JsonProperty("RoulettePanelFillBaseCount")] public int RoulettePanelFillBaseCount { get; private set; }
@@ -83,10 +80,6 @@ namespace Game.DataLoader
         [JsonProperty("RoulettePanelHitPauseSeconds")] public float RoulettePanelHitPauseSeconds { get; private set; }
         [JsonProperty("RoulettePanelLastFillCount")] public int RoulettePanelLastFillCount { get; private set; }
         [JsonProperty("RoulettePanelLastStopSeconds")] public float RoulettePanelLastStopSeconds { get; private set; }
-        [JsonProperty("RoulettePanelNoticePopScale")] public float RoulettePanelNoticePopScale { get; private set; }
-        [JsonProperty("RoulettePanelNoticePopSeconds")] public float RoulettePanelNoticePopSeconds { get; private set; }
-        [JsonProperty("RoulettePanelNoticePulseScale")] public float RoulettePanelNoticePulseScale { get; private set; }
-        [JsonProperty("RoulettePanelNoticePulseSeconds")] public float RoulettePanelNoticePulseSeconds { get; private set; }
         [JsonProperty("RoulettePanelNoticeSeconds")] public float RoulettePanelNoticeSeconds { get; private set; }
         [JsonProperty("RoulettePanelPresentStepMinimumSeconds")] public float RoulettePanelPresentStepMinimumSeconds { get; private set; }
         [JsonProperty("RoulettePanelPresentStepSeconds")] public float RoulettePanelPresentStepSeconds { get; private set; }
@@ -111,24 +104,16 @@ namespace Game.DataLoader
         [JsonProperty("RouletteReelSlamRate")] public float RouletteReelSlamRate { get; private set; }
         [JsonProperty("SlotDirectorBigShakeDistance")] public float SlotDirectorBigShakeDistance { get; private set; }
         [JsonProperty("SlotDirectorBigShakeSeconds")] public float SlotDirectorBigShakeSeconds { get; private set; }
-        [JsonProperty("SlotDirectorBulbCycleSeconds")] public float SlotDirectorBulbCycleSeconds { get; private set; }
-        [JsonProperty("SlotDirectorBulbOffAlpha")] public float SlotDirectorBulbOffAlpha { get; private set; }
-        [JsonProperty("SlotDirectorBulbOffDelaySeconds")] public float SlotDirectorBulbOffDelaySeconds { get; private set; }
-        [JsonProperty("SlotDirectorBulbOnRate")] public float SlotDirectorBulbOnRate { get; private set; }
-        [JsonProperty("SlotDirectorBulbRowCount")] public int SlotDirectorBulbRowCount { get; private set; }
         [JsonProperty("SlotDirectorFlashAlpha")] public float SlotDirectorFlashAlpha { get; private set; }
         [JsonProperty("SlotDirectorFlashSeconds")] public float SlotDirectorFlashSeconds { get; private set; }
         [JsonProperty("SlotDirectorFocusSeconds")] public float SlotDirectorFocusSeconds { get; private set; }
         [JsonProperty("SlotDirectorPunchScale")] public float SlotDirectorPunchScale { get; private set; }
         [JsonProperty("SlotDirectorPunchSeconds")] public float SlotDirectorPunchSeconds { get; private set; }
-        [JsonProperty("SlotDirectorReachBulbCycleSeconds")] public float SlotDirectorReachBulbCycleSeconds { get; private set; }
         [JsonProperty("SlotDirectorReachDimAlpha")] public float SlotDirectorReachDimAlpha { get; private set; }
         [JsonProperty("SlotDirectorReachScale")] public float SlotDirectorReachScale { get; private set; }
         [JsonProperty("SlotDirectorSmallShakeDistance")] public float SlotDirectorSmallShakeDistance { get; private set; }
         [JsonProperty("SlotDirectorSmallShakeSeconds")] public float SlotDirectorSmallShakeSeconds { get; private set; }
         [JsonProperty("SlotDirectorSpinScale")] public float SlotDirectorSpinScale { get; private set; }
-        [JsonProperty("SlotDirectorBulbMarginX")] public float SlotDirectorBulbMarginX { get; private set; }
-        [JsonProperty("SlotDirectorBulbMarginY")] public float SlotDirectorBulbMarginY { get; private set; }
         [JsonProperty("TitleDeltaTimeMax")] public float TitleDeltaTimeMax { get; private set; }
         [JsonProperty("TitleFadeOutSeconds")] public float TitleFadeOutSeconds { get; private set; }
         [JsonProperty("TitleFollowRate")] public float TitleFollowRate { get; private set; }
@@ -147,7 +132,6 @@ namespace Game.DataLoader
         [JsonProperty("UnitVisualHitSeconds")] public float UnitVisualHitSeconds { get; private set; }
         [JsonProperty("UnitVisualHitSquash")] public float UnitVisualHitSquash { get; private set; }
         [JsonProperty("UnitVisualHitPush")] public float UnitVisualHitPush { get; private set; }
-        [JsonProperty("UnitVisualPopSeconds")] public float UnitVisualPopSeconds { get; private set; }
         [JsonProperty("UnitVisualIdleFrameSeconds")] public float UnitVisualIdleFrameSeconds { get; private set; }
         [JsonProperty("UnitVisualRunFrameSeconds")] public float UnitVisualRunFrameSeconds { get; private set; }
         [JsonProperty("UnitVisualAttackFrameSeconds")] public float UnitVisualAttackFrameSeconds { get; private set; }
@@ -161,14 +145,10 @@ namespace Game.DataLoader
         [JsonProperty("BattleWindowTooltipSeconds")] public float BattleWindowTooltipSeconds { get; private set; }
         [JsonProperty("BattleWindowTooltipPadding")] public float BattleWindowTooltipPadding { get; private set; }
         [JsonProperty("BattleWindowTooltipGap")] public float BattleWindowTooltipGap { get; private set; }
-        [JsonProperty("FloatTextPopStartScale")] public float FloatTextPopStartScale { get; private set; }
-        [JsonProperty("FloatTextPopSeconds")] public float FloatTextPopSeconds { get; private set; }
         [JsonProperty("FloatTextSpreadX")] public float FloatTextSpreadX { get; private set; }
         [JsonProperty("FloatTextOutlineWidth")] public float FloatTextOutlineWidth { get; private set; }
         [JsonProperty("UnitVisualHitFlash")] public float UnitVisualHitFlash { get; private set; }
         [JsonProperty("BattleWorldDirtRate")] public float BattleWorldDirtRate { get; private set; }
-        [JsonProperty("BattleWindowToastSeconds")] public float BattleWindowToastSeconds { get; private set; }
-        [JsonProperty("BattleWindowToastRise")] public float BattleWindowToastRise { get; private set; }
         [JsonProperty("BattleWindowDenyShakeSeconds")] public float BattleWindowDenyShakeSeconds { get; private set; }
         [JsonProperty("BattleWindowDenyShakeDistance")] public float BattleWindowDenyShakeDistance { get; private set; }
         [JsonProperty("BattleWindowDenyShakeCount")] public int BattleWindowDenyShakeCount { get; private set; }
@@ -203,6 +183,30 @@ namespace Game.DataLoader
         [JsonProperty("CoreBreakFlashDelay")] public float CoreBreakFlashDelay { get; private set; }
         [JsonProperty("CoreBreakFlashFadeIn")] public float CoreBreakFlashFadeIn { get; private set; }
         [JsonProperty("CoreBreakFlashFadeOut")] public float CoreBreakFlashFadeOut { get; private set; }
+        [JsonProperty("UnitVisualAllyHealthHeightRate")] public float UnitVisualAllyHealthHeightRate { get; private set; }
+        [JsonProperty("UnitVisualAllyHealthScale")] public float UnitVisualAllyHealthScale { get; private set; }
+        [JsonProperty("CoreGlowSizeRate")] public float CoreGlowSizeRate { get; private set; }
+        [JsonProperty("MergeEffectSize")] public float MergeEffectSize { get; private set; }
+        [JsonProperty("MergeEffectLift")] public float MergeEffectLift { get; private set; }
+        [JsonProperty("MergeRevealSeconds")] public float MergeRevealSeconds { get; private set; }
+        [JsonProperty("RoulettePanelSkipRate")] public float RoulettePanelSkipRate { get; private set; }
+        [JsonProperty("SlotDirectorFrameGlowMinimumAlpha")] public float SlotDirectorFrameGlowMinimumAlpha { get; private set; }
+        [JsonProperty("SlotDirectorFrameGlowMaximumAlpha")] public float SlotDirectorFrameGlowMaximumAlpha { get; private set; }
+        [JsonProperty("SlotDirectorFrameGlowPulseSeconds")] public float SlotDirectorFrameGlowPulseSeconds { get; private set; }
+        [JsonProperty("SlotDirectorReachFrameGlowPulseSeconds")] public float SlotDirectorReachFrameGlowPulseSeconds { get; private set; }
+        [JsonProperty("SlotDirectorFrameGlowFadeSeconds")] public float SlotDirectorFrameGlowFadeSeconds { get; private set; }
+        [JsonProperty("RoulettePanelNoticePulseScale")] public float RoulettePanelNoticePulseScale { get; private set; }
+        [JsonProperty("RoulettePanelNoticePulseSeconds")] public float RoulettePanelNoticePulseSeconds { get; private set; }
+        [JsonProperty("PopMidRate")] public float PopMidRate { get; private set; }
+        [JsonProperty("PopMidScale")] public float PopMidScale { get; private set; }
+        [JsonProperty("PopPeakRate")] public float PopPeakRate { get; private set; }
+        [JsonProperty("PopPeakScale")] public float PopPeakScale { get; private set; }
+        [JsonProperty("PopSeconds")] public float PopSeconds { get; private set; }
+        [JsonProperty("PressScale")] public float PressScale { get; private set; }
+        [JsonProperty("PressDownSeconds")] public float PressDownSeconds { get; private set; }
+        [JsonProperty("PressReleaseSeconds")] public float PressReleaseSeconds { get; private set; }
+        [JsonProperty("CoreGlowAlpha")] public float CoreGlowAlpha { get; private set; }
+        [JsonProperty("ToastCenterHoldSeconds")] public float ToastCenterHoldSeconds { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

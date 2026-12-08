@@ -49,7 +49,7 @@ namespace Game.UI
             _group.alpha = isLose ? Config.RouletteCellLoseAlpha : 1f;
             if (isWin)
             {
-                Tween.Value(Config.RouletteCellPopScale, Config.RouletteCellWinScale, Config.RouletteCellPopSeconds, HandleScale).SetEase(EaseType.OutBack).SetLink(this);
+                Tween.Value(Config.RouletteCellPopScale, Config.RouletteCellWinScale, Config.PopSeconds, HandleScale).SetEase(EaseType.OutBack).SetLink(this);
                 Tween.Loop(HandleGlow).SetLink(this);
             }
             if (isHot)

@@ -280,7 +280,7 @@ namespace Game.Battle
             return true;
         }
 
-        public bool Merge(HeroData hero)
+        public bool Merge(HeroData hero, int cellIndex)
         {
             var grade = HeroHelper.GetGrade(hero);
             if (CanMerge(hero) == false)
@@ -288,13 +288,22 @@ namespace Game.Battle
                 return false;
             }
 
-            Consume(hero, _heroConfig.MergeCount, false);
+            var left = _heroConfig.MergeCount;
+            if (cellIndex >= 0)
+            {
+                left = ConsumeCell(hero, cellIndex, left);
+            }
+            Consume(hero, left, cellIndex >= 0);
             RemoveDeadUnits();
 
             var root = GameRoot.Instance;
             var resultGrade = root.GradeDataContainer.Get(grade.MergeResultGradeId);
             var result = RandomUtil.Pick(root.HeroDataContainer.GetGradeList(resultGrade.GradeType));
-            GainHero(result);
+            var unit = GainHero(result, cellIndex);
+            if (unit != null && unit.CellIndex >= 0)
+            {
+                HeroMerged?.Invoke(unit);
+            }
             BannerRaised?.Invoke(result.Name, Localization.GetString(LocalKey.Battle_MergeName, resultGrade.Name));
             Touch();
             return true;
@@ -398,6 +407,20 @@ namespace Game.Battle
             }
             count = ConsumeBench(hero, count);
             ConsumeField(hero, count);
+        }
+
+        private int ConsumeCell(HeroData hero, int cellIndex, int count)
+        {
+            for(int i = 0; i < _unitList.Count && count > 0; ++i)
+            {
+                var unit = _unitList[i];
+                if (unit.IsEnemy == false && unit.IsDead == false && unit.CellIndex == cellIndex && unit.Hero == hero)
+                {
+                    unit.IsDead = true;
+                    --count;
+                }
+            }
+            return count;
         }
 
         private int ConsumeBench(HeroData hero, int count)
@@ -578,10 +601,14 @@ namespace Game.Battle
             };
         }
 
-        private BattleUnit GainHero(HeroData hero)
+        private BattleUnit GainHero(HeroData hero, int preferredCell = -1)
         {
             CountMaterial(hero);
             var unit = CreateAlly(hero);
+            if (preferredCell >= 0 && CanPlace(preferredCell, hero) && PutField(unit, preferredCell))
+            {
+                return unit;
+            }
             if (PutField(unit, FindFreeCell(hero)))
             {
                 return unit;

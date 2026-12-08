@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 410662916259907482}
   - component: {fileID: 6597320689282383134}
   - component: {fileID: 7502982611441814944}
+  - component: {fileID: 1200869810474671390}
   m_Layer: 5
   m_Name: NavButton
   m_TagString: Untagged
@@ -123,6 +124,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1200869810474671390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 524232064719046723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af8844aec6d1564bb4a6e8752c0b813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PressMotion
 --- !u!1 &1056186105844098095
 GameObject:
   m_ObjectHideFlags: 0
