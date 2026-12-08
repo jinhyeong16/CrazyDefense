@@ -140,6 +140,7 @@ namespace Game.World
 
             CachedTransform.localPosition = BattleWorld.ToPlane(_unit.X, _unit.Y);
             _sortingGroup.sortingOrder = (int)_unit.Y;
+            _base.enabled = _unit.IsEnemy == false;
 
             if (_unit.FacingX != 0d)
             {

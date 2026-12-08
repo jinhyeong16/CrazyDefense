@@ -17,6 +17,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -38,6 +39,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -59,6 +61,7 @@
         "AttackPattern": "Melee",
         "IsBurst": true,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -80,6 +83,7 @@
         "AttackPattern": "Projectile",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -101,6 +105,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.1,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -122,6 +127,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -143,6 +149,7 @@
         "AttackPattern": "Zone",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -164,6 +171,7 @@
         "AttackPattern": "PoisonBite",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -185,6 +193,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.25,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -206,6 +215,7 @@
         "AttackPattern": "Projectile",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.25,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -227,6 +237,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 104,
+        "Defense": 0.4,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -248,6 +259,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -269,6 +281,7 @@
         "AttackPattern": "PoisonBite",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -290,6 +303,7 @@
         "AttackPattern": "Melee",
         "IsBurst": true,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -311,6 +325,7 @@
         "AttackPattern": "Projectile",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -332,6 +347,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.1,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -353,6 +369,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.2,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -374,6 +391,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -395,6 +413,7 @@
         "AttackPattern": "Lob",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -416,6 +435,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.25,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -437,6 +457,7 @@
         "AttackPattern": "Projectile",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.25,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -458,6 +479,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 203,
+        "Defense": 0.4,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -479,6 +501,7 @@
         "AttackPattern": "Melee",
         "IsBurst": true,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -500,6 +523,7 @@
         "AttackPattern": "PoisonBite",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -521,6 +545,7 @@
         "AttackPattern": "Melee",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.1,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -542,6 +567,7 @@
         "AttackPattern": "Projectile",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -563,6 +589,7 @@
         "AttackPattern": "Explode",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -584,6 +611,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.3,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -605,6 +633,7 @@
         "AttackPattern": "PoisonBite",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -626,6 +655,7 @@
         "AttackPattern": "Lob",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.15,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -647,6 +677,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.25,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -668,6 +699,7 @@
         "AttackPattern": "Lob",
         "IsBurst": null,
         "SummonEnemyId": 0,
+        "Defense": 0.25,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     },
@@ -689,6 +721,7 @@
         "AttackPattern": "Shockwave",
         "IsBurst": null,
         "SummonEnemyId": 301,
+        "Defense": 0.4,
         "FilePath": "Enemy/EnemyData",
         "FolderPath": "Enemy"
     }

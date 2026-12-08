@@ -6,7 +6,7 @@
         "EnemyGrowthPerWave": 0.09,
         "MythicGrowthPerWave": 1.12,
         "StageMultiplier": 1.1,
-        "EnemyAttackRate": 0.3,
+        "EnemyAttackRate": 0.1,
         "SellCoin": 1,
         "MaxDeltaTime": 0.05,
         "RangedEnemyRangeThreshold": 40,
@@ -47,6 +47,7 @@
         "GreatHeroMoveSpeed": 192,
         "MaxHeroCount": 20,
         "GreatHeroHoldSeconds": 1.5,
+        "MinimumDamageRate": 0.1,
         "FilePath": "Battle/BattleConfigData",
         "FolderPath": "Battle"
     }

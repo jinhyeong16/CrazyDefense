@@ -657,6 +657,7 @@ namespace Game.Battle
             _waveHealthScale = stageScale * Math.Pow(_spawn.HealthGrowth, waveNumber - 1);
             _waveAttackScale = stageScale * (1d + (waveNumber - 1) * (double)_config.EnemyGrowthPerWave) * _config.EnemyAttackRate;
             PlanSpawn(waveNumber);
+            RollWavePassives();
             Touch();
         }
 

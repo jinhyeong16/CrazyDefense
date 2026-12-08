@@ -186,7 +186,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "몬스터를 15마리 처치할 때마다 슈트가 한 단계 충전됩니다(최대 3단계). 한 단계당 공격력이 +20% 증가하고, 웨이브가 끝나면 초기화됩니다",
-        "RawParams": null,
+        "RawParams": "49:15,50:20,51:3",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -366,7 +366,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "웨이브가 시작될 때 25% 확률로 승천하여 그 웨이브 동안 공격력이 +100% 증가합니다. 실패하면 아무 일도 일어나지 않습니다",
-        "RawParams": null,
+        "RawParams": "58:25,59:100",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -558,7 +558,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "웨이브가 시작될 때 강화를 시도합니다(성공 70%). 성공하면 기본 공격력이 5% 오르고(누적 최대 +50%) 10초 동안 공격력이 30% 증가합니다. 실패하면 강화 단계가 2 내려갑니다",
-        "RawParams": null,
+        "RawParams": "62:70,63:5,64:10,65:30,66:10,67:2",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -630,7 +630,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "웨이브가 시작될 때 보물 1개를 얻어 그 웨이브 동안 모든 아군에게 버프를 줍니다(공격력 +10%, 공격속도 +10%, 사거리 +10%, 처치 코인 +20% 중 무작위)",
-        "RawParams": null,
+        "RawParams": "68:1",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -714,7 +714,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "같은 칸에 선 다른 먹깨비 1명당 공격력이 5% 증가합니다. 희귀 등급은 추가로 100%, 전설 등급은 200% 더 증가합니다",
-        "RawParams": null,
+        "RawParams": "48:5",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -762,7 +762,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "웨이브가 시작될 때 오버클럭을 시도하여 35% 확률로 그 웨이브 동안 공격속도가 +50% 증가합니다. 실패하면 자폭하여 범위 내 몬스터에게 공격력의 99999%를 주고 그 웨이브 동안 쉽니다",
-        "RawParams": null,
+        "RawParams": "58:35,60:50,61:99999",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -1050,7 +1050,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "룰렛으로 영웅을 얻을 때마다 20% 확률로 별의 힘을 받습니다. 별의 힘은 최대 10까지 쌓이고, 1개당 공격력이 20% 증가합니다",
-        "RawParams": null,
+        "RawParams": "53:20,54:20,55:10",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"
@@ -1170,7 +1170,7 @@
         "Kind": "Passive",
         "Cooldown": null,
         "Description": "스킬이 발동할 때마다 카드 점수가 1 쌓입니다(최대 100, 웨이브가 끝나도 유지). 점수 1당 스킬 피해가 1% 증가하며, 30점에서 [셔플], 70점에서 [매직 서클] 스킬이 강화됩니다",
-        "RawParams": null,
+        "RawParams": "56:1,57:100",
         "UnlockLevel": 1,
         "FilePath": "Hero/SkillData",
         "FolderPath": "Hero"

@@ -22,6 +22,7 @@ namespace Game.DataLoader
         [JsonProperty("AttackPattern")] public EnemyAttackType AttackPattern { get; private set; }
         [JsonProperty("IsBurst")] public bool IsBurst { get; private set; }
         [JsonProperty("SummonEnemyId")] public int SummonEnemyId { get; private set; }
+        [JsonProperty("Defense")] public float Defense { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

@@ -21,6 +21,7 @@ namespace Game.DataLoader
         [JsonProperty("ManaPerAttack")] public float ManaPerAttack { get; private set; }
         [JsonProperty("SkillSplashRadius")] public float SkillSplashRadius { get; private set; }
         [JsonProperty("SkillDefaultChance")] public float SkillDefaultChance { get; private set; }
+        [JsonProperty("CritDamageRate")] public float CritDamageRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

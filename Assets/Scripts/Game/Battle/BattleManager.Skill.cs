@@ -88,7 +88,7 @@ namespace Game.Battle
                     {
                         _teamMana += Param(unit, skill, SkillParam.ManaRegen) / 100d;
                     }
-                    if (description.Contains("모든 적") && description.Contains("방어력"))
+                    if (description.Contains("모든 몬스터") && description.Contains("방어력"))
                     {
                         _enemyDefenseDown += Param(unit, skill, SkillParam.Defense) / 100d;
                     }
@@ -96,12 +96,14 @@ namespace Game.Battle
                     {
                         _teamHealth += Param(unit, skill, SkillParam.MaxHealth) / 100d;
                     }
-                    if (description.Contains("모든 적") && description.Contains("이동속도"))
+                    if (description.Contains("모든 몬스터") && description.Contains("이동속도"))
                     {
                         _enemySlow = Math.Max(_enemySlow, Param(unit, skill, SkillParam.Slow) / 100d);
                     }
                 }
             }
+            _teamAttack += _waveTeamAttack;
+            _teamSpeed += _waveTeamSpeed;
             _enemySlow = Math.Min(0.9d, _enemySlow);
             ApplyTeamHealth();
         }
@@ -214,7 +216,7 @@ namespace Game.Battle
 
                 if (skill.IsUltimate)
                 {
-                    var isReady = unit.Hero.Mana > 0f ? unit.Mana >= unit.Hero.Mana : skill.Cooldown > 0f && _battleSeconds >= unit.SkillReadyAt[i];
+                    var isReady = unit.Hero.Mana > 0f ? unit.Mana >= unit.Hero.Mana * (1d + Param(unit, skill, SkillParam.ManaCost)) : skill.Cooldown > 0f && _battleSeconds >= unit.SkillReadyAt[i];
                     if (isReady)
                     {
                         unit.Mana = unit.Hero.Mana > 0f ? 0d : unit.Mana;
@@ -238,12 +240,18 @@ namespace Game.Battle
         private bool CanCast(BattleUnit unit, SkillData skill)
         {
             return Param(unit, skill, SkillParam.Damage) > 0d || Param(unit, skill, SkillParam.Stun) > 0d || Param(unit, skill, SkillParam.Slow) > 0d
-                || skill.IsBuff || Param(unit, skill, SkillParam.ManaGain) > 0d;
+                || skill.IsBuff || skill.IsCoin || Param(unit, skill, SkillParam.ManaGain) > 0d;
         }
 
         private void CastSkill(BattleUnit unit, SkillData skill, BattleUnit target)
         {
             RaiseFloatText(unit.X, unit.Y - unit.Radius * 2d, skill.Name, FloatTextType.Notice);
+            OnSkillCast(unit);
+            if (skill.IsCoin)
+            {
+                AddCoin((int)Param(unit, skill, SkillParam.Count), unit.X, unit.Y - unit.Radius * 2d);
+                return;
+            }
             if (skill.IsBuff || Param(unit, skill, SkillParam.ManaGain) > 0d)
             {
                 CastBuff(unit, skill);
@@ -254,11 +262,13 @@ namespace Game.Battle
             }
 
             var hitCount = skill.HasParam(SkillParam.Interval) ? Math.Max(1, (int)Param(unit, skill, SkillParam.Count, 1d)) : 1;
-            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage) * Param(unit, skill, SkillParam.Damage) / 100d * hitCount;
+            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage + PassiveAttack(unit)) * (1d + CardBonus(unit)) * Param(unit, skill, SkillParam.Damage) / 100d * hitCount;
             var stun = Param(unit, skill, SkillParam.Stun);
             var slow = Param(unit, skill, SkillParam.Slow);
             var slowSeconds = Param(unit, skill, SkillParam.Duration, 2d);
 
+            var radius = _heroConfig.SkillSplashRadius * (1d + Param(unit, skill, SkillParam.AreaRadius));
+            var defenseDown = Param(unit, skill, SkillParam.Defense) / 100d;
             _workList.Clear();
             for(int i = 0; i < _unitList.Count; ++i)
             {
@@ -269,7 +279,7 @@ namespace Game.Battle
                 }
                 if (enemy == target
                     || (skill.IsAllEnemy && IsOnField(enemy))
-                    || (skill.IsArea && Distance(enemy.X, enemy.Y, target.X, target.Y) < _heroConfig.SkillSplashRadius))
+                    || ((skill.IsArea || Param(unit, skill, SkillParam.ForceArea) > 0d) && Distance(enemy.X, enemy.Y, target.X, target.Y) < radius))
                 {
                     _workList.Add(enemy);
                 }
@@ -286,6 +296,11 @@ namespace Game.Battle
                 {
                     enemy.SlowRate = Math.Min(0.9d, slow / 100d);
                     enemy.SlowSeconds = slowSeconds;
+                }
+                if (defenseDown > 0d)
+                {
+                    enemy.DefenseDownRate = defenseDown;
+                    enemy.DefenseDownSeconds = slowSeconds;
                 }
                 if (damage > 0d)
                 {

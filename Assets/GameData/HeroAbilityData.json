@@ -19,7 +19,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "두둑한 전리품",
-        "ModRaw": null,
+        "ModRaw": "노획~15:8:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -163,7 +163,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "피의 광기",
-        "ModRaw": null,
+        "ModRaw": "~69:50:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -199,7 +199,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "큰 폭탄",
-        "ModRaw": null,
+        "ModRaw": "폭탄~45:0:1",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -559,7 +559,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "관통 화살",
-        "ModRaw": null,
+        "ModRaw": "마법 화살~46:1:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -883,7 +883,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "넓은 감전",
-        "ModRaw": null,
+        "ModRaw": "감전~45:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1003,7 +1003,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "한파",
-        "ModRaw": null,
+        "ModRaw": "강풍~7:30:0;폭풍~7:30:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1063,7 +1063,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "파쇄 권법",
-        "ModRaw": null,
+        "ModRaw": "정권지르기~46:1:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1267,7 +1267,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "폭식",
-        "ModRaw": null,
+        "ModRaw": "~27:0:0.1",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1375,7 +1375,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "냥냥 연타",
-        "ModRaw": null,
+        "ModRaw": "냥냥펀치~24:3:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1411,7 +1411,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "마나의 달인",
-        "ModRaw": null,
+        "ModRaw": "~24:0:1",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1807,7 +1807,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "신속 충전",
-        "ModRaw": null,
+        "ModRaw": "~49:-5:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1879,7 +1879,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "절약",
-        "ModRaw": null,
+        "ModRaw": "~47:0:-0.2",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2059,7 +2059,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "승천의 기운",
-        "ModRaw": "저주 풀기~8:10:0",
+        "ModRaw": "~58:10:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2095,7 +2095,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "끈질긴 방망이",
-        "ModRaw": null,
+        "ModRaw": "~67:-2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2311,7 +2311,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "반짝이는 눈",
-        "ModRaw": null,
+        "ModRaw": "~68:1:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2491,7 +2491,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "식탐",
-        "ModRaw": null,
+        "ModRaw": "~48:5:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2527,7 +2527,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "과속 배송",
-        "ModRaw": null,
+        "ModRaw": "~58:15:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2959,7 +2959,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "별의 축복",
-        "ModRaw": null,
+        "ModRaw": "~54:0:1",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3067,7 +3067,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "가져온 힘",
-        "ModRaw": null,
+        "ModRaw": "가져온 힘~28:5:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3175,7 +3175,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "카드 감각",
-        "ModRaw": null,
+        "ModRaw": "~56:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },

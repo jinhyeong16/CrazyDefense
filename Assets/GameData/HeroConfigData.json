@@ -16,6 +16,7 @@
         "ManaPerAttack": 10,
         "SkillSplashRadius": 60,
         "SkillDefaultChance": 2,
+        "CritDamageRate": 2,
         "FilePath": "Hero/HeroConfigData",
         "FolderPath": "Hero"
     }

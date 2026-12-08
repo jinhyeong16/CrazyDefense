@@ -52,6 +52,7 @@ namespace Game.DataLoader
         [JsonProperty("GreatHeroMoveSpeed")] public float GreatHeroMoveSpeed { get; private set; }
         [JsonProperty("MaxHeroCount")] public int MaxHeroCount { get; private set; }
         [JsonProperty("GreatHeroHoldSeconds")] public float GreatHeroHoldSeconds { get; private set; }
+        [JsonProperty("MinimumDamageRate")] public float MinimumDamageRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

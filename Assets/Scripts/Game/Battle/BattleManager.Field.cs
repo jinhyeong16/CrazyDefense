@@ -673,6 +673,7 @@ namespace Game.Battle
                 if (unit != null)
                 {
                     HeroSummoned?.Invoke(unit, Array.IndexOf(_benchArray, unit), entry.Cell);
+                    OnHeroSummoned(unit);
                 }
             }
         }

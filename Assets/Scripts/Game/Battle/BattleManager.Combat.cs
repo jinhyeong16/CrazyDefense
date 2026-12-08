@@ -337,6 +337,7 @@ namespace Game.Battle
                 if (unit.IsEnemy)
                 {
                     UpdateEnemySummon(unit, dt);
+                    unit.DefenseDownSeconds -= dt;
                     if (unit.StunSeconds > 0d)
                     {
                         unit.StunSeconds -= dt;
@@ -350,6 +351,10 @@ namespace Game.Battle
                 else
                 {
                     UpdatePoison(unit, dt);
+                    if (unit.IsDead)
+                    {
+                        continue;
+                    }
                     if (unit.ShieldSeconds > 0d)
                     {
                         unit.ShieldSeconds -= dt;
@@ -435,11 +440,11 @@ namespace Game.Battle
             {
                 Surface(unit);
             }
-            if (canAttack == false || unit.Cooldown > 0d)
+            if (canAttack == false || unit.Cooldown > 0d || unit.IsResting)
             {
                 return;
             }
-            unit.Cooldown = unit.IsEnemy ? unit.AttackInterval : unit.AttackInterval / (1d + _teamSpeed + unit.BuffSpeed);
+            unit.Cooldown = unit.IsEnemy ? unit.AttackInterval : unit.AttackInterval / (1d + _teamSpeed + unit.BuffSpeed + unit.WaveSpeed);
             UnitAttacked?.Invoke(unit);
             if (unit.IsEnemy)
             {
@@ -526,7 +531,7 @@ namespace Game.Battle
 
         private void AttackByAlly(BattleUnit unit, BattleUnit target)
         {
-            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage);
+            var damage = (HeroHelper.GetBaseAttack(unit.Hero) + unit.FlatAttack) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage + PassiveAttack(unit)) * CritMultiplier(unit);
             var style = HeroHelper.GetAttackStyle(unit.Hero);
             if (unit.Hero.AttackType == AttackType.Melee)
             {
@@ -628,9 +633,9 @@ namespace Game.Battle
 
             if (target.IsEnemy)
             {
-                damage *= 1d + _enemyDefenseDown;
+                damage *= Math.Max(_config.MinimumDamageRate, 1d - target.Enemy.Defense + _enemyDefenseDown + (target.DefenseDownSeconds > 0d ? target.DefenseDownRate : 0d));
             }
-            damage = Math.Max(1d, Math.Round(damage));
+            damage = target.IsEnemy ? Math.Max(1d, Math.Round(damage)) : Math.Max(0.1d, damage);
             if (target.Shield > 0d)
             {
                 var absorbed = Math.Min(target.Shield, damage);
@@ -658,7 +663,8 @@ namespace Game.Battle
             {
                 return;
             }
-            AddCoin(target.Coin, target.X, target.Y - target.Radius * 2d);
+            OnEnemyKilled();
+            AddCoin((int)Math.Round(target.Coin * (1d + _waveCoinRate)), target.X, target.Y - target.Radius * 2d);
             if (target.IsBoss)
             {
                 BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_BossDefeated), null);
