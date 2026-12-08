@@ -49,8 +49,9 @@ namespace Game.DataLoader
         [JsonProperty("GreatHeroYOffsetRate")] public float GreatHeroYOffsetRate { get; private set; }
         [JsonProperty("StoneRadiusRate")] public float StoneRadiusRate { get; private set; }
         [JsonProperty("RepositionSpeedRate")] public float RepositionSpeedRate { get; private set; }
-        [JsonProperty("ViewZoom")] public float ViewZoom { get; private set; }
-        [JsonProperty("ViewDownRate")] public float ViewDownRate { get; private set; }
+        [JsonProperty("ViewWidth")] public float ViewWidth { get; private set; }
+        [JsonProperty("ViewTiltRate")] public float ViewTiltRate { get; private set; }
+        [JsonProperty("GreatHeroMoveSpeed")] public float GreatHeroMoveSpeed { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

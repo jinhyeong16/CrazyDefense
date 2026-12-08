@@ -95,6 +95,8 @@
     "Hero_Upgrade": "업그레이드",
     "Hero_MaxLevel": "최대 레벨",
     "Result_Reward": "젬 {0}\r\n골드 {1}\r\n모든 영웅 카드 {2}장\r\n신화석 {3}개",
-    "Hero_TabBasic": "기본 능력"
+    "Hero_TabBasic": "기본 능력",
+    "Battle_GoldTip": "스핀과 강화에 쓰는 골드",
+    "Battle_LuckTip": "빗나갈수록 쌓여서 당첨 확률이 올라갑니다"
   }
 }

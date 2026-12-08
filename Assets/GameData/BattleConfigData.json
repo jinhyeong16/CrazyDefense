@@ -39,13 +39,14 @@
         "FieldCellGapRate": 0.97,
         "FieldCellWidthDivisor": 8.4,
         "FieldCellHeightDivisor": 9.2,
-        "FieldCellCount": 14,
+        "FieldCellCount": 18,
         "StoneYOffsetRate": -0.22,
         "GreatHeroYOffsetRate": 0.26,
         "StoneRadiusRate": 0.3,
-        "RepositionSpeedRate": 10.8,
-        "ViewZoom": 0.75,
-        "ViewDownRate": 0.05,
+        "RepositionSpeedRate": 9.72,
+        "ViewWidth": 540,
+        "ViewTiltRate": 0.7,
+        "GreatHeroMoveSpeed": 400,
         "FilePath": "Battle/BattleConfigData",
         "FolderPath": "Battle"
     }

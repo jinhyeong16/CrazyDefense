@@ -31,6 +31,10 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _waveText;
         [SerializeField] private TextMeshProUGUI _phaseText;
         [SerializeField] private TextMeshProUGUI _luckText;
+        [SerializeField] private Button _coinButton;
+        [SerializeField] private Button _luckButton;
+        [SerializeField] private RectTransform _tooltip;
+        [SerializeField] private TextMeshProUGUI _tooltipText;
         [SerializeField] private CanvasGroup _bannerGroup;
         [SerializeField] private TextMeshProUGUI _bannerText;
         [SerializeField] private TextMeshProUGUI _bannerSubText;
@@ -72,6 +76,7 @@ namespace Game.UI
         private int _costKey = -1;
         private int _ultimateKey = -1;
         private bool _isSpinLabelStop;
+        private RectTransform _tooltipTarget;
 
         public event Action<PointerEventData> FieldPressed;
         public event Action<PointerEventData> FieldDragged;
@@ -241,6 +246,8 @@ namespace Game.UI
             _upgradeButton.onClick.AddListener(HandleUpgradeClicked);
             _spinButton.onClick.AddListener(HandleSpinClicked);
             _settingButton.onClick.AddListener(HandleSettingClicked);
+            _coinButton.onClick.AddListener(HandleCoinClicked);
+            _luckButton.onClick.AddListener(HandleLuckClicked);
             _sellButton.onClick.AddListener(HandleSellClicked);
             _ultimateButton.onClick.AddListener(HandleUltimateClicked);
         }
@@ -256,6 +263,7 @@ namespace Game.UI
             _ultimateKey = -1;
             _ultimateIcon.sprite = BattleHelper.GetGreatHeroSprite();
             _bannerGroup.alpha = 0f;
+            HideTooltip();
             _sellButton.gameObject.SetActive(false);
             _mergeFieldButton.gameObject.SetActive(false);
             _spinText.text = Localization.GetString(LocalKey.Battle_Spin);
@@ -271,6 +279,7 @@ namespace Game.UI
         {
             RemoveUpdate(this);
             Tween.Kill(this);
+            Tween.Kill(_tooltip);
             CloseTab();
         }
 
@@ -294,7 +303,7 @@ namespace Game.UI
             if (_luckKey != luckKey)
             {
                 _luckKey = luckKey;
-                _luckText.text = luckKey > 0 ? Localization.GetString(LocalKey.Battle_Luck, luckKey) : string.Empty;
+                _luckText.text = Localization.GetString(LocalKey.Battle_Luck, luckKey);
             }
 
             var isCoinChanged = _coinKey != manager.Coin;
@@ -516,6 +525,48 @@ namespace Game.UI
         private void HandleFieldReleased(PointerEventData eventData)
         {
             FieldReleased?.Invoke(eventData);
+        }
+
+        private void HandleCoinClicked()
+        {
+            ShowTooltip((RectTransform)_coinButton.transform, Localization.GetString(LocalKey.Battle_GoldTip));
+        }
+
+        private void HandleLuckClicked()
+        {
+            ShowTooltip((RectTransform)_luckButton.transform, Localization.GetString(LocalKey.Battle_LuckTip));
+        }
+
+        // 같은 칸을 다시 누르면 닫고, 아니면 그 칸 위에 한 줄 설명을 띄운다. 잠시 뒤 저절로 사라진다
+        private void ShowTooltip(RectTransform target, string text)
+        {
+            Tween.Kill(_tooltip);
+            if (_tooltip.gameObject.activeSelf && _tooltipTarget == target)
+            {
+                HideTooltip();
+                return;
+            }
+            _tooltipTarget = target;
+            _tooltipText.text = text;
+            var padding = Config.BattleWindowTooltipPadding;
+            var size = _tooltipText.GetPreferredValues(text);
+            _tooltip.sizeDelta = new Vector2(size.x + padding * 2f, size.y + padding);
+            _tooltip.gameObject.SetActive(true);
+
+            // 막대 위쪽 가운데에 붙이고, 화면 밖으로 나가면 안으로 민다
+            target.GetWorldCorners(_buttonCorners);
+            ((RectTransform)transform).GetWorldCorners(_screenCorners);
+            var half = _tooltip.rect.width * _tooltip.lossyScale.x / 2f;
+            var x = Mathf.Clamp((_buttonCorners[0].x + _buttonCorners[2].x) / 2f, _screenCorners[0].x + half, _screenCorners[2].x - half);
+            var y = _buttonCorners[1].y + Config.BattleWindowTooltipGap * _tooltip.lossyScale.y;
+            _tooltip.position = new Vector3(x, y, _tooltip.position.z);
+            Tween.Delay(Config.BattleWindowTooltipSeconds, HideTooltip).SetLink(_tooltip);
+        }
+
+        private void HideTooltip()
+        {
+            _tooltipTarget = null;
+            _tooltip.gameObject.SetActive(false);
         }
 
         private void HandleSellClicked()

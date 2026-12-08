@@ -39,8 +39,8 @@ namespace Game.World
 
         public void Tick()
         {
-            CachedTransform.localPosition = new Vector3((float)_projectile.X, -(float)_projectile.Y, 0f);
-            var angle = Mathf.Atan2(-(float)_projectile.DirectionY, (float)_projectile.DirectionX) * Mathf.Rad2Deg;
+            CachedTransform.localPosition = BattleWorld.ToPlane(_projectile.X, _projectile.Y);
+            var angle = Mathf.Atan2(-(float)_projectile.DirectionY * BattleWorld.TiltRate, (float)_projectile.DirectionX) * Mathf.Rad2Deg;
             CachedTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
     }

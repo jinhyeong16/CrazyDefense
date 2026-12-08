@@ -9,9 +9,13 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
-        // 한 칸에 같은 영웅만 MergeCount 명까지 선다. 자리는 칸 가운데 둘레에 삼각형으로 잡는다 (칸 반지름 비율)
-        private static readonly double[] SlotX = { 0d, -1d, 1d };
-        private static readonly double[] SlotY = { -0.8d, 0.5d, 0.5d };
+        // 한 칸에 같은 영웅만 MergeCount 명까지 선다. 한 명은 칸 한가운데, 둘은 가운데에서 같은 거리로 갈라서고, 셋은 삼각형이다 (칸 반지름 비율, 위치 수 - 순번)
+        private static readonly double[][][] SlotArray =
+        {
+            new[] { new[] { 0d, 0d } },
+            new[] { new[] { -0.55d, 0.2d }, new[] { 0.55d, -0.2d } },
+            new[] { new[] { 0d, -0.4d }, new[] { -0.5d, 0.25d }, new[] { 0.5d, 0.25d } },
+        };
 
         public bool HasRoomFor(HeroData hero)
         {
@@ -199,7 +203,7 @@ namespace Game.Battle
                 }
             }
             x = unit.CellIndex >= 0 ? _cellList[unit.CellIndex].X : unit.X;
-            y = top - unit.Radius * 2.8d;
+            y = top;
         }
 
         private void CollectCellUnits(int cellIndex, List<BattleUnit> list)
@@ -487,32 +491,34 @@ namespace Game.Battle
         private void SetCell(BattleUnit unit, int cellIndex)
         {
             unit.CellIndex = cellIndex;
-            var slot = 0;
-            while (slot < SlotX.Length - 1 && IsSlotUsed(unit, cellIndex, slot))
-            {
-                ++slot;
-            }
-            unit.SlotIndex = slot;
         }
 
-        private bool IsSlotUsed(BattleUnit self, int cellIndex, int slot)
-        {
-            for(int i = 0; i < _unitList.Count; ++i)
-            {
-                var unit = _unitList[i];
-                if (unit != self && unit.IsEnemy == false && unit.IsDead == false && unit.CellIndex == cellIndex && unit.SlotIndex == slot)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
+        // 칸에 선 사람 수와 먼저 온 순서로 자리가 정해지므로 사람이 늘고 줄 때마다 모두 새 자리로 걸어간다
         private void GetHome(BattleUnit unit, out double x, out double y)
         {
             var cell = _cellList[unit.CellIndex];
-            x = cell.X + SlotX[unit.SlotIndex] * cell.Radius * 0.5d;
-            y = cell.Y + SlotY[unit.SlotIndex] * cell.Radius * 0.5d;
+            var count = 0;
+            var rank = 0;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var other = _unitList[i];
+                if (other.IsEnemy || other.IsDead || other.CellIndex != unit.CellIndex)
+                {
+                    continue;
+                }
+                ++count;
+                if (other.Uid < unit.Uid)
+                {
+                    ++rank;
+                }
+            }
+            if (_unitList.Contains(unit) == false)
+            {
+                ++count;
+            }
+            var slot = SlotArray[Math.Min(count, SlotArray.Length) - 1][Math.Min(rank, count - 1)];
+            x = cell.X + slot[0] * cell.Radius;
+            y = cell.Y + slot[1] * cell.Radius;
         }
 
         private bool PutField(BattleUnit unit, int cellIndex)

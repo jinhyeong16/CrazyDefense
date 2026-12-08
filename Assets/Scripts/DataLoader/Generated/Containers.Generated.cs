@@ -21,18 +21,6 @@ namespace Game.DataLoader
         public override string Name => "EnemyData";
     }
 
-    public abstract class GameConfigDataDictionaryContainer
-        : DictionaryContainer<int, GameConfigData>
-    {
-        public override string Name => "GameConfigData";
-    }
-
-    public abstract class GameConfigDataDictionaryGroupContainer
-        : DictionaryGroupContainer<int, GameConfigData>
-    {
-        public override string Name => "GameConfigData";
-    }
-
     public abstract class GameConfigDataSingleContainer
         : SingleContainer<int, GameConfigData>
     {

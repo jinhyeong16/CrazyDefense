@@ -61,6 +61,9 @@ namespace Game.Battle
         private double _enemyDefenseDown;
         private double _enemySlow;
         private double _greatHeroCooldown;
+        private bool _hasGreatHeroOrder;
+        private double _greatHeroOrderX;
+        private double _greatHeroOrderY;
         private double _heroWeightTotal;
 
         public event Action<BattleUnit> UnitSpawned;
@@ -98,6 +101,8 @@ namespace Game.Battle
         public double StoneRadius { get; private set; }
         public double GreatHeroX { get; private set; }
         public double GreatHeroY { get; private set; }
+        public double GreatHeroHomeX { get; private set; }
+        public double GreatHeroHomeY { get; private set; }
         public double UltimateSeconds { get; private set; }
 
         public IReadOnlyList<BattleUnit> UnitList => _unitList;
@@ -170,6 +175,7 @@ namespace Game.Battle
             WaveSeconds = 0d;
             _mythicMultiplier = 1d;
             _greatHeroCooldown = 0d;
+            _hasGreatHeroOrder = false;
             _battleSeconds = 0d;
             _tauntSeconds = 0d;
             StoneHealth = _config.SummonStoneHealth;
@@ -493,8 +499,8 @@ namespace Game.Battle
             unit.MaxHealth = Math.Round(unit.MaxHealth * rate);
         }
 
-        // 벌집으로 이은 칸 14개를 소환석 둘레에 놓는다. 꼭짓점이 좌우인 육각을 세로로 쌓은 줄(열)이 가운데 5, 양옆 3, 바깥 2이고
-        // 가운데 줄의 한가운데가 소환석 자리다. 옆 열은 반 칸 어긋나야 이어지므로 모양은 180도 돌려도 같다.
+        // 벌집으로 이은 칸 18개를 소환석 둘레에 놓는다. 꼭짓점이 좌우인 육각을 세로로 쌓은 줄(열)이 가운데 5, 그 옆 4, 바깥 3인
+        // 큰 육각형이고 가운데 줄의 한가운데가 소환석 자리다. 옆 열은 반 칸 어긋나야 이어진다.
         private void BuildCells()
         {
             _cellList.Clear();
@@ -506,17 +512,19 @@ namespace Game.Battle
             StoneX = centerX;
             StoneY = centerY + slotHeight * _config.StoneYOffsetRate;
             StoneRadius = radius * _config.StoneRadiusRate;
-            GreatHeroX = centerX;
-            GreatHeroY = centerY + slotHeight * _config.GreatHeroYOffsetRate;
+            GreatHeroHomeX = centerX;
+            GreatHeroHomeY = centerY + slotHeight * _config.GreatHeroYOffsetRate;
+            GreatHeroX = GreatHeroHomeX;
+            GreatHeroY = GreatHeroHomeY;
 
             // 열 번호, 그 열에서 칸 높이 단위의 세로 위치 (가운데 줄의 0 은 소환석 자리)
             var columnArray = new[]
             {
-                new[] { -1d, 0d },
-                new[] { -1.5d, -0.5d, 0.5d },
+                new[] { -1d, 0d, 1d },
+                new[] { -1.5d, -0.5d, 0.5d, 1.5d },
                 new[] { -2d, -1d, 1d, 2d },
-                new[] { -0.5d, 0.5d, 1.5d },
-                new[] { 0d, 1d },
+                new[] { -1.5d, -0.5d, 0.5d, 1.5d },
+                new[] { -1d, 0d, 1d },
             };
             for(int column = 0; column < columnArray.Length; ++column)
             {

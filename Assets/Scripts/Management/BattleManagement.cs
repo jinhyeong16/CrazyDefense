@@ -20,6 +20,9 @@ namespace Game.UI
         private BattleUnit _pressedUnit;
         private int _hotCellIndex = -1;
         private bool _isGreatHeroSelected;
+        private bool _isGreatHeroPressed;
+        private double _greatHeroTargetX;
+        private double _greatHeroTargetY;
         private bool _isDragging;
 
         public void BindObjectRoot(Transform objectRoot)
@@ -76,7 +79,11 @@ namespace Game.UI
             }
 
             _world.SetSelection(_selectedUnit, _isGreatHeroSelected, _hotCellIndex);
-            if (_isDragging && _selectedUnit != null && _hotCellIndex >= 0)
+            if (_isDragging && _isGreatHeroPressed)
+            {
+                _world.SetDragArrow(true, _manager.GreatHeroX, _manager.GreatHeroY, _greatHeroTargetX, _greatHeroTargetY);
+            }
+            else if (_isDragging && _selectedUnit != null && _hotCellIndex >= 0)
             {
                 var arrowCell = _manager.CellList[_hotCellIndex];
                 _world.SetDragArrow(true, _selectedUnit.X, _selectedUnit.Y, arrowCell.X, arrowCell.Y);
@@ -92,7 +99,7 @@ namespace Game.UI
             if (canSell)
             {
                 _manager.GetButtonAnchor(_selectedUnit, out var anchorX, out var anchorY);
-                sellPosition = _world.ToWorld(anchorX, anchorY);
+                sellPosition = _world.GetButtonWorld(anchorX, anchorY);
             }
             var canMerge = canSell && _manager.HasMerge(_selectedUnit.Hero);
             _window.SetSelection(canSell, sellPosition, canMerge, canMerge && _manager.CanMerge(_selectedUnit.Hero));
@@ -112,6 +119,7 @@ namespace Game.UI
             _pressedUnit = null;
             _hotCellIndex = -1;
             _isGreatHeroSelected = false;
+            _isGreatHeroPressed = false;
             _isDragging = false;
         }
 
@@ -143,6 +151,7 @@ namespace Game.UI
         private void HandleFieldPressed(PointerEventData eventData)
         {
             _pressedUnit = null;
+            _isGreatHeroPressed = false;
             if (_manager.CanAct == false)
             {
                 return;
@@ -159,8 +168,8 @@ namespace Game.UI
             }
             if (_manager.IsGreatHeroAt(point.x, point.y))
             {
-                _isGreatHeroSelected = _isGreatHeroSelected == false;
-                _selectedUnit = null;
+                _isGreatHeroPressed = true;
+                _isDragging = false;
                 return;
             }
 
@@ -170,11 +179,18 @@ namespace Game.UI
 
         private void HandleFieldDragged(PointerEventData eventData)
         {
+            var point = GetLogicPoint(eventData);
+            if (_isGreatHeroPressed)
+            {
+                _isDragging = true;
+                _greatHeroTargetX = point.x;
+                _greatHeroTargetY = point.y;
+                return;
+            }
             if (_pressedUnit == null)
             {
                 return;
             }
-            var point = GetLogicPoint(eventData);
             _isDragging = true;
             _selectedUnit = _pressedUnit;
             _hotCellIndex = _manager.FindNearestCell(point.x, point.y, false);
@@ -182,6 +198,19 @@ namespace Game.UI
 
         private void HandleFieldReleased(PointerEventData eventData)
         {
+            if (_isGreatHeroPressed)
+            {
+                _isGreatHeroPressed = false;
+                if (_isDragging)
+                {
+                    _manager.SendGreatHero(_greatHeroTargetX, _greatHeroTargetY);
+                    _isDragging = false;
+                    return;
+                }
+                _isGreatHeroSelected = _isGreatHeroSelected == false;
+                _selectedUnit = null;
+                return;
+            }
             if (_pressedUnit == null)
             {
                 return;

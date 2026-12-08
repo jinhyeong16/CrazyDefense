@@ -95,6 +95,8 @@
     "Hero_Upgrade": "Upgrade",
     "Hero_MaxLevel": "Max Level",
     "Result_Reward": "Gem {0}\r\nGold {1}\r\nAll hero cards x{2}\r\nMythic Stone {3}",
-    "Hero_TabBasic": "기본 능력"
+    "Hero_TabBasic": "기본 능력",
+    "Battle_GoldTip": "스핀과 강화에 쓰는 골드",
+    "Battle_LuckTip": "빗나갈수록 쌓여서 당첨 확률이 올라갑니다"
   }
 }

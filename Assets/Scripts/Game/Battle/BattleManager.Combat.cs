@@ -192,6 +192,7 @@ namespace Game.Battle
         {
             UltimateSeconds = Math.Max(0d, UltimateSeconds - dt);
             _tauntSeconds = Math.Max(0d, _tauntSeconds - dt);
+            MoveGreatHero(dt);
             _greatHeroCooldown -= dt;
             if (_greatHeroCooldown > 0d)
             {
@@ -213,7 +214,40 @@ namespace Game.Battle
             SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, damage, false, false);
         }
 
-        private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance, double homeX = 0d, double homeY = 0d, double maxHomeDistance = double.MaxValue)
+        // 보낸 자리로 가서 사거리 안에 적이 있으면 머물러 싸우고, 없으면 제자리로 돌아온다
+        public void SendGreatHero(double x, double y)
+        {
+            if (CanAct == false)
+            {
+                return;
+            }
+            _hasGreatHeroOrder = true;
+            _greatHeroOrderX = Math.Min(Math.Max(x, 0d), _config.FieldWidth);
+            _greatHeroOrderY = Math.Min(Math.Max(y, 0d), FieldHeight);
+        }
+
+        private void MoveGreatHero(double dt)
+        {
+            var arrived = Distance(GreatHeroX, GreatHeroY, _greatHeroOrderX, _greatHeroOrderY) <= _config.ArriveDistance;
+            if (_hasGreatHeroOrder && arrived && FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range) == null)
+            {
+                _hasGreatHeroOrder = false;
+            }
+            var goalX = _hasGreatHeroOrder ? _greatHeroOrderX : GreatHeroHomeX;
+            var goalY = _hasGreatHeroOrder ? _greatHeroOrderY : GreatHeroHomeY;
+            var distance = Distance(GreatHeroX, GreatHeroY, goalX, goalY);
+            var step = _config.GreatHeroMoveSpeed * dt;
+            if (distance <= step)
+            {
+                GreatHeroX = goalX;
+                GreatHeroY = goalY;
+                return;
+            }
+            GreatHeroX += (goalX - GreatHeroX) / distance * step;
+            GreatHeroY += (goalY - GreatHeroY) / distance * step;
+        }
+
+        private BattleUnit FindNearest(double x, double y, bool findEnemy, double maxDistance)
         {
             BattleUnit best = null;
             var bestDistance = maxDistance;
@@ -221,10 +255,6 @@ namespace Game.Battle
             {
                 var unit = _unitList[i];
                 if (unit.IsDead || unit.IsEnemy != findEnemy || (findEnemy && IsOnField(unit) == false))
-                {
-                    continue;
-                }
-                if (maxHomeDistance < double.MaxValue && Distance(homeX, homeY, unit.X, unit.Y) - unit.Radius > maxHomeDistance)
                 {
                     continue;
                 }

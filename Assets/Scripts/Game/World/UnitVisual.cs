@@ -18,6 +18,7 @@ namespace Game.World
 
         [SerializeField] private SortingGroup _sortingGroup;
         [SerializeField] private SpriteRenderer _icon;
+        [SerializeField] private SpriteRenderer _base;
         [SerializeField] private Transform _motionRoot;
         [SerializeField] private GameObject _healthRoot;
         [SerializeField] private Transform _healthFill;
@@ -25,9 +26,11 @@ namespace Game.World
         [SerializeField] private TextMeshPro _healthText;
         [SerializeField] private Color _allyHealthColor = Color.green;
         [SerializeField] private Color _enemyHealthColor = Color.red;
-        [SerializeField] private Color _hitColor = Color.red;
+
+        private static readonly int FlashId = Shader.PropertyToID("_Flash");
 
         private BattleUnit _unit;
+        private MaterialPropertyBlock _block;
         private float _elapsed;
         private float _lungeRemain;
         private float _hitRemain;
@@ -35,6 +38,7 @@ namespace Game.World
         private int _shownHealth;
 
         public BattleUnit Unit => _unit;
+        public float DiscSize { get; private set; }
 
         public void Bind(BattleUnit unit)
         {
@@ -44,35 +48,39 @@ namespace Game.World
             _hitRemain = 0f;
 
             var iconPath = unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath;
-            var size = unit.IsEnemy ? GetEnemyIconSize(unit) : Config.UnitVisualAllyIconSize;
+            var scale = unit.IsEnemy ? Config.UnitVisualEnemyIconScale : Config.UnitVisualHeroIconScale;
+            float size;
             _anim = UnitSpriteAnim.Create(iconPath, Config.UnitVisualIdleFrameSeconds, Config.UnitVisualRunFrameSeconds, Config.UnitVisualAttackFrameSeconds);
             if (_anim != null)
             {
                 _anim.Reset();
                 _icon.sprite = _anim.First;
-                _icon.transform.localScale = Vector3.one * (size / (UnitSpriteAnim.CellPixels / _anim.First.pixelsPerUnit));
+                size = UnitSpriteAnim.CellPixels / _anim.First.pixelsPerUnit * scale;
             }
             else
             {
                 var sprite = BattleHelper.GetSprite(iconPath);
                 _icon.sprite = sprite;
-                _icon.transform.localScale = Vector3.one * (size / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
+                size = Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y) * scale;
             }
+            _icon.transform.localScale = Vector3.one * scale;
             _icon.color = Color.white;
-            _healthRoot.transform.localPosition = new Vector3(0f, size * Config.UnitVisualHealthHeightRate, 0f);
+            // 유닛 위치는 발밑이다. 그림은 발이 그 자리에 오도록 올리고, 등급 원판은 발밑에 깐다
+            var foot = size * Config.UnitVisualFootRate;
+            _icon.transform.localPosition = new Vector3(0f, foot, 0f);
+            DiscSize = size * Config.UnitVisualDiscRate;
+            _base.transform.localScale = new Vector3(DiscSize, DiscSize * BattleWorld.TiltRate, 1f);
+            var grade = unit.IsEnemy ? (unit.IsBoss ? GradeType.Epic : GradeType.Normal) : unit.Hero.GradeType;
+            var discColor = HeroHelper.ParseColor(GameRoot.Instance.GradeDataContainer.Get(grade).Color);
+            discColor.a = Config.UnitVisualDiscAlpha;
+            _base.color = discColor;
+            _healthRoot.transform.localScale = Vector3.one * Config.UnitVisualHealthScale;
+            _healthRoot.transform.localPosition = new Vector3(0f, foot + size * Config.UnitVisualHealthHeightRate, 0f);
             _shownHealth = -1;
             _healthFillRenderer.color = unit.IsEnemy ? _enemyHealthColor : _allyHealthColor;
             Tween.Kill(this);
-            CachedTransform.localScale = Vector3.one * (float)unit.Radius;
+            CachedTransform.localScale = Vector3.one;
             Tick(0f);
-        }
-
-        // 악마는 등급으로 그림 크기를 정한다. 몸통 반지름이 이미 곱해지므로 기준 반지름으로 나눠 값이 곧 화면 크기가 되게 한다
-        private float GetEnemyIconSize(BattleUnit unit)
-        {
-            var type = unit.Enemy.EnemyType;
-            var size = type == EnemyType.Boss ? Config.UnitVisualBossIconSize : type == EnemyType.Greater || type == EnemyType.Supreme ? Config.UnitVisualEnemyLargeIconSize : Config.UnitVisualEnemyIconSize;
-            return size * Config.UnitVisualReferenceRadius / (float)unit.Radius;
         }
 
         public void PlayAttack()
@@ -89,7 +97,7 @@ namespace Game.World
                 CachedTransform.localScale = Vector3.zero;
                 return;
             }
-            Tween.Value(0f, (float)_unit.Radius, Config.UnitVisualPopSeconds, HandlePop).SetEase(EaseType.OutBack).SetLink(this);
+            Tween.Value(0f, 1f, Config.UnitVisualPopSeconds, HandlePop).SetEase(EaseType.OutBack).SetLink(this);
         }
 
         public bool Tick(float deltaTime)
@@ -104,7 +112,7 @@ namespace Game.World
             }
             _hitRemain = Mathf.Max(0f, _hitRemain - deltaTime);
 
-            CachedTransform.localPosition = new Vector3((float)_unit.X, -(float)_unit.Y, 0f);
+            CachedTransform.localPosition = BattleWorld.ToPlane(_unit.X, _unit.Y);
             _sortingGroup.sortingOrder = (int)_unit.Y;
 
             var isAnimated = _anim != null;
@@ -125,7 +133,10 @@ namespace Game.World
             _motionRoot.localRotation = Quaternion.Euler(0f, 0f, -step * Config.UnitVisualWalkTilt);
             var walkSquash = step == 0f ? 0f : (1f - Mathf.Abs(step)) * Config.UnitVisualWalkSquash;
             _motionRoot.localScale = new Vector3(1f - hit * Config.UnitVisualHitSquash + walkSquash, 1f + hit * Config.UnitVisualHitSquash - walkSquash, 1f);
-            _icon.color = _hitRemain > 0f ? _hitColor : Color.white;
+            _block ??= new MaterialPropertyBlock();
+            _icon.GetPropertyBlock(_block);
+            _block.SetFloat(FlashId, _hitRemain > 0f ? Config.UnitVisualHitFlash : 0f);
+            _icon.SetPropertyBlock(_block);
 
             var rate = Mathf.Clamp01((float)(_unit.Health / _unit.MaxHealth));
             _healthRoot.SetActive(rate < 1f || _unit.IsBoss);

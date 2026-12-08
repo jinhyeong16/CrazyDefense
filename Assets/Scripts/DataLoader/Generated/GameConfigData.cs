@@ -30,14 +30,12 @@ namespace Game.DataLoader
         [JsonProperty("BattleWorldDeathEffectRate")] public float BattleWorldDeathEffectRate { get; private set; }
         [JsonProperty("BattleWorldDeathShake")] public float BattleWorldDeathShake { get; private set; }
         [JsonProperty("BattleWorldDeathShakeLimit")] public float BattleWorldDeathShakeLimit { get; private set; }
-        [JsonProperty("BattleWorldGreatHeroIconSize")] public float BattleWorldGreatHeroIconSize { get; private set; }
         [JsonProperty("BattleWorldHealEffectRate")] public float BattleWorldHealEffectRate { get; private set; }
         [JsonProperty("BattleWorldHitEffectRate")] public float BattleWorldHitEffectRate { get; private set; }
         [JsonProperty("BattleWorldHitShakeDistance")] public float BattleWorldHitShakeDistance { get; private set; }
         [JsonProperty("BattleWorldHitShakeSeconds")] public float BattleWorldHitShakeSeconds { get; private set; }
         [JsonProperty("BattleWorldMuzzleEffectSize")] public float BattleWorldMuzzleEffectSize { get; private set; }
         [JsonProperty("BattleWorldMuzzleOffset")] public float BattleWorldMuzzleOffset { get; private set; }
-        [JsonProperty("BattleWorldSelectRingMargin")] public float BattleWorldSelectRingMargin { get; private set; }
         [JsonProperty("BattleWorldShakeDecay")] public float BattleWorldShakeDecay { get; private set; }
         [JsonProperty("BattleWorldSplashEffectRate")] public float BattleWorldSplashEffectRate { get; private set; }
         [JsonProperty("BattleWorldSplashShake")] public float BattleWorldSplashShake { get; private set; }
@@ -132,11 +130,9 @@ namespace Game.DataLoader
         [JsonProperty("TitleFollowRate")] public float TitleFollowRate { get; private set; }
         [JsonProperty("TitleHoldSeconds")] public float TitleHoldSeconds { get; private set; }
         [JsonProperty("TitleSnapProgress")] public float TitleSnapProgress { get; private set; }
-        [JsonProperty("UnitVisualAllyIconSize")] public float UnitVisualAllyIconSize { get; private set; }
-        [JsonProperty("UnitVisualEnemyIconSize")] public float UnitVisualEnemyIconSize { get; private set; }
-        [JsonProperty("UnitVisualEnemyLargeIconSize")] public float UnitVisualEnemyLargeIconSize { get; private set; }
-        [JsonProperty("UnitVisualBossIconSize")] public float UnitVisualBossIconSize { get; private set; }
-        [JsonProperty("UnitVisualReferenceRadius")] public float UnitVisualReferenceRadius { get; private set; }
+        [JsonProperty("UnitVisualHeroIconScale")] public float UnitVisualHeroIconScale { get; private set; }
+        [JsonProperty("UnitVisualEnemyIconScale")] public float UnitVisualEnemyIconScale { get; private set; }
+        [JsonProperty("UnitVisualGreatHeroIconScale")] public float UnitVisualGreatHeroIconScale { get; private set; }
         [JsonProperty("UnitVisualHealthHeightRate")] public float UnitVisualHealthHeightRate { get; private set; }
         [JsonProperty("UnitVisualWalkTilt")] public float UnitVisualWalkTilt { get; private set; }
         [JsonProperty("UnitVisualWalkSquash")] public float UnitVisualWalkSquash { get; private set; }
@@ -151,6 +147,21 @@ namespace Game.DataLoader
         [JsonProperty("UnitVisualIdleFrameSeconds")] public float UnitVisualIdleFrameSeconds { get; private set; }
         [JsonProperty("UnitVisualRunFrameSeconds")] public float UnitVisualRunFrameSeconds { get; private set; }
         [JsonProperty("UnitVisualAttackFrameSeconds")] public float UnitVisualAttackFrameSeconds { get; private set; }
+        [JsonProperty("UnitVisualHealthScale")] public float UnitVisualHealthScale { get; private set; }
+        [JsonProperty("UnitVisualFootRate")] public float UnitVisualFootRate { get; private set; }
+        [JsonProperty("UnitVisualDiscRate")] public float UnitVisualDiscRate { get; private set; }
+        [JsonProperty("UnitVisualDiscAlpha")] public float UnitVisualDiscAlpha { get; private set; }
+        [JsonProperty("UnitVisualCellFillRate")] public float UnitVisualCellFillRate { get; private set; }
+        [JsonProperty("BattleWorldButtonLift")] public float BattleWorldButtonLift { get; private set; }
+        [JsonProperty("BattleWorldSelectRingRate")] public float BattleWorldSelectRingRate { get; private set; }
+        [JsonProperty("BattleWindowTooltipSeconds")] public float BattleWindowTooltipSeconds { get; private set; }
+        [JsonProperty("BattleWindowTooltipPadding")] public float BattleWindowTooltipPadding { get; private set; }
+        [JsonProperty("BattleWindowTooltipGap")] public float BattleWindowTooltipGap { get; private set; }
+        [JsonProperty("FloatTextPopScale")] public float FloatTextPopScale { get; private set; }
+        [JsonProperty("FloatTextPopSeconds")] public float FloatTextPopSeconds { get; private set; }
+        [JsonProperty("FloatTextSpreadX")] public float FloatTextSpreadX { get; private set; }
+        [JsonProperty("FloatTextOutlineWidth")] public float FloatTextOutlineWidth { get; private set; }
+        [JsonProperty("UnitVisualHitFlash")] public float UnitVisualHitFlash { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

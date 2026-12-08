@@ -85,7 +85,6 @@ namespace Game.Battle
         public ProjectileData HitProjectile;
         public AttackStyleData HitStyle;
         public int CellIndex = -1;
-        public int SlotIndex;
         public double Mana;
         public double StunSeconds;
         public double SlowSeconds;

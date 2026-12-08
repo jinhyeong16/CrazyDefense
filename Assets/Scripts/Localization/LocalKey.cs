@@ -106,12 +106,14 @@ namespace Game
         Hero_MaxLevel,  // 최대 레벨
         Result_Reward,  // 젬 {0}  골드 {1}  모든 영웅 카드 {2}장  신화석 {3}개
         Hero_TabBasic,  // 기본 능력
+        Battle_GoldTip,  // 스핀과 강화에 쓰는 골드
+        Battle_LuckTip,  // 빗나갈수록 쌓여서 당첨 확률이 올라갑니다
     }
 
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>
     public static partial class LocalKeys
     {
-        public const int Count = 94;
+        public const int Count = 96;
 
         /// <summary> 시트 키 이름. enum 에 없는 값이면 null </summary>
         public static string Name(LocalKey key)
