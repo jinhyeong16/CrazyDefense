@@ -104,7 +104,7 @@ namespace Game
         Hero_LevelValue,  // Lv.{0}/{1}
         Hero_Upgrade,  // 업그레이드
         Hero_MaxLevel,  // 최대 레벨
-        Result_Reward,  // 젬 {0}  골드 {1}  {2} 카드 {3}장  신화석 {4}개
+        Result_Reward,  // 젬 {0}  골드 {1}  모든 영웅 카드 {2}장  신화석 {3}개
         Hero_TabBasic,  // 기본 능력
     }
 

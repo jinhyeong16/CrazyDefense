@@ -21,7 +21,7 @@
     "Hero_AttackSpeed": "공격 속도",
     "Hero_Melee": "근거리",
     "Hero_Ranged": "원거리",
-    "Hero_Healer": "힐러",
+    "Hero_Healer": "Healer",
     "Hero_HealDescription": "체력 비율이 낮은 아군 {0}명을 최대 체력의 {1}%만큼 치료한다.",
     "Hero_HealAroundDescription": "붙어 있는 칸의 아군을 최대 체력의 {0}%만큼 치료한다.",
     "Hero_HealAllDescription": "체력 비율이 낮은 아군 전체를 최대 체력의 {0}%만큼 치료한다.",
@@ -94,7 +94,7 @@
     "Hero_LevelValue": "Lv.{0}/{1}",
     "Hero_Upgrade": "Upgrade",
     "Hero_MaxLevel": "Max Level",
-    "Result_Reward": "Gem {0}\r\nGold {1}\r\n{2} cards x{3}\r\nMythic Stone {4}",
+    "Result_Reward": "Gem {0}\r\nGold {1}\r\nAll hero cards x{2}\r\nMythic Stone {3}",
     "Hero_TabBasic": "기본 능력"
   }
 }

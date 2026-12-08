@@ -535,9 +535,14 @@ namespace Game.Battle
                 return RouletteEvaluator.WildSymbol;
             }
 
+            return RollHero().Id;
+        }
+
+        private HeroData RollHero()
+        {
             var root = GameRoot.Instance;
             var grade = RandomUtil.PickWeighted(root.GradeDataContainer.AllValueList, GetLuckRate);
-            return RandomUtil.PickWeighted(root.HeroDataContainer.GetGradeList(grade.GradeType), hero => hero.RouletteWeight).Id;
+            return RandomUtil.PickWeighted(root.HeroDataContainer.GetGradeList(grade.GradeType), hero => hero.RouletteWeight);
         }
 
         private void RollGrid()
@@ -567,7 +572,7 @@ namespace Game.Battle
 
             var forcedRow = RandomUtil.Index(RouletteEvaluator.RowCount);
             var forcedColumn = RandomUtil.Index(RouletteEvaluator.ColumnCount - RouletteEvaluator.MinimumLineLength + 1);
-            var forcedHero = RandomUtil.Pick(GameRoot.Instance.HeroDataContainer.RouletteHeroList);
+            var forcedHero = RollHero();
             for(int i = 0; i < RouletteEvaluator.MinimumLineLength; ++i)
             {
                 _grid[forcedRow, forcedColumn + i] = forcedHero.Id;
@@ -579,8 +584,10 @@ namespace Game.Battle
             var waveNumber = WaveIndex + 1;
             WaveSeconds = 0d;
             _mainDirection = RandomUtil.Index(_spawn.DirectionCount);
-            _waveHealthScale = _stageMultiplier * Math.Pow(_spawn.HealthGrowth, waveNumber - 1);
-            _waveAttackScale = _stageMultiplier * (1d + (waveNumber - 1) * (double)_config.EnemyGrowthPerWave) * _config.EnemyAttackRate;
+            // 스테이지 배율은 웨이브가 갈수록 서서히 걸려 마지막 웨이브에 다 걸린다. 처음부터 다 걸면 영웅이 모이기 전에 승패가 갈린다
+            var stageScale = Math.Pow(_stageMultiplier, waveNumber / (double)WaveCount);
+            _waveHealthScale = stageScale * Math.Pow(_spawn.HealthGrowth, waveNumber - 1);
+            _waveAttackScale = stageScale * (1d + (waveNumber - 1) * (double)_config.EnemyGrowthPerWave) * _config.EnemyAttackRate;
             PlanSpawn(waveNumber);
             Touch();
         }
@@ -642,11 +649,17 @@ namespace Game.Battle
             GameManager.Instance.SaveMgr.RecordClear(StageNumber, WaveCount, Stage.ClearGem, Math.Min(StageNumber + 1, lastStageNumber));
             var save = GameManager.Instance.SaveMgr;
             var heroList = GameRoot.Instance.HeroDataContainer.RouletteHeroList;
-            var cardHero = RandomUtil.PickWeighted(heroList.Where(x => x.GradeType != GradeType.Mythic).ToList(), hero => hero.RouletteWeight);
             save.AddGold(Stage.ClearGold);
-            save.AddHeroCard(cardHero, Stage.ClearCard);
+            // 카드는 한 영웅에게 몰아주지 않고 룰렛에 나오는 모든 영웅에게 같은 장수를 준다
+            for(int i = 0; i < heroList.Count; ++i)
+            {
+                if (heroList[i].GradeType != GradeType.Mythic)
+                {
+                    save.AddHeroCard(heroList[i], Stage.ClearCard);
+                }
+            }
             save.AddHeroCard(GameRoot.Instance.HeroDataContainer.MythicHeroList[0], Stage.ClearMythicStone);
-            RewardText = Localization.GetString(LocalKey.Result_Reward, Stage.ClearGem, Stage.ClearGold, cardHero.Name, Stage.ClearCard, Stage.ClearMythicStone);
+            RewardText = Localization.GetString(LocalKey.Result_Reward, Stage.ClearGem, Stage.ClearGold, Stage.ClearCard, Stage.ClearMythicStone);
             Touch();
             Ended?.Invoke(true, Stage.ClearGem);
         }

@@ -37,7 +37,8 @@ namespace Game.UI
         public static double GetBaseAttack(HeroData hero)
         {
             var config = GameRoot.Instance.HeroConfigDataContainer.Data;
-            var attack = config.AttackScale * Math.Pow(GetLevelAttack(hero) / config.AttackBase, config.AttackExponent);
+            // 등급 차이만 지수로 누르고, 레벨로 오른 몫은 누르지 않고 그대로 곱한다
+            var attack = config.AttackScale * Math.Pow(hero.Attack / config.AttackBase, config.AttackExponent) * (GetLevelAttack(hero) / hero.Attack);
             return Math.Round(attack, 1);
         }
 
