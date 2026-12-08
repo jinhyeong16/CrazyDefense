@@ -162,6 +162,34 @@ namespace Game.DataLoader
         [JsonProperty("FloatTextSpreadX")] public float FloatTextSpreadX { get; private set; }
         [JsonProperty("FloatTextOutlineWidth")] public float FloatTextOutlineWidth { get; private set; }
         [JsonProperty("UnitVisualHitFlash")] public float UnitVisualHitFlash { get; private set; }
+        [JsonProperty("BattleWorldDirtRate")] public float BattleWorldDirtRate { get; private set; }
+        [JsonProperty("BattleWindowToastSeconds")] public float BattleWindowToastSeconds { get; private set; }
+        [JsonProperty("BattleWindowToastRise")] public float BattleWindowToastRise { get; private set; }
+        [JsonProperty("BattleWindowDenyShakeSeconds")] public float BattleWindowDenyShakeSeconds { get; private set; }
+        [JsonProperty("BattleWindowDenyShakeDistance")] public float BattleWindowDenyShakeDistance { get; private set; }
+        [JsonProperty("BattleWindowDenyShakeCount")] public int BattleWindowDenyShakeCount { get; private set; }
+        [JsonProperty("ButtonShineTilt")] public float ButtonShineTilt { get; private set; }
+        [JsonProperty("ButtonShineWidth")] public float ButtonShineWidth { get; private set; }
+        [JsonProperty("ButtonShineSeconds")] public float ButtonShineSeconds { get; private set; }
+        [JsonProperty("ButtonShineWaitSeconds")] public float ButtonShineWaitSeconds { get; private set; }
+        [JsonProperty("ButtonShineStartDelay")] public float ButtonShineStartDelay { get; private set; }
+        [JsonProperty("CoreBreakSlowScale")] public float CoreBreakSlowScale { get; private set; }
+        [JsonProperty("CoreBreakSlowSeconds")] public float CoreBreakSlowSeconds { get; private set; }
+        [JsonProperty("CoreBreakFlashSeconds")] public float CoreBreakFlashSeconds { get; private set; }
+        [JsonProperty("CoreBreakRumbleSeconds")] public float CoreBreakRumbleSeconds { get; private set; }
+        [JsonProperty("CoreBreakRumbleAmount")] public float CoreBreakRumbleAmount { get; private set; }
+        [JsonProperty("CoreBreakRumblePulse")] public float CoreBreakRumblePulse { get; private set; }
+        [JsonProperty("CoreBreakExplosionSize")] public float CoreBreakExplosionSize { get; private set; }
+        [JsonProperty("CoreBreakExplosionCount")] public int CoreBreakExplosionCount { get; private set; }
+        [JsonProperty("CoreBreakExplosionSpread")] public float CoreBreakExplosionSpread { get; private set; }
+        [JsonProperty("CoreBreakExplosionStep")] public float CoreBreakExplosionStep { get; private set; }
+        [JsonProperty("CoreBreakRingSize")] public float CoreBreakRingSize { get; private set; }
+        [JsonProperty("CoreBreakRingSeconds")] public float CoreBreakRingSeconds { get; private set; }
+        [JsonProperty("CoreBreakRecallDelay")] public float CoreBreakRecallDelay { get; private set; }
+        [JsonProperty("CoreBreakRecallStep")] public float CoreBreakRecallStep { get; private set; }
+        [JsonProperty("CoreBreakRecallSeconds")] public float CoreBreakRecallSeconds { get; private set; }
+        [JsonProperty("CoreBreakRecallRise")] public float CoreBreakRecallRise { get; private set; }
+        [JsonProperty("CoreBreakResultDelay")] public float CoreBreakResultDelay { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

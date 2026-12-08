@@ -4,6 +4,13 @@ using Game.DataLoader;
 
 namespace Game.Battle
 {
+    public enum SpinBlockType
+    {
+        None,
+        Coin,
+        Full,
+    }
+
     public enum BattlePhaseType
     {
         None,

@@ -25,15 +25,6 @@ namespace Game.World
         {
             return new Vector3((float)x, -(float)y * TiltRate, 0f);
         }
-        // 화면 가장자리에 붙는 나무 띠. Anchor 는 화면 사각형 안의 위치(0~1)이고 띠의 같은 지점이 거기에 맞는다. FillHeight 는 세로로 이어붙여 화면 높이를 채운다
-        [Serializable]
-        private class BorderPiece
-        {
-            public Transform Target;
-            public Vector2 Anchor;
-            public bool FillHeight;
-        }
-
         private const string StoneIconPath = "summon_stone";
 
         [SerializeField] private Transform _fieldRoot;
@@ -41,7 +32,7 @@ namespace Game.World
         [SerializeField] private Transform _unitRoot;
         [SerializeField] private Transform _ground;
         [SerializeField] private Transform _dirt;
-        [SerializeField] private BorderPiece[] _borderPieceArray;
+        [SerializeField] private Transform _backdrop;
         [SerializeField] private Transform _greatHeroRoot;
         [SerializeField] private SpriteRenderer _greatHeroIcon;
         [SerializeField] private Transform _stoneRoot;
@@ -61,6 +52,13 @@ namespace Game.World
         private Vector3[] _cornerArray = new Vector3[4];
         private BattleManager _manager;
         private Vector3 _stoneOrigin;
+        private float _stoneFlashRemain;
+        private float _greatHeroFlashRemain;
+        private bool _isCoreFlashHeld;
+        private float _rumbleRemain;
+        private float _rumbleTotal;
+        private MaterialPropertyBlock _flashBlock;
+        private static readonly int FlashId = Shader.PropertyToID("_Flash");
         private Vector3 _fieldOrigin;
         private float _shake;
         private int _lastHealth = -1;
@@ -92,30 +90,21 @@ namespace Game.World
             _ground.GetComponent<SpriteRenderer>().size = new Vector2(config.FieldWidth + extend * 2f, height * TiltRate + extend * 2f);
             var dirtSize = _dirt.GetComponent<SpriteRenderer>().sprite.bounds.size;
             _dirt.localPosition = _ground.localPosition;
-            // 칸이 전장 가장자리에 걸쳐도 흙 위에 놓이도록 칸 하나만큼 더 덮는다
-            var dirtWidth = config.FieldWidth * (1f + 1f / config.FieldCellWidthDivisor);
-            var dirtHeight = height * TiltRate * (1f + 1f / config.FieldCellHeightDivisor);
+            // 흙은 큰 육각형 벌집(가로 8칸 반지름, 세로 5칸 높이)을 타원 가장자리까지 넉넉히 덮는다
+            var radius = Mathf.Min(config.FieldWidth / config.FieldCellWidthDivisor, height / config.FieldCellHeightDivisor);
+            var dirtWidth = radius * 8f * Config.BattleWorldDirtRate;
+            var dirtHeight = radius * Mathf.Sqrt(3f) * 5f * TiltRate * Config.BattleWorldDirtRate;
             _dirt.localScale = new Vector3(dirtWidth / dirtSize.x, dirtHeight / dirtSize.y, 1f);
 
-            // 테두리는 필드 영역이 아니라 실제 화면 전체(UI 뒤 포함)에 맞춘다
+            // 풀과 나무를 한 장으로 그린 배경을 화면 전체(UI 뒤 포함)에 덮는다. 비율이 다르면 가장자리가 잘린다
             var cam = Camera.main;
             var halfH = cam.orthographicSize;
             var halfW = halfH * cam.aspect;
-            var camPos = cam.transform.position;
-            var viewMin = ((Vector2)(new Vector3(camPos.x - halfW, camPos.y - halfH, 0f) - _fieldOrigin)) / scale;
-            var viewWidth = halfW * 2f / scale;
-            var viewHeight = halfH * 2f / scale;
-            foreach (var piece in _borderPieceArray)
-            {
-                var pieceRenderer = piece.Target.GetComponent<SpriteRenderer>();
-                if (piece.FillHeight)
-                {
-                    pieceRenderer.size = new Vector2(pieceRenderer.sprite.bounds.size.x, viewHeight);
-                }
-                var size = pieceRenderer.drawMode == SpriteDrawMode.Simple ? pieceRenderer.sprite.bounds.size : (Vector3)pieceRenderer.size;
-                var position = viewMin + new Vector2(piece.Anchor.x * viewWidth, piece.Anchor.y * viewHeight) - (piece.Anchor - new Vector2(0.5f, 0.5f)) * new Vector2(size.x, size.y);
-                piece.Target.localPosition = new Vector3(position.x, position.y, 0f);
-            }
+            var viewCenter = ((Vector2)(cam.transform.position - _fieldOrigin)) / scale;
+            var backdropSize = _backdrop.GetComponent<SpriteRenderer>().sprite.bounds.size;
+            var cover = Mathf.Max(halfW * 2f / scale / backdropSize.x, halfH * 2f / scale / backdropSize.y);
+            _backdrop.localScale = new Vector3(cover, cover, 1f);
+            _backdrop.localPosition = new Vector3(viewCenter.x, viewCenter.y, 0f);
             return height;
         }
 
@@ -143,6 +132,11 @@ namespace Game.World
             _stoneRoot.localPosition = _stoneOrigin;
             _lastHealth = -1;
             _hitShakeRemain = 0f;
+            _stoneRoot.gameObject.SetActive(true);
+            _isCoreFlashHeld = false;
+            _stoneFlashRemain = 0f;
+            _greatHeroFlashRemain = 0f;
+            _rumbleRemain = 0f;
 
             for(int i = 0; i < _manager.CellList.Count; ++i)
             {
@@ -210,6 +204,51 @@ namespace Game.World
         public Vector3 GetButtonWorld(double x, double y)
         {
             return ToWorld(x, y) + Vector3.up * (Config.BattleWorldButtonLift * _fieldRoot.localScale.x);
+        }
+
+        // 코어가 부서진다: 하얗게 번쩍인 뒤 터지고, 땅이 울리고, 영웅은 모두 회수된다. 대영웅은 그 자리에 선다
+        public void PlayCoreBreak()
+        {
+            _stoneFlashRemain = Config.CoreBreakFlashSeconds;
+            _isCoreFlashHeld = true;
+            Tween.Delay(Config.CoreBreakFlashSeconds, HandleCoreBurst).SetLink(this).SetScaled();
+            foreach (var pair in _unitVisualDict)
+            {
+                if (pair.Key.IsEnemy)
+                {
+                    continue;
+                }
+                var distance = (float)Math.Sqrt(Math.Pow(pair.Key.X - _manager.StoneX, 2d) + Math.Pow(pair.Key.Y - _manager.StoneY, 2d));
+                pair.Value.Recall(Config.CoreBreakFlashSeconds + Config.CoreBreakRecallDelay + distance * Config.CoreBreakRecallStep);
+            }
+        }
+
+        private void HandleCoreBurst()
+        {
+            _isCoreFlashHeld = false;
+            _stoneRoot.gameObject.SetActive(false);
+            _rumbleTotal = Config.CoreBreakRumbleSeconds;
+            _rumbleRemain = _rumbleTotal;
+            for(int i = 0; i < Config.CoreBreakExplosionCount; ++i)
+            {
+                var x = _manager.StoneX + RandomUtil.Range(-Config.CoreBreakExplosionSpread, Config.CoreBreakExplosionSpread) * (i == 0 ? 0d : 1d);
+                var y = _manager.StoneY + RandomUtil.Range(-Config.CoreBreakExplosionSpread, Config.CoreBreakExplosionSpread) * (i == 0 ? 0d : 1d);
+                var size = Config.CoreBreakExplosionSize * (i == 0 ? 1.3f : 0.8f);
+                var path = i % 2 == 0 ? EffectHelper.WorldExplosion : EffectHelper.WorldPoof;
+                Tween.Delay(i * Config.CoreBreakExplosionStep, () => PlayEffect(path, x, y, size, true)).SetLink(this).SetScaled();
+            }
+            var ring = Instantiate(_selectRing, _fieldRoot);
+            ring.gameObject.SetActive(true);
+            var ringRenderer = ring.GetComponentInChildren<SpriteRenderer>();
+            ring.localPosition = ToPlane(_manager.StoneX, _manager.StoneY);
+            ringRenderer.color = Color.white;
+            Tween.Value(0f, 1f, Config.CoreBreakRingSeconds, t =>
+            {
+                ring.localScale = new Vector3(1f, TiltRate, 1f) * (Config.CoreBreakRingSize * t);
+                var color = Color.white;
+                color.a = 1f - t;
+                ringRenderer.color = color;
+            }).SetEase(EaseType.OutQuad).SetLink(ring.gameObject).SetScaled().SetOnComplete(() => Destroy(ring.gameObject));
         }
 
         public void AddShake(float amount, float limit)
@@ -322,6 +361,13 @@ namespace Game.World
                 }
             }
 
+            if (_rumbleRemain > 0f)
+            {
+                // 쿠구구궁: 가라앉으며 일렁이는 긴 진동. 느려진 시간과 상관없이 실제 시간으로 센다
+                _rumbleRemain -= Time.unscaledDeltaTime;
+                var pulse = 0.65f + 0.35f * Mathf.Sin((_rumbleTotal - _rumbleRemain) * Config.CoreBreakRumblePulse);
+                _shake = Mathf.Max(_shake, Config.CoreBreakRumbleAmount * pulse * Mathf.Clamp01(_rumbleRemain / _rumbleTotal));
+            }
             _shake = Mathf.Max(0f, _shake - Config.BattleWorldShakeDecay * deltaTime);
             var shakeRange = _fieldRoot.localScale.x * _shake;
             _fieldRoot.position = _fieldOrigin + new Vector3((float)RandomUtil.Range(-0.5d, 0.5d) * shakeRange, (float)RandomUtil.Range(-0.5d, 0.5d) * shakeRange, 0f);
@@ -352,9 +398,21 @@ namespace Game.World
             }
 
             _greatHeroRoot.localPosition = ToPlane(_manager.GreatHeroX, _manager.GreatHeroY);
+            _stoneFlashRemain = Mathf.Max(0f, _stoneFlashRemain - deltaTime);
+            _greatHeroFlashRemain = Mathf.Max(0f, _greatHeroFlashRemain - deltaTime);
+            SetFlash(_stoneIcon, _isCoreFlashHeld || _stoneFlashRemain > 0f);
+            SetFlash(_greatHeroIcon, _greatHeroFlashRemain > 0f);
             _hitShakeRemain = Mathf.Max(0f, _hitShakeRemain - deltaTime);
             var shake = _hitShakeRemain > 0f ? Mathf.Sin(_hitShakeRemain * 60f) * Config.BattleWorldHitShakeDistance : 0f;
             _stoneRoot.localPosition = _stoneOrigin + Vector3.right * shake;
+        }
+
+        private void SetFlash(SpriteRenderer renderer, bool isOn)
+        {
+            _flashBlock ??= new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(_flashBlock);
+            _flashBlock.SetFloat(FlashId, isOn ? Config.UnitVisualHitFlash : 0f);
+            renderer.SetPropertyBlock(_flashBlock);
         }
 
         private void HandleUnitSpawned(BattleUnit unit)
@@ -388,9 +446,9 @@ namespace Game.World
             AddShake(Config.BattleWorldDeathShake, Config.BattleWorldDeathShakeLimit);
         }
 
-        private void PlayEffect(string path, double x, double y, double size)
+        private void PlayEffect(string path, double x, double y, double size, bool isScaled = false)
         {
-            EffectHelper.PlayWorld(path, _unitRoot, ToPlane(x, y), (float)size);
+            EffectHelper.PlayWorld(path, _unitRoot, ToPlane(x, y), (float)size, null, isScaled);
         }
 
         private void HandleUnitAttacked(BattleUnit unit)
@@ -439,6 +497,8 @@ namespace Game.World
 
         private void HandleGreatHeroDamaged()
         {
+            _stoneFlashRemain = Config.UnitVisualHitSeconds;
+            _greatHeroFlashRemain = Config.UnitVisualHitSeconds;
             _hitShakeRemain = Config.BattleWorldHitShakeSeconds;
             PlayEffect(EffectHelper.WorldHit, _manager.StoneX, _manager.StoneY, Config.BattleWorldStoneHitEffectSize);
         }

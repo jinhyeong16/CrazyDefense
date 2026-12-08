@@ -15,7 +15,7 @@ namespace Game.UI
         private int _frameIndex;
         private Transform _follow;
 
-        public void Play(float size)
+        public void Play(float size, bool isScaled = false)
         {
             if (_image != null)
             {
@@ -30,7 +30,8 @@ namespace Game.UI
             _follow = null;
             _frameIndex = -1;
             HandleProgress(0f);
-            Tween.Play(_frameArray.Length * _frameSeconds, HandleProgress).SetLink(this).SetOnComplete(HandleComplete);
+            var handle = Tween.Play(_frameArray.Length * _frameSeconds, HandleProgress).SetLink(this).SetOnComplete(HandleComplete);
+            handle.UnscaledTime = !isScaled;
         }
 
         public void Follow(Transform target)

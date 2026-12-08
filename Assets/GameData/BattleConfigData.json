@@ -47,6 +47,7 @@
         "ViewWidth": 540,
         "ViewTiltRate": 0.7,
         "GreatHeroMoveSpeed": 400,
+        "MaxHeroCount": 20,
         "FilePath": "Battle/BattleConfigData",
         "FolderPath": "Battle"
     }

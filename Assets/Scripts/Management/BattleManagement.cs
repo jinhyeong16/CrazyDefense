@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Game.Battle;
+using Game.Core;
+using Game.DataLoader;
 using Game.UIFramework;
 using Game.Utility;
 using Game.World;
@@ -9,8 +11,9 @@ namespace Game.UI
 {
     public class BattleManagement : BaseManagement, IUpdate
     {
+        private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
+
         private const float ClearResultDelay = 1.4f;
-        private const float DefeatResultDelay = 0.7f;
 
         private Transform _objectRoot;
         private BattleWindow _window;
@@ -113,6 +116,14 @@ namespace Game.UI
             RegisterWindow(LoadingWindow.Key, WindowType.GlobalPopup);
         }
 
+        // 코어가 부서지는 순간 시간이 잠깐 느려지고, 땅이 울리며 영웅이 회수된다
+        private void PlayCoreBreak()
+        {
+            _world.PlayCoreBreak();
+            Time.timeScale = Config.CoreBreakSlowScale;
+            Tween.Delay(Config.CoreBreakSlowSeconds, () => Time.timeScale = 1f).SetLink(this);
+        }
+
         private void ClearSelection()
         {
             _selectedUnit = null;
@@ -130,6 +141,7 @@ namespace Game.UI
 
         private void HandleLeaveCovered()
         {
+            Time.timeScale = 1f;
             Tween.Kill(this);
             _manager.BannerRaised -= _window.ShowBanner;
             _manager.RewardOffered -= HandleRewardOffered;
@@ -279,12 +291,16 @@ namespace Game.UI
         private void HandleEnded(bool isClear, int gem)
         {
             ClearSelection();
+            if (isClear == false)
+            {
+                PlayCoreBreak();
+            }
             if (isClear)
             {
                 Tween.Delay(ClearResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id, _manager.ChapterStage), _manager.RewardText, MessagePopup.RibbonClear)).SetLink(this);
                 return;
             }
-            Tween.Delay(DefeatResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_DefeatTitle),
+            Tween.Delay(Config.CoreBreakResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_DefeatTitle),
                 Localization.GetString(LocalKey.Result_DefeatDescription, _manager.Stage.Id, _manager.ChapterStage, _manager.WaveIndex + 1, _manager.WaveCount), MessagePopup.RibbonDefeat)).SetLink(this);
         }
 

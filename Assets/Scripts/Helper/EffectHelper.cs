@@ -41,13 +41,13 @@ namespace Game.UI
             }
         }
 
-        public static void PlayWorld(string path, Transform parent, Vector3 localPosition, float size, Transform follow = null)
+        public static void PlayWorld(string path, Transform parent, Vector3 localPosition, float size, Transform follow = null, bool isScaled = false)
         {
             var effect = PrefabLoader.Get<FlipbookEffect>(path);
             effect.CachedTransform.SetParent(parent, false);
             effect.CachedTransform.localPosition = localPosition;
             effect.gameObject.SetActive(true);
-            effect.Play(size);
+            effect.Play(size, isScaled);
             effect.Follow(follow);
         }
 

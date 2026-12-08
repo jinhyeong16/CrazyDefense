@@ -59,6 +59,13 @@ namespace Game.Utility
             return this;
         }
 
+        // 기본은 실제 시간이다. 느려진 시간(Time.timeScale)을 따라가게 한다
+        public TweenHandle SetScaled()
+        {
+            UnscaledTime = false;
+            return this;
+        }
+
         public TweenHandle SetOnComplete(Action onComplete)
         {
             OnComplete = onComplete;

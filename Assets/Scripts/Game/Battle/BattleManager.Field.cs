@@ -444,6 +444,19 @@ namespace Game.Battle
             return null;
         }
 
+        private int CountField()
+        {
+            var count = 0;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                if (_unitList[i].IsEnemy == false && _unitList[i].IsDead == false)
+                {
+                    ++count;
+                }
+            }
+            return count;
+        }
+
         private int GetCellCount(int cellIndex)
         {
             var count = 0;
@@ -468,6 +481,10 @@ namespace Game.Battle
         // 같은 영웅이 선 칸의 남은 자리를 먼저 채우고, 없으면 빈 칸. 원거리와 힐러는 소환석에서 가까운 칸부터, 근거리는 먼 칸부터
         private int FindFreeCell(HeroData hero)
         {
+            if (HeroCount >= _config.MaxHeroCount)
+            {
+                return -1;
+            }
             for(int i = 0; i < _cellList.Count; ++i)
             {
                 var first = FindCellUnit(i);

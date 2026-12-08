@@ -119,7 +119,12 @@ namespace Game.Battle
         public bool IsFighting => Phase == BattlePhaseType.Wave;
         public bool CanAct => IsFighting && IsPaused == false && IsIntro == false;
         public bool IsLocked => IsSpinning || IsIntro;
-        public bool CanSpin => CanAct && IsSpinning == false && (IsFreeSpin || Coin >= SpinCost);
+        public bool CanSpin => CanAct && IsSpinning == false && SpinBlock == SpinBlockType.None;
+        public int HeroCount => CountField();
+        public int MaxHeroCount => _config.MaxHeroCount;
+        // 소환 대기 중인 영웅도 자리를 차지한 것으로 센다
+        public bool IsHeroFull => HeroCount + _summonList.Count >= _config.MaxHeroCount;
+        public SpinBlockType SpinBlock => IsHeroFull ? SpinBlockType.Full : IsFreeSpin == false && Coin < SpinCost ? SpinBlockType.Coin : SpinBlockType.None;
         public double NoticeX => _config.FieldWidth / 2d;
         public double NoticeY => FieldHeight * 0.08d;
         public double StoneMaxHealth => _config.SummonStoneHealth;

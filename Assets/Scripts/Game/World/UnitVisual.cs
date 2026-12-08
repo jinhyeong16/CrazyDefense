@@ -36,6 +36,7 @@ namespace Game.World
         private float _hitRemain;
         private UnitSpriteAnim _anim;
         private int _shownHealth;
+        private float _recallRate;
 
         public BattleUnit Unit => _unit;
         public float DiscSize { get; private set; }
@@ -46,6 +47,7 @@ namespace Game.World
             _elapsed = 0f;
             _lungeRemain = 0f;
             _hitRemain = 0f;
+            _recallRate = 0f;
 
             var iconPath = unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath;
             var scale = unit.IsEnemy ? Config.UnitVisualEnemyIconScale : Config.UnitVisualHeroIconScale;
@@ -129,17 +131,18 @@ namespace Game.World
             var step = _unit.IsMoving && isAnimated == false ? Mathf.Sin(_elapsed * Config.UnitVisualBobSpeed) : 0f;
             var bob = Mathf.Abs(step) * Config.UnitVisualBobHeight;
             var hit = _hitRemain / Config.UnitVisualHitSeconds;
-            _motionRoot.localPosition = new Vector3(lunge + hit * Config.UnitVisualHitPush * (_unit.IsEnemy ? 1f : -1f), bob, 0f);
+            _motionRoot.localPosition = new Vector3(lunge + hit * Config.UnitVisualHitPush * (_unit.IsEnemy ? 1f : -1f), bob + _recallRate * Config.CoreBreakRecallRise, 0f);
             _motionRoot.localRotation = Quaternion.Euler(0f, 0f, -step * Config.UnitVisualWalkTilt);
             var walkSquash = step == 0f ? 0f : (1f - Mathf.Abs(step)) * Config.UnitVisualWalkSquash;
-            _motionRoot.localScale = new Vector3(1f - hit * Config.UnitVisualHitSquash + walkSquash, 1f + hit * Config.UnitVisualHitSquash - walkSquash, 1f);
+            // 회수될 때는 가늘고 길게 늘어나며 위로 빨려 올라간다
+            _motionRoot.localScale = new Vector3((1f - hit * Config.UnitVisualHitSquash + walkSquash) * (1f - _recallRate), (1f + hit * Config.UnitVisualHitSquash - walkSquash) * (1f + _recallRate * 1.5f), 1f);
             _block ??= new MaterialPropertyBlock();
             _icon.GetPropertyBlock(_block);
-            _block.SetFloat(FlashId, _hitRemain > 0f ? Config.UnitVisualHitFlash : 0f);
+            _block.SetFloat(FlashId, _recallRate > 0f ? 1f : _hitRemain > 0f ? Config.UnitVisualHitFlash : 0f);
             _icon.SetPropertyBlock(_block);
 
             var rate = Mathf.Clamp01((float)(_unit.Health / _unit.MaxHealth));
-            _healthRoot.SetActive(rate < 1f || _unit.IsBoss);
+            _healthRoot.SetActive((rate < 1f || _unit.IsBoss) && _recallRate == 0f);
             _healthFill.localScale = new Vector3(rate, 1f, 1f);
             var health = Mathf.CeilToInt((float)_unit.Health);
             if (health != _shownHealth)
@@ -148,6 +151,14 @@ namespace Game.World
                 _healthText.SetText("{0}", health);
             }
             return isHit;
+        }
+
+        // 코어가 부서질 때 영웅이 하얗게 빛나며 위로 빨려 올라가듯 사라진다
+        public void Recall(float delay)
+        {
+            Tween.Kill(this);
+            Tween.Delay(delay, () => Tween.Value(0f, 1f, Config.CoreBreakRecallSeconds, t => _recallRate = t).SetEase(EaseType.InQuad).SetLink(this).SetScaled()
+                .SetOnComplete(() => CachedTransform.localScale = Vector3.zero)).SetLink(this).SetScaled();
         }
 
         private void HandlePop(float scale)

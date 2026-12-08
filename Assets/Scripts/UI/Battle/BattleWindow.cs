@@ -33,6 +33,11 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _luckText;
         [SerializeField] private Button _coinButton;
         [SerializeField] private Button _luckButton;
+        [SerializeField] private Button _countButton;
+        [SerializeField] private TextMeshProUGUI _countText;
+        [SerializeField] private RectTransform _toast;
+        [SerializeField] private CanvasGroup _toastGroup;
+        [SerializeField] private TextMeshProUGUI _toastText;
         [SerializeField] private RectTransform _tooltip;
         [SerializeField] private TextMeshProUGUI _tooltipText;
         [SerializeField] private CanvasGroup _bannerGroup;
@@ -59,6 +64,7 @@ namespace Game.UI
         [SerializeField] private GameObject _mythicRedDot;
         [SerializeField] private GameObject[] _tabOnMarkArray;
         [SerializeField] private GameObject _spinRoot;
+        [SerializeField] private GameObject _spinShine;
         [SerializeField] private GameObject _stopRoot;
         [SerializeField] private TextMeshProUGUI _spinText;
         [SerializeField] private TextMeshProUGUI _stopText;
@@ -74,6 +80,8 @@ namespace Game.UI
         private int _luckKey = -1;
         private int _coinKey = -1;
         private int _costKey = -1;
+        private int _countKey = -1;
+        private readonly Dictionary<TextMeshProUGUI, (Vector2 Position, Color Color)> _denyBaseDict = new Dictionary<TextMeshProUGUI, (Vector2, Color)>();
         private int _ultimateKey = -1;
         private bool _isSpinLabelStop;
         private RectTransform _tooltipTarget;
@@ -207,7 +215,10 @@ namespace Game.UI
             var isLocked = manager.IsLocked || _roulettePanel.IsBusy;
             _mythicButton.interactable = isLocked == false;
             _upgradeButton.interactable = isLocked == false;
-            _spinButton.interactable = _tabType != BattleTabType.Roulette || manager.IsSpinning || (manager.CanSpin && _roulettePanel.IsBusy == false);
+            // 못 돌릴 때도 눌리게 두어 왜 못 도는지 보여 준다
+            // 지금 돌릴 수 있을 때만 버튼 위로 빛이 훑고 지나가 눈길을 끈다
+            _spinShine.SetActive(_tabType == BattleTabType.Roulette && manager.CanSpin && _roulettePanel.IsBusy == false);
+            _spinButton.interactable = _tabType != BattleTabType.Roulette || manager.IsSpinning || (manager.CanAct && _roulettePanel.IsBusy == false);
 
             if (_revision == manager.Revision)
             {
@@ -248,6 +259,7 @@ namespace Game.UI
             _settingButton.onClick.AddListener(HandleSettingClicked);
             _coinButton.onClick.AddListener(HandleCoinClicked);
             _luckButton.onClick.AddListener(HandleLuckClicked);
+            _countButton.onClick.AddListener(HandleCountClicked);
             _sellButton.onClick.AddListener(HandleSellClicked);
             _ultimateButton.onClick.AddListener(HandleUltimateClicked);
         }
@@ -260,6 +272,8 @@ namespace Game.UI
             _luckKey = -1;
             _coinKey = -1;
             _costKey = -1;
+            _countKey = -1;
+            _toast.gameObject.SetActive(false);
             _ultimateKey = -1;
             _ultimateIcon.sprite = BattleHelper.GetGreatHeroSprite();
             _bannerGroup.alpha = 0f;
@@ -280,6 +294,13 @@ namespace Game.UI
             RemoveUpdate(this);
             Tween.Kill(this);
             Tween.Kill(_tooltip);
+            Tween.Kill(_toastGroup);
+            foreach (var pair in _denyBaseDict)
+            {
+                Tween.Kill(pair.Key);
+                pair.Key.rectTransform.anchoredPosition = pair.Value.Position;
+                pair.Key.color = pair.Value.Color;
+            }
             CloseTab();
         }
 
@@ -304,6 +325,13 @@ namespace Game.UI
             {
                 _luckKey = luckKey;
                 _luckText.text = Localization.GetString(LocalKey.Battle_Luck, luckKey);
+            }
+
+            var countKey = manager.HeroCount * 1000 + manager.MaxHeroCount;
+            if (_countKey != countKey)
+            {
+                _countKey = countKey;
+                _countText.text = Localization.GetString(LocalKey.Battle_Count, manager.HeroCount, manager.MaxHeroCount);
             }
 
             var isCoinChanged = _coinKey != manager.Coin;
@@ -499,9 +527,15 @@ namespace Game.UI
                 SetTab(BattleTabType.Roulette);
                 return;
             }
-            if (BattleHelper.Manager.IsSpinning)
+            var manager = BattleHelper.Manager;
+            if (manager.IsSpinning)
             {
                 _roulettePanel.Slam();
+                return;
+            }
+            if (manager.CanAct && manager.SpinBlock != SpinBlockType.None)
+            {
+                DenySpin(manager.SpinBlock);
                 return;
             }
             _roulettePanel.Spin();
@@ -530,6 +564,69 @@ namespace Game.UI
         private void HandleCoinClicked()
         {
             ShowTooltip((RectTransform)_coinButton.transform, Localization.GetString(LocalKey.Battle_GoldTip));
+        }
+
+        private void HandleCountClicked()
+        {
+            ShowTooltip((RectTransform)_countButton.transform, Localization.GetString(LocalKey.Battle_CountTip));
+        }
+
+        // 못 도는 까닭이 되는 글자를 빨갛게 하고 좌우로 흔들며, 룰렛 위에 한 줄로 알린다
+        private void DenySpin(SpinBlockType block)
+        {
+            if (block == SpinBlockType.Full)
+            {
+                Deny(_countText);
+                ShowToast(Localization.GetString(LocalKey.Battle_SpinFull));
+                return;
+            }
+            Deny(_coinText);
+            Deny(_spinCostText);
+            ShowToast(Localization.GetString(LocalKey.Battle_SpinNoCoin));
+        }
+
+        private void Deny(TextMeshProUGUI text)
+        {
+            var rect = text.rectTransform;
+            if (_denyBaseDict.TryGetValue(text, out var origin))
+            {
+                Tween.Kill(text);
+                rect.anchoredPosition = origin.Position;
+                text.color = origin.Color;
+            }
+            else
+            {
+                origin = (rect.anchoredPosition, text.color);
+                _denyBaseDict[text] = origin;
+            }
+            text.color = Color.red;
+            Tween.Value(0f, 1f, Config.BattleWindowDenyShakeSeconds, t =>
+            {
+                var offset = Mathf.Sin(t * Mathf.PI * 2f * Config.BattleWindowDenyShakeCount) * Config.BattleWindowDenyShakeDistance * (1f - t);
+                rect.anchoredPosition = origin.Position + Vector2.right * offset;
+            }).SetLink(text).SetOnComplete(() =>
+            {
+                rect.anchoredPosition = origin.Position;
+                text.color = origin.Color;
+            });
+        }
+
+        private void ShowToast(string text)
+        {
+            Tween.Kill(_toastGroup);
+            _toastText.text = text;
+            var padding = Config.BattleWindowTooltipPadding;
+            var size = _toastText.GetPreferredValues(text);
+            _toast.sizeDelta = new Vector2(size.x + padding * 2f, size.y + padding);
+            _toast.anchoredPosition = Vector2.zero;
+            _toastGroup.alpha = 1f;
+            _toast.gameObject.SetActive(true);
+            var rise = Config.BattleWindowToastRise;
+            Tween.Value(0f, 1f, Config.BattleWindowToastSeconds, t =>
+            {
+                _toast.anchoredPosition = new Vector2(0f, rise * t);
+                _toastGroup.alpha = t < 0.6f ? 1f : (1f - t) / 0.4f;
+            }).SetLink(_toastGroup).SetOnComplete(() => _toast.gameObject.SetActive(false));
         }
 
         private void HandleLuckClicked()

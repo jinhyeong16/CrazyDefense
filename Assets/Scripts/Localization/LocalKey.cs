@@ -108,12 +108,15 @@ namespace Game
         Hero_TabBasic,  // 기본 능력
         Battle_GoldTip,  // 스핀과 강화에 쓰는 골드
         Battle_LuckTip,  // 빗나갈수록 쌓여서 당첨 확률이 올라갑니다
+        Battle_SpinFull,  // 인원 꽉참
+        Battle_SpinNoCoin,  // 골드 부족
+        Battle_CountTip,  // 배치한 영웅 수와 배치할 수 있는 최대 인원
     }
 
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>
     public static partial class LocalKeys
     {
-        public const int Count = 96;
+        public const int Count = 99;
 
         /// <summary> 시트 키 이름. enum 에 없는 값이면 null </summary>
         public static string Name(LocalKey key)
