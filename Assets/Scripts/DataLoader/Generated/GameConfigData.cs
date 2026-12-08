@@ -190,6 +190,14 @@ namespace Game.DataLoader
         [JsonProperty("CoreBreakRecallSeconds")] public float CoreBreakRecallSeconds { get; private set; }
         [JsonProperty("CoreBreakRecallRise")] public float CoreBreakRecallRise { get; private set; }
         [JsonProperty("CoreBreakResultDelay")] public float CoreBreakResultDelay { get; private set; }
+        [JsonProperty("BattleWorldFieldDropRate")] public float BattleWorldFieldDropRate { get; private set; }
+        [JsonProperty("CoreBreakRaySize")] public float CoreBreakRaySize { get; private set; }
+        [JsonProperty("CoreBreakRaySpin")] public float CoreBreakRaySpin { get; private set; }
+        [JsonProperty("CoreBreakRayAlpha")] public float CoreBreakRayAlpha { get; private set; }
+        [JsonProperty("CoreBreakGlowSize")] public float CoreBreakGlowSize { get; private set; }
+        [JsonProperty("CoreBreakBurstSeconds")] public float CoreBreakBurstSeconds { get; private set; }
+        [JsonProperty("CoreBreakChargeRumble")] public float CoreBreakChargeRumble { get; private set; }
+        [JsonProperty("BattleWorldGreatHeroLunge")] public float BattleWorldGreatHeroLunge { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

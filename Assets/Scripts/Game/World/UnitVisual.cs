@@ -48,6 +48,7 @@ namespace Game.World
             _lungeRemain = 0f;
             _hitRemain = 0f;
             _recallRate = 0f;
+            _icon.flipX = false;
 
             var iconPath = unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath;
             var scale = unit.IsEnemy ? Config.UnitVisualEnemyIconScale : Config.UnitVisualHeroIconScale;
@@ -117,6 +118,11 @@ namespace Game.World
             CachedTransform.localPosition = BattleWorld.ToPlane(_unit.X, _unit.Y);
             _sortingGroup.sortingOrder = (int)_unit.Y;
 
+            // 그림은 영웅이 오른쪽, 악마가 왼쪽을 보는 쪽으로 그려져 있다. 향한 방향이 반대면 좌우를 뒤집는다
+            if (_unit.FacingX != 0d)
+            {
+                _icon.flipX = _unit.IsEnemy ? _unit.FacingX > 0d : _unit.FacingX < 0d;
+            }
             var isAnimated = _anim != null;
             if (isAnimated)
             {

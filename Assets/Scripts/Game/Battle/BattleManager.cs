@@ -62,6 +62,7 @@ namespace Game.Battle
         private double _enemySlow;
         private double _greatHeroCooldown;
         private bool _hasGreatHeroOrder;
+        private double _greatHeroHoldRemain;
         private double _greatHeroOrderX;
         private double _greatHeroOrderY;
         private double _heroWeightTotal;
@@ -78,6 +79,7 @@ namespace Game.Battle
 
         public string RewardText { get; private set; }
         public event Action StoneDamaged;
+        public event Action<BattleUnit> GreatHeroAttacked;
         public event Action<BattleUnit, int, RouletteCell> HeroSummoned;
 
         public StageData Stage { get; private set; } // 챕터 행. 스테이지 번호는 StageNumber
@@ -100,6 +102,7 @@ namespace Game.Battle
         public double StoneY { get; private set; }
         public double StoneRadius { get; private set; }
         public double GreatHeroX { get; private set; }
+        public double GreatHeroFacingX { get; private set; } = 1d;
         public double GreatHeroY { get; private set; }
         public double GreatHeroHomeX { get; private set; }
         public double GreatHeroHomeY { get; private set; }
@@ -112,6 +115,23 @@ namespace Game.Battle
         public int ChapterStage => (StageNumber - 1) % _config.ChapterStageCount + 1;
         public int WaveCount => Stage.WaveCount;
         public double WaveLength => _spawn.WaveSeconds;
+        public int WaveEnemyTotal { get; private set; }
+        // 아직 나오지 않은 악마와 필드에 살아 있는 악마를 합친 이번 웨이브의 남은 수
+        public int WaveEnemyLeft
+        {
+            get
+            {
+                var count = _spawnList.Count;
+                for(int i = 0; i < _unitList.Count; ++i)
+                {
+                    if (_unitList[i].IsEnemy && _unitList[i].IsDead == false)
+                    {
+                        ++count;
+                    }
+                }
+                return count;
+            }
+        }
         public double FieldWidth => _config.FieldWidth;
         public int SpinCost => _rouletteConfig.SpinCost + _spinCount * _rouletteConfig.SpinCostIncrease;
         public int LuckCost => (int)Math.Round(_rouletteConfig.LuckBaseCost * (1d + LuckLevel * _rouletteConfig.LuckCostGrowth));
@@ -520,6 +540,7 @@ namespace Game.Battle
             GreatHeroHomeX = centerX;
             GreatHeroHomeY = centerY + slotHeight * _config.GreatHeroYOffsetRate;
             GreatHeroX = GreatHeroHomeX;
+            GreatHeroFacingX = 1d;
             GreatHeroY = GreatHeroHomeY;
 
             // 열 번호, 그 열에서 칸 높이 단위의 세로 위치 (가운데 줄의 0 은 소환석 자리)

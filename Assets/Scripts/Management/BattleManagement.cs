@@ -120,8 +120,12 @@ namespace Game.UI
         private void PlayCoreBreak()
         {
             _world.PlayCoreBreak();
-            Time.timeScale = Config.CoreBreakSlowScale;
-            Tween.Delay(Config.CoreBreakSlowSeconds, () => Time.timeScale = 1f).SetLink(this);
+            // 슬로모션은 터지는 순간부터 걸려 그 장면에 눈이 가게 한다
+            Tween.Delay(Config.CoreBreakFlashSeconds, () =>
+            {
+                Time.timeScale = Config.CoreBreakSlowScale;
+                Tween.Delay(Config.CoreBreakSlowSeconds, () => Time.timeScale = 1f).SetLink(this);
+            }).SetLink(this);
         }
 
         private void ClearSelection()

@@ -21,6 +21,8 @@ namespace Game.DataLoader
         [JsonProperty("UltimateDuration")] public float UltimateDuration { get; private set; }
         [JsonProperty("WeakHealthRate")] public float WeakHealthRate { get; private set; }
         [JsonProperty("WeakDamageRate")] public float WeakDamageRate { get; private set; }
+        [JsonProperty("AttackType")] public AttackType AttackType { get; private set; }
+        [JsonProperty("AttackStyleId")] public int AttackStyleId { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

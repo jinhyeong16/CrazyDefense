@@ -31,6 +31,7 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _waveText;
         [SerializeField] private TextMeshProUGUI _phaseText;
         [SerializeField] private TextMeshProUGUI _luckText;
+        [SerializeField] private TextMeshProUGUI _enemyText;
         [SerializeField] private Button _coinButton;
         [SerializeField] private Button _luckButton;
         [SerializeField] private Button _countButton;
@@ -81,6 +82,7 @@ namespace Game.UI
         private int _coinKey = -1;
         private int _costKey = -1;
         private int _countKey = -1;
+        private int _enemyKey = -1;
         private readonly Dictionary<TextMeshProUGUI, (Vector2 Position, Color Color)> _denyBaseDict = new Dictionary<TextMeshProUGUI, (Vector2, Color)>();
         private int _ultimateKey = -1;
         private bool _isSpinLabelStop;
@@ -332,6 +334,13 @@ namespace Game.UI
             {
                 _countKey = countKey;
                 _countText.text = Localization.GetString(LocalKey.Battle_Count, manager.HeroCount, manager.MaxHeroCount);
+            }
+
+            var enemyKey = manager.WaveEnemyLeft * 100000 + manager.WaveEnemyTotal;
+            if (_enemyKey != enemyKey)
+            {
+                _enemyKey = enemyKey;
+                _enemyText.text = Localization.GetString(LocalKey.Battle_Count, manager.WaveEnemyLeft, manager.WaveEnemyTotal);
             }
 
             var isCoinChanged = _coinKey != manager.Coin;

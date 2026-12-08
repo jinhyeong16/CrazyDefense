@@ -84,6 +84,8 @@ namespace Game.Battle
         public double Radius;
         public double Range;
         public double MoveSpeed;
+        // 마지막으로 향한 가로 방향. 0 이면 아직 정하지 않은 기본 방향이다
+        public double FacingX;
         public double Attack;
         public double AttackInterval;
         public double Cooldown;

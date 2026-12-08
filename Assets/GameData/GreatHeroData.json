@@ -4,7 +4,7 @@
         "Name": "기사",
         "Attack": 5,
         "Cooldown": 1,
-        "Range": 130,
+        "Range": 95,
         "UltimateName": "도발",
         "UltimateDamage": 0,
         "UltimateRange": 1000,
@@ -16,6 +16,8 @@
         "UltimateDuration": 6,
         "WeakHealthRate": null,
         "WeakDamageRate": null,
+        "AttackType": "Melee",
+        "AttackStyleId": 1,
         "FilePath": "Hero/GreatHeroData",
         "FolderPath": "Hero"
     },
@@ -36,6 +38,8 @@
         "UltimateDuration": null,
         "WeakHealthRate": 0.3,
         "WeakDamageRate": 1.5,
+        "AttackType": "Ranged",
+        "AttackStyleId": null,
         "FilePath": "Hero/GreatHeroData",
         "FolderPath": "Hero"
     },
@@ -56,6 +60,8 @@
         "UltimateDuration": null,
         "WeakHealthRate": null,
         "WeakDamageRate": null,
+        "AttackType": "Ranged",
+        "AttackStyleId": null,
         "FilePath": "Hero/GreatHeroData",
         "FolderPath": "Hero"
     }

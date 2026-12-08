@@ -126,6 +126,7 @@ namespace Game.Battle
                 });
             }
             _spawnList.Sort((x, y) => x.Time.CompareTo(y.Time));
+            WaveEnemyTotal = _spawnList.Count;
         }
 
         private void UpdateSpawn()
@@ -205,6 +206,15 @@ namespace Game.Battle
                 return;
             }
             _greatHeroCooldown = _greatHero.Cooldown;
+            if (Math.Abs(target.X - GreatHeroX) > 0.5d)
+            {
+                GreatHeroFacingX = Math.Sign(target.X - GreatHeroX);
+            }
+            if (_greatHero.AttackType == AttackType.Melee)
+            {
+                SweepByGreatHero(target);
+                return;
+            }
             var data = GameRoot.Instance.ProjectileDataContainer.Get(_greatHero.ProjectileType);
             var damage = _greatHero.Attack * _stageMultiplier;
             if (_greatHero.WeakHealthRate > 0f && target.Health <= target.MaxHealth * _greatHero.WeakHealthRate)
@@ -212,6 +222,22 @@ namespace Game.Battle
                 damage *= _greatHero.WeakDamageRate;
             }
             SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, damage, false, false);
+        }
+
+        // 근접 대영웅은 휘두른 칼이 닿는 사거리 안의 악마를 모두 벤다
+        private void SweepByGreatHero(BattleUnit target)
+        {
+            var style = GameRoot.Instance.AttackStyleDataContainer.Get(_greatHero.AttackStyleId);
+            var damage = _greatHero.Attack * _stageMultiplier;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var unit = _unitList[i];
+                if (unit.IsEnemy && unit.IsDead == false && IsOnField(unit) && Distance(GreatHeroX, GreatHeroY, unit.X, unit.Y) <= _greatHero.Range + unit.Radius)
+                {
+                    Damage(unit, damage, null, style);
+                }
+            }
+            GreatHeroAttacked?.Invoke(target);
         }
 
         // 보낸 자리로 가서 사거리 안에 적이 있으면 머물러 싸우고, 없으면 제자리로 돌아온다
@@ -222,6 +248,7 @@ namespace Game.Battle
                 return;
             }
             _hasGreatHeroOrder = true;
+            _greatHeroHoldRemain = _config.GreatHeroHoldSeconds;
             _greatHeroOrderX = Math.Min(Math.Max(x, 0d), _config.FieldWidth);
             _greatHeroOrderY = Math.Min(Math.Max(y, 0d), FieldHeight);
         }
@@ -229,9 +256,18 @@ namespace Game.Battle
         private void MoveGreatHero(double dt)
         {
             var arrived = Distance(GreatHeroX, GreatHeroY, _greatHeroOrderX, _greatHeroOrderY) <= _config.ArriveDistance;
-            if (_hasGreatHeroOrder && arrived && FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range) == null)
+            if (_hasGreatHeroOrder && arrived)
             {
-                _hasGreatHeroOrder = false;
+                // 도착한 자리에서 적이 있으면 계속 싸우고, 없어진 뒤에도 잠깐 머문 다음 돌아온다
+                if (FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range) != null)
+                {
+                    _greatHeroHoldRemain = _config.GreatHeroHoldSeconds;
+                }
+                else
+                {
+                    _greatHeroHoldRemain -= dt;
+                    _hasGreatHeroOrder = _greatHeroHoldRemain > 0d;
+                }
             }
             var goalX = _hasGreatHeroOrder ? _greatHeroOrderX : GreatHeroHomeX;
             var goalY = _hasGreatHeroOrder ? _greatHeroOrderY : GreatHeroHomeY;
@@ -242,6 +278,10 @@ namespace Game.Battle
                 GreatHeroX = goalX;
                 GreatHeroY = goalY;
                 return;
+            }
+            if (Math.Abs(goalX - GreatHeroX) > 0.5d)
+            {
+                GreatHeroFacingX = Math.Sign(goalX - GreatHeroX);
             }
             GreatHeroX += (goalX - GreatHeroX) / distance * step;
             GreatHeroY += (goalY - GreatHeroY) / distance * step;
@@ -352,6 +392,7 @@ namespace Game.Battle
         private void Engage(BattleUnit unit, BattleUnit target, double targetX, double targetY, double targetRadius, bool isStone, bool canAttack, double dt)
         {
             var distance = Distance(unit.X, unit.Y, targetX, targetY);
+            Face(unit, targetX);
             if (distance > unit.Range + targetRadius + unit.Radius * _config.ReachRadiusRate)
             {
                 unit.X += (targetX - unit.X) / distance * unit.CurrentMoveSpeed * dt;
@@ -376,6 +417,14 @@ namespace Game.Battle
             TriggerSkills(unit, target);
         }
 
+        private static void Face(BattleUnit unit, double targetX)
+        {
+            if (Math.Abs(targetX - unit.X) > 0.5d)
+            {
+                unit.FacingX = Math.Sign(targetX - unit.X);
+            }
+        }
+
         private void ReturnToCell(BattleUnit unit, double dt)
         {
             GetHome(unit, out var homeX, out var homeY);
@@ -385,6 +434,7 @@ namespace Game.Battle
                 unit.IsMoving = false;
                 return;
             }
+            Face(unit, homeX);
             // 칸으로 돌아갈 때는 답답하지 않게 빨리 걷는다
             var step = Math.Min(distance, unit.CurrentMoveSpeed * _config.RepositionSpeedRate * dt);
             unit.X += (homeX - unit.X) / distance * step;

@@ -43,11 +43,12 @@
         "StoneYOffsetRate": -0.22,
         "GreatHeroYOffsetRate": 0.26,
         "StoneRadiusRate": 0.3,
-        "RepositionSpeedRate": 9.72,
+        "RepositionSpeedRate": 7.776,
         "ViewWidth": 540,
         "ViewTiltRate": 0.7,
-        "GreatHeroMoveSpeed": 400,
+        "GreatHeroMoveSpeed": 320,
         "MaxHeroCount": 20,
+        "GreatHeroHoldSeconds": 1.5,
         "FilePath": "Battle/BattleConfigData",
         "FolderPath": "Battle"
     }
