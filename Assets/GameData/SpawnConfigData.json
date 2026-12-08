@@ -28,6 +28,11 @@
         "BossTimeRate": 0.25,
         "BossHealthRate": 0.3,
         "RewardWaveInterval": 5,
+        "MidBossWaveInterval": 5,
+        "MidBossTimeRate": 0.5,
+        "MidBossHealthRate": 0.15,
+        "SummonInterval": 8,
+        "SummonCount": 3,
         "FilePath": "Battle/SpawnConfigData",
         "FolderPath": "Battle"
     }

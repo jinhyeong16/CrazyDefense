@@ -9,8 +9,6 @@
         "EnemyAttackRate": 0.3,
         "SellCoin": 1,
         "MaxDeltaTime": 0.05,
-        "BossSplashWidth": 38,
-        "BossSplashTargetCount": 3,
         "RangedEnemyRangeThreshold": 40,
         "ReachRadiusRate": 0.4,
         "OverlapRate": 0.85,

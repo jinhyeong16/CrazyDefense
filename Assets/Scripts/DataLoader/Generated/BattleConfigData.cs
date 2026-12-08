@@ -14,8 +14,6 @@ namespace Game.DataLoader
         [JsonProperty("EnemyAttackRate")] public float EnemyAttackRate { get; private set; }
         [JsonProperty("SellCoin")] public int SellCoin { get; private set; }
         [JsonProperty("MaxDeltaTime")] public float MaxDeltaTime { get; private set; }
-        [JsonProperty("BossSplashWidth")] public float BossSplashWidth { get; private set; }
-        [JsonProperty("BossSplashTargetCount")] public int BossSplashTargetCount { get; private set; }
         [JsonProperty("RangedEnemyRangeThreshold")] public float RangedEnemyRangeThreshold { get; private set; }
         [JsonProperty("ReachRadiusRate")] public float ReachRadiusRate { get; private set; }
         [JsonProperty("OverlapRate")] public float OverlapRate { get; private set; }

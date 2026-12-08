@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: c78f11affb5f5ff44b9483b68d0b1e6a
   m_SerializeEntries:
+  - m_GUID: 16ab8a907c44b134fbb3decd0c322198
+    m_Address: Atlas/Atlas_EnemyWasteland
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_atlas
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 18573cadc15315743824264bc404e129
     m_Address: HeroData
     m_ReadOnly: 0
@@ -56,6 +62,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a25cd69284678547891f3a6ac1d90d8
+    m_Address: ChapterStageData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60585174dacd9cc4b8a4b502370f9cd3
+    m_Address: Atlas/Atlas_BattleCommon
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_atlas
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6389eb381a67cab4486b59cea2b7520c
     m_Address: SpawnKindData
@@ -99,8 +117,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - game_data
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 994e14b33eb6cd8468f341445e430ff8
+    m_Address: Atlas/Atlas_EnemyCave
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_atlas
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9a2c639be5d8e6c4d9f7043bc26b27cd
     m_Address: HeroAbilityData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f089024805f6df478590ecb4e090a8e
+    m_Address: MonsterConfigData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data
@@ -140,6 +170,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2c4a647fcda2864ebb36deaeade2014
+    m_Address: Atlas/Atlas_EnemyForest
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_atlas
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 9fa020486a96b9441bd9968297c185b4, type: 2}

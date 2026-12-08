@@ -7,6 +7,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -18,6 +19,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "두둑한 전리품",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -29,6 +31,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -40,6 +43,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "약탈",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -51,6 +55,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -62,6 +67,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -73,6 +79,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "숲의 축복",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -84,6 +91,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -95,6 +103,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "겹치는 치유",
+        "ModRaw": "~43:1:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -106,6 +115,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -117,6 +127,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -128,6 +139,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "강타",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -139,6 +151,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -150,6 +163,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "피의 광기",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -161,6 +175,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -172,6 +187,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -183,6 +199,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "큰 폭탄",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -194,6 +211,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -201,10 +219,11 @@
         "Id": 405,
         "HeroId": 4,
         "NeedLevel": 12,
-        "Description": "폭탄이 적 3명 이상에게 맞으면 폭탄을 한 번 더 던집니다",
+        "Description": "폭탄이 몬스터 3명 이상에게 맞으면 폭탄을 한 번 더 던집니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "연쇄 폭탄",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -216,6 +235,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -227,6 +247,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -238,6 +259,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "더블샷",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -249,6 +271,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -260,6 +283,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "속사 훈련",
+        "ModRaw": "더블샷~8:80:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -271,6 +295,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -282,6 +307,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -293,6 +319,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "날카로운 꼬챙이",
+        "ModRaw": "~5:0:0.2",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -304,6 +331,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -315,6 +343,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "깊은 상처",
+        "ModRaw": "~7:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -326,6 +355,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -337,6 +367,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -344,10 +375,11 @@
         "Id": 702,
         "HeroId": 7,
         "NeedLevel": 6,
-        "Description": "모래늪에 둔화 효과가 +30% 적용됩니다",
+        "Description": "개구리노래의 지속시간이 +2초 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
-        "PassiveName": "끈적한 늪",
+        "PassiveName": "긴 노래",
+        "ModRaw": "개구리노래~11:2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -359,6 +391,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -370,6 +403,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "정화의 개굴",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -381,6 +415,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -392,6 +427,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -403,6 +439,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "빠른 발도",
+        "ModRaw": "~8:3:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -414,6 +451,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -421,10 +459,11 @@
         "Id": 805,
         "HeroId": 8,
         "NeedLevel": 12,
-        "Description": "발도의 피해량이 +50% 증가하고 체력이 낮은 적에게 피해가 10% 더 늘어납니다",
+        "Description": "발도의 피해량이 +50% 증가하고 체력이 낮은 몬스터에게 피해가 10% 더 늘어납니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "일섬",
+        "ModRaw": "발도~1:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -436,6 +475,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -447,6 +487,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -458,6 +499,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "긴 방전",
+        "ModRaw": "~5:0:0.2",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -469,6 +511,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -480,6 +523,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "과충전",
+        "ModRaw": "~5:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -491,6 +535,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -502,6 +547,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -513,6 +559,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "관통 화살",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -524,6 +571,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -535,6 +583,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "마력 응축",
+        "ModRaw": "마법 화살~1:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -546,6 +595,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -557,6 +607,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -564,10 +615,11 @@
         "Id": 1102,
         "HeroId": 11,
         "NeedLevel": 6,
-        "Description": "물어뜯기 스킬이 적을 3초 간 기절시킵니다",
+        "Description": "물어뜯기 스킬이 몬스터를 3초 간 기절시킵니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "포효",
+        "ModRaw": "물어뜯기~5:3:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -579,6 +631,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -590,6 +643,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "연속 할퀴기",
+        "ModRaw": "할퀴기~15:1:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -601,6 +655,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -612,6 +667,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -623,6 +679,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "버드 스트라이크",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -634,6 +691,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -645,6 +703,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "깃털 폭풍",
+        "ModRaw": "깃털~15:2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -656,6 +715,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -667,6 +727,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -678,6 +739,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "연발",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -689,6 +751,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -700,6 +763,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "유령 사냥",
+        "ModRaw": "~7:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -711,6 +775,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -722,6 +787,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -733,6 +799,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "두꺼운 덩굴",
+        "ModRaw": "덩굴~11:2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -744,6 +811,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -755,6 +823,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "뿌리 치유",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -766,6 +835,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -777,6 +847,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -788,6 +859,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "날카로운 기절",
+        "ModRaw": "~5:0:0.2",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -799,6 +871,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -810,6 +883,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "넓은 감전",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -821,6 +895,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -832,6 +907,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -843,6 +919,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "난사",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -854,6 +931,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -865,6 +943,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "탄창 확장",
+        "ModRaw": "난사~1:0:0.5;난사~15:5:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -876,6 +955,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -887,6 +967,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -898,6 +979,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "폭풍",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -909,6 +991,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -916,10 +999,11 @@
         "Id": 1705,
         "HeroId": 17,
         "NeedLevel": 12,
-        "Description": "강풍과 폭풍에 맞은 적은 방어력이 3초 동안 30% 감소합니다",
+        "Description": "강풍과 폭풍에 맞은 몬스터는 방어력이 3초 동안 30% 감소합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "한파",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -931,6 +1015,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -942,6 +1027,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -953,6 +1039,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "정권지르기",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -964,6 +1051,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -975,6 +1063,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "파쇄 권법",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -986,6 +1075,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -997,6 +1087,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1008,6 +1099,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "화염 방사",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1019,6 +1111,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1030,6 +1123,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "과열 코어",
+        "ModRaw": "~5:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1041,6 +1135,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1052,6 +1147,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1063,6 +1159,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "암살",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1074,6 +1171,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1085,6 +1183,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "그림자 걸음",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1096,6 +1195,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "인법",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1107,6 +1207,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1118,6 +1219,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1129,6 +1231,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "끈끈이 트랩",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1140,6 +1243,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1151,6 +1255,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "끈끈이 트랩",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1162,6 +1267,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "폭식",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1173,6 +1279,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1184,6 +1291,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1195,6 +1303,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "방전 가속",
+        "ModRaw": "~8:3:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1206,6 +1315,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1217,6 +1327,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "동력 흡수",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1228,6 +1339,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "중력 붕괴",
+        "ModRaw": "~5:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1239,6 +1351,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1250,6 +1363,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1261,6 +1375,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "냥냥 연타",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1272,6 +1387,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1283,6 +1399,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "야옹",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1294,6 +1411,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "마나의 달인",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1305,6 +1423,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1316,6 +1435,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1327,6 +1447,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "예비 전력",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1338,6 +1459,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1349,6 +1471,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "에너지 충전",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1360,6 +1483,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "과부하 구체",
+        "ModRaw": "에너지 구체~1:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1371,6 +1495,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1382,6 +1507,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1393,6 +1519,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "알의 온기",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1404,6 +1531,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1415,6 +1543,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "공격력 증가",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1426,6 +1555,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "화염 숨결",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1437,6 +1567,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1448,6 +1579,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1459,6 +1591,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "기폭발",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1470,6 +1603,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1481,6 +1615,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "기폭발",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1492,6 +1627,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "거대한 주먹",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1503,6 +1639,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1514,6 +1651,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1525,6 +1663,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "눈보라",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1536,6 +1675,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1547,6 +1687,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "빙하 충돌",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1558,6 +1699,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "빙하기",
+        "ModRaw": "빙하 충돌~15:10:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1569,6 +1711,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1580,6 +1723,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1591,6 +1735,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "불기둥",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1602,6 +1747,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1613,6 +1759,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "불기둥",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1624,6 +1771,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "타오르는 불꽃",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1635,6 +1783,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1646,6 +1795,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1657,6 +1807,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "신속 충전",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1668,6 +1819,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1679,6 +1831,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "슈트 착용",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1690,6 +1843,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "풀 충전",
+        "ModRaw": "펄스 빔~1:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1701,6 +1855,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1712,6 +1867,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1723,6 +1879,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "절약",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1734,6 +1891,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1745,6 +1903,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "황금 손길",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1756,6 +1915,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "탐욕",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1767,6 +1927,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1778,6 +1939,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1789,6 +1951,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "공포",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1800,6 +1963,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1811,6 +1975,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "사령술",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1822,6 +1987,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "지옥 군단",
+        "ModRaw": "~1:0:1.0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1833,6 +1999,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1844,6 +2011,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1851,10 +2019,11 @@
         "Id": 3202,
         "HeroId": 32,
         "NeedLevel": 6,
-        "Description": "내려 치기 스킬이 적을 3초 간 기절시킵니다",
+        "Description": "내려 치기 스킬이 몬스터를 3초 간 기절시킵니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "내려 치기",
+        "ModRaw": "내려 치기~5:3:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1866,6 +2035,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1877,6 +2047,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "공격속도 증가",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1888,6 +2059,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "승천의 기운",
+        "ModRaw": "저주 풀기~8:10:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1899,6 +2071,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1910,6 +2083,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1921,6 +2095,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "끈질긴 방망이",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1932,6 +2107,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1943,6 +2119,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "풀스윙",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1954,6 +2131,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "불굴의 방망이",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1965,6 +2143,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1976,6 +2155,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1987,6 +2167,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "감염",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -1998,6 +2179,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2009,6 +2191,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "감염",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2020,6 +2203,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "독기",
+        "ModRaw": "방어력 감소~7:0:0.3",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2031,6 +2215,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2042,6 +2227,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2053,6 +2239,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "금화살",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2064,6 +2251,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2075,6 +2263,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "최후의 결전",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2086,6 +2275,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "구르기 달인",
+        "ModRaw": "데굴~1:0:20.0;데굴~5:1:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2097,6 +2287,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2108,6 +2299,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2119,6 +2311,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "반짝이는 눈",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2130,6 +2323,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2141,6 +2335,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "와! 보물",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2152,6 +2347,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "보물 감정사",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2163,6 +2359,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2174,6 +2371,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2185,6 +2383,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "빠른 방출",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2196,6 +2395,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2207,6 +2407,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "방출 모드",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2218,6 +2419,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "에너지 흡수",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2229,6 +2431,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2240,6 +2443,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2251,6 +2455,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "칼날 베기",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2262,6 +2467,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2273,6 +2479,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "꿰뚫기",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2284,6 +2491,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "식탐",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2295,6 +2503,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2306,6 +2515,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2317,6 +2527,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "과속 배송",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2328,6 +2539,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2339,6 +2551,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "초토화 로켓",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2350,6 +2563,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "리미트 해제",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2361,6 +2575,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2372,6 +2587,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2383,6 +2599,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "폭풍의 눈",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2394,6 +2611,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2405,6 +2623,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "바람 정령",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2416,6 +2635,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "거센 칼바람",
+        "ModRaw": "칼바람~8:10:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2427,6 +2647,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2438,6 +2659,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2449,6 +2671,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "완벽한 계산",
+        "ModRaw": "완벽한 계산~15:2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2460,6 +2683,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2471,6 +2695,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "마력 증폭",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2482,6 +2707,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "영구 증폭",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2493,6 +2719,7 @@
         "AttackRate": 0.2,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2504,6 +2731,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2515,6 +2743,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "불꽃 생성",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2526,6 +2755,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2537,6 +2767,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "분노 조절",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2548,6 +2779,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "타오르는 분노",
+        "ModRaw": "~1:0:0.5",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2559,6 +2791,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2570,6 +2803,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2581,6 +2815,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "가시 밭",
+        "ModRaw": "가시 씨앗~8:5:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2592,6 +2827,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2603,6 +2839,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "나아무",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2614,6 +2851,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "특급 영양제",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2625,6 +2863,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2636,6 +2875,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2647,6 +2887,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "안단테 연주",
+        "ModRaw": "안단테~8:5:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2658,6 +2899,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2669,6 +2911,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "변주",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2680,6 +2923,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "협주",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2691,6 +2935,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2702,6 +2947,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2713,6 +2959,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "별의 축복",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2724,6 +2971,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2735,6 +2983,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "초신성",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2746,6 +2995,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "빛의 씨앗",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2757,6 +3007,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2768,6 +3019,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2779,6 +3031,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "신비한 시계",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2790,6 +3043,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2801,6 +3055,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "신비한 시계",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2812,6 +3067,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "가져온 힘",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2823,6 +3079,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2834,6 +3091,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2845,6 +3103,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "속사 숙련",
+        "ModRaw": "속사~1:0:0.04",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2856,6 +3115,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2867,6 +3127,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "헤드샷",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2878,6 +3139,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "폭발 장전",
+        "ModRaw": "폭발탄~1:0:1.0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2889,6 +3151,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2900,6 +3163,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2911,6 +3175,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "카드 감각",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2922,6 +3187,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2933,6 +3199,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "운명의 게임",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2944,6 +3211,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "매직 서클",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2955,6 +3223,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2966,6 +3235,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2977,6 +3247,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "과부하 방지",
+        "ModRaw": "증폭 송신~11:2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2988,6 +3259,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -2999,6 +3271,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "재활용",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3010,6 +3283,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "동력 축적",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3021,6 +3295,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3032,6 +3307,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3043,6 +3319,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "긴 칼날",
+        "ModRaw": "~44:0:0.35",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3054,6 +3331,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3065,6 +3343,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "검 부르기",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3076,6 +3355,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "검의 달인",
+        "ModRaw": "검 날리기~1:0:40.0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3087,6 +3367,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3098,6 +3379,7 @@
         "AttackRate": 0.1,
         "SpeedRate": 0,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3109,6 +3391,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "요정의 힘",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3120,6 +3403,7 @@
         "AttackRate": 0,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3131,6 +3415,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "정령의 화살",
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3142,6 +3427,7 @@
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "다발 사격",
+        "ModRaw": "다발 공격~15:2:0",
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     },
@@ -3153,6 +3439,67 @@
         "AttackRate": 0.1,
         "SpeedRate": 0.1,
         "PassiveName": null,
+        "ModRaw": null,
+        "FilePath": "Hero/HeroAbilityData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5201,
+        "HeroId": 52,
+        "NeedLevel": 3,
+        "Description": "공격력이 +10% 증가합니다",
+        "AttackRate": 0.1,
+        "SpeedRate": 0,
+        "PassiveName": null,
+        "ModRaw": null,
+        "FilePath": "Hero/HeroAbilityData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5202,
+        "HeroId": 52,
+        "NeedLevel": 6,
+        "Description": "보호막 양이 +10% 증가합니다",
+        "AttackRate": 0,
+        "SpeedRate": 0,
+        "PassiveName": "두꺼운 등딱지",
+        "ModRaw": "~41:0:0.1",
+        "FilePath": "Hero/HeroAbilityData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5203,
+        "HeroId": 52,
+        "NeedLevel": 9,
+        "Description": "공격속도가 +10% 증가합니다",
+        "AttackRate": 0,
+        "SpeedRate": 0.1,
+        "PassiveName": null,
+        "ModRaw": null,
+        "FilePath": "Hero/HeroAbilityData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5205,
+        "HeroId": 52,
+        "NeedLevel": 12,
+        "Description": "치료 대상이 +2명 증가합니다",
+        "AttackRate": 0,
+        "SpeedRate": 0,
+        "PassiveName": "넓은 정원",
+        "ModRaw": "~43:2:0",
+        "FilePath": "Hero/HeroAbilityData",
+        "FolderPath": "Hero"
+    },
+    {
+        "Id": 5206,
+        "HeroId": 52,
+        "NeedLevel": 15,
+        "Description": "공격력과 공격속도가 +10% 증가합니다",
+        "AttackRate": 0.1,
+        "SpeedRate": 0.1,
+        "PassiveName": null,
+        "ModRaw": null,
         "FilePath": "Hero/HeroAbilityData",
         "FolderPath": "Hero"
     }

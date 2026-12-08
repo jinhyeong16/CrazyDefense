@@ -15,6 +15,12 @@ namespace Game.DataLoader
         public override string Name => "BattleConfigData";
     }
 
+    public abstract class ChapterStageDataDictionaryContainer
+        : DictionaryContainer<int, ChapterStageData>
+    {
+        public override string Name => "ChapterStageData";
+    }
+
     public abstract class EnemyDataDictionaryContainer
         : DictionaryContainer<int, EnemyData>
     {
@@ -61,6 +67,12 @@ namespace Game.DataLoader
         : DictionaryContainer<int, HeroLevelData>
     {
         public override string Name => "HeroLevelData";
+    }
+
+    public abstract class MonsterConfigDataSingleContainer
+        : SingleContainer<int, MonsterConfigData>
+    {
+        public override string Name => "MonsterConfigData";
     }
 
     public abstract class ProjectileDataDictionaryContainer

@@ -202,6 +202,9 @@
         "PressReleaseSeconds": 0.18,
         "CoreGlowAlpha": 0.28,
         "ToastCenterHoldSeconds": 1.2,
+        "BattleWorldAreaEffectRate": 2.4,
+        "UnitVisualHiddenAlpha": 0.35,
+        "BattleWorldEffectLimit": 80,
         "FilePath": "Config/GameConfigData",
         "FolderPath": "Config"
     }

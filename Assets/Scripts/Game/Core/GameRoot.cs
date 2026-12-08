@@ -34,6 +34,8 @@ namespace Game.Core
         public UpgradeDataContainer UpgradeDataContainer => GetContainer<UpgradeDataContainer>();
         public SpawnConfigDataContainer SpawnConfigDataContainer => GetContainer<SpawnConfigDataContainer>();
         public SpawnKindDataContainer SpawnKindDataContainer => GetContainer<SpawnKindDataContainer>();
+        public ChapterStageDataContainer ChapterStageDataContainer => GetContainer<ChapterStageDataContainer>();
+        public MonsterConfigDataContainer MonsterConfigDataContainer => GetContainer<MonsterConfigDataContainer>();
 
         public static GameRoot Instance
         {

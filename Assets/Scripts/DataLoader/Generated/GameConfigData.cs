@@ -207,6 +207,9 @@ namespace Game.DataLoader
         [JsonProperty("PressReleaseSeconds")] public float PressReleaseSeconds { get; private set; }
         [JsonProperty("CoreGlowAlpha")] public float CoreGlowAlpha { get; private set; }
         [JsonProperty("ToastCenterHoldSeconds")] public float ToastCenterHoldSeconds { get; private set; }
+        [JsonProperty("BattleWorldAreaEffectRate")] public float BattleWorldAreaEffectRate { get; private set; }
+        [JsonProperty("UnitVisualHiddenAlpha")] public float UnitVisualHiddenAlpha { get; private set; }
+        [JsonProperty("BattleWorldEffectLimit")] public int BattleWorldEffectLimit { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

@@ -1,25 +1,8 @@
 [
     {
         "Id": 1,
-        "EnemyId": 6,
-        "OpenWave": 2,
-        "RateStep": 0.04,
-        "RateLimit": 0.12,
-        "FilePath": "Battle/SpawnKindData",
-        "FolderPath": "Battle"
-    },
-    {
-        "Id": 2,
-        "EnemyId": 7,
-        "OpenWave": 5,
-        "RateStep": 0.04,
-        "RateLimit": 0.08,
-        "FilePath": "Battle/SpawnKindData",
-        "FolderPath": "Battle"
-    },
-    {
-        "Id": 3,
-        "EnemyId": 2,
+        "Tier": "Grunt",
+        "TierOrder": 2,
         "OpenWave": 3,
         "RateStep": 0.04,
         "RateLimit": 0.2,
@@ -27,8 +10,29 @@
         "FolderPath": "Battle"
     },
     {
+        "Id": 2,
+        "Tier": "Grunt",
+        "TierOrder": 3,
+        "OpenWave": 2,
+        "RateStep": 0.04,
+        "RateLimit": 0.12,
+        "FilePath": "Battle/SpawnKindData",
+        "FolderPath": "Battle"
+    },
+    {
+        "Id": 3,
+        "Tier": "Grunt",
+        "TierOrder": 4,
+        "OpenWave": 5,
+        "RateStep": 0.04,
+        "RateLimit": 0.08,
+        "FilePath": "Battle/SpawnKindData",
+        "FolderPath": "Battle"
+    },
+    {
         "Id": 4,
-        "EnemyId": 3,
+        "Tier": "Grunt",
+        "TierOrder": 5,
         "OpenWave": 5,
         "RateStep": 0.04,
         "RateLimit": 0.15,
@@ -37,18 +41,30 @@
     },
     {
         "Id": 5,
-        "EnemyId": 4,
-        "OpenWave": 7,
-        "RateStep": 0.04,
-        "RateLimit": 0.1,
+        "Tier": "Elite",
+        "TierOrder": 1,
+        "OpenWave": 1,
+        "RateStep": 0.015,
+        "RateLimit": 0.05,
         "FilePath": "Battle/SpawnKindData",
         "FolderPath": "Battle"
     },
     {
         "Id": 6,
-        "EnemyId": 5,
-        "OpenWave": 9,
-        "RateStep": 0.04,
+        "Tier": "Elite",
+        "TierOrder": 2,
+        "OpenWave": 1,
+        "RateStep": 0.015,
+        "RateLimit": 0.05,
+        "FilePath": "Battle/SpawnKindData",
+        "FolderPath": "Battle"
+    },
+    {
+        "Id": 7,
+        "Tier": "Elite",
+        "TierOrder": 3,
+        "OpenWave": 1,
+        "RateStep": 0.015,
         "RateLimit": 0.05,
         "FilePath": "Battle/SpawnKindData",
         "FolderPath": "Battle"

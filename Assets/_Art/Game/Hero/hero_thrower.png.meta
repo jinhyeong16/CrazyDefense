@@ -1,13 +1,10 @@
 fileFormatVersion: 2
 guid: 4ce603e3b43cc7e4ba5b0f6a7b6e5584
-labels:
-- GEAR2Hub
-- g2h-fba689645ad89921d79a97e0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4020110322727287008
-    second: icon_skill_ArcWelder_02_0
+      213: -1705750241285137605
+    second: hero_thrower_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -78,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -101,14 +98,14 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Android
-    maxTextureSize: 128
+    maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: 47
+    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 1
+    overridden: 0
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -127,14 +124,14 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: iOS
-    maxTextureSize: 128
+    maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: 50
+    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 1
+    overridden: 0
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -142,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: icon_skill_ArcWelder_02_0
+      name: hero_thrower_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 9
-        width: 110
-        height: 111
+        x: 50
+        y: 54
+        width: 157
+        height: 148
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -157,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 02785fff5f2b538c0800000000000000
-      internalID: -4020110322727287008
+      spriteID: b3b99a86135f358e0800000000000000
+      internalID: -1705750241285137605
       vertices: []
       indices: 
       edges: []
@@ -176,7 +173,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      hero_thrower_0: -1705750241285137605
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

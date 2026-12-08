@@ -65,7 +65,7 @@
     {
         "Id": 8,
         "AttackStyleType": "Bomb",
-        "ProjectileIconPath": "Projectile/projectile_bomb",
+        "ProjectileIconPath": "Projectile/projectile_dynamite",
         "HitEffectPath": "World/Effect/fx_explosion",
         "CastEffectPath": null,
         "FilePath": "Hero/AttackStyleData",

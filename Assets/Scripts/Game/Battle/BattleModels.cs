@@ -101,6 +101,17 @@ namespace Game.Battle
         public double BuffDamage;
         public double BuffSpeed;
         public double BuffSeconds;
+        public double Shield;
+        public bool IsHidden;
+        public int MoveState;
+        public double MoveClock;
+        public double MoveDirX;
+        public double MoveDirY;
+        public double SummonClock;
+        public double PoisonSeconds;
+        public double PoisonTick;
+        public double PoisonDamage;
+        public double ShieldSeconds;
         public IReadOnlyList<SkillData> SkillList;
         public double[] SkillReadyAt;
         public int Coin;
@@ -110,8 +121,38 @@ namespace Game.Battle
         public double CurrentMoveSpeed => MoveSpeed * (1d - Math.Max(PassiveSlow, SlowSeconds > 0d ? SlowRate : 0d));
         public bool IsEnemy => Enemy != null;
         public bool IsMythic => Hero != null && Hero.GradeType == GradeType.Mythic;
-        public bool IsBoss => Enemy != null && Enemy.EnemyType == EnemyType.Boss;
+        public bool IsBoss => Enemy != null && Enemy.Tier == EnemyTierType.Boss;
         public bool IsHealer => Hero != null && Hero.HealTargetCount > 0;
+    }
+
+    public enum AreaEffectType
+    {
+        Telegraph,
+        Shockwave,
+        Blast,
+        Poison,
+    }
+
+    public class BattleZone
+    {
+        public double X;
+        public double Y;
+        public double Radius;
+        public double Damage;
+        public double Delay;
+        public double Seconds;
+        public double TickSeconds;
+        public double TickLeft;
+    }
+
+    public class HealSong
+    {
+        public BattleUnit Healer;
+        public double Seconds;
+        public double Interval;
+        public double TickLeft;
+        public int Count;
+        public double Rate;
     }
 
     public class BattleProjectile

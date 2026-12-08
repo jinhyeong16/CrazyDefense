@@ -228,7 +228,7 @@ namespace Game.Battle
                 return false;
             }
 
-            _unitList.Remove(unit);
+            RemoveUnit(unit);
             unit.CellIndex = -1;
             _benchArray[benchIndex] = unit;
             UnitRemoved?.Invoke(unit);
@@ -561,7 +561,7 @@ namespace Game.Battle
             }
             SetCell(unit, cellIndex);
             GetHome(unit, out unit.X, out unit.Y);
-            _unitList.Add(unit);
+            AddUnit(unit);
             UnitSpawned?.Invoke(unit);
             Touch();
             return true;
@@ -569,7 +569,7 @@ namespace Game.Battle
 
         private BattleUnit CreateAlly(HeroData hero)
         {
-            var health = Math.Round(HeroHelper.GetBaseHealth(hero) * GetHeroMultiplier(hero));
+            var health = Math.Round(HeroHelper.GetBaseHealth(hero) * GetHeroMultiplier(hero) * (1d + _appliedTeamHealth));
             var speed = (double)hero.MoveSpeed;
             if (hero.GradeType != GradeType.Mythic)
             {
@@ -594,7 +594,7 @@ namespace Game.Battle
                 Health = health,
                 MaxHealth = health,
                 Radius = HeroHelper.GetRadius(hero),
-                Range = hero.IsHealAround ? Math.Max(hero.Range, GetHealAroundRange()) : hero.Range,
+                Range = ApplyMods(hero, null, SkillParam.Range, hero.IsHealAround ? Math.Max(hero.Range, GetHealAroundRange()) : hero.Range),
                 MoveSpeed = speed,
                 AttackInterval = HeroHelper.GetAttackInterval(hero),
                 Cooldown = _heroConfig.FirstCooldown,
@@ -687,6 +687,7 @@ namespace Game.Battle
                     continue;
                 }
                 _unitList.RemoveAt(i);
+                (unit.IsEnemy ? _enemyList : _allyList).Remove(unit);
                 UnitRemoved?.Invoke(unit);
                 Touch();
             }

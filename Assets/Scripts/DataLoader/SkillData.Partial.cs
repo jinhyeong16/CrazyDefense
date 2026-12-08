@@ -19,6 +19,11 @@ namespace Game.DataLoader
         public const int ManaGain = 24;
         public const int ManaRegen = 25;
         public const int Percent = 28;
+        public const int Heal = 40;
+        public const int Shield = 41;
+        public const int MaxHealth = 42;
+        public const int HealTarget = 43;
+        public const int Range = 44;
     }
 
     public partial class SkillData

@@ -6,7 +6,8 @@ namespace Game.DataLoader
     public partial class SpawnKindData : IDataKey<int>, IData
     {
         [JsonProperty("Id")] public int Id { get; private set; }
-        [JsonProperty("EnemyId")] public int EnemyId { get; private set; }
+        [JsonProperty("Tier")] public EnemyTierType Tier { get; private set; }
+        [JsonProperty("TierOrder")] public int TierOrder { get; private set; }
         [JsonProperty("OpenWave")] public int OpenWave { get; private set; }
         [JsonProperty("RateStep")] public float RateStep { get; private set; }
         [JsonProperty("RateLimit")] public float RateLimit { get; private set; }

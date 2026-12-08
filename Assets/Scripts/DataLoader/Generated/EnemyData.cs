@@ -6,9 +6,9 @@ namespace Game.DataLoader
     public partial class EnemyData : IDataKey<int>, IData
     {
         [JsonProperty("Id")] public int Id { get; private set; }
-        [JsonProperty("EnemyType")] public EnemyType EnemyType { get; private set; }
+        [JsonProperty("Tier")] public EnemyTierType Tier { get; private set; }
+        [JsonProperty("TierOrder")] public int TierOrder { get; private set; }
         [JsonProperty("Name")] public string Name { get; private set; }
-        [JsonProperty("GradeOrder")] public int GradeOrder { get; private set; }
         [JsonProperty("Health")] public float Health { get; private set; }
         [JsonProperty("Attack")] public float Attack { get; private set; }
         [JsonProperty("Range")] public float Range { get; private set; }
@@ -17,6 +17,11 @@ namespace Game.DataLoader
         [JsonProperty("Radius")] public float Radius { get; private set; }
         [JsonProperty("KillCoin")] public int KillCoin { get; private set; }
         [JsonProperty("IconPath")] public string IconPath { get; private set; }
+        [JsonProperty("StageId")] public int StageId { get; private set; }
+        [JsonProperty("MovePattern")] public EnemyMoveType MovePattern { get; private set; }
+        [JsonProperty("AttackPattern")] public EnemyAttackType AttackPattern { get; private set; }
+        [JsonProperty("IsBurst")] public bool IsBurst { get; private set; }
+        [JsonProperty("SummonEnemyId")] public int SummonEnemyId { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

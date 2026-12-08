@@ -12,6 +12,8 @@ namespace Game.UI
         [SerializeField] private Sprite[] _frameArray;
         [SerializeField] private float _frameSeconds = 0.04f;
 
+        public bool IsCounted { get; set; }
+
         private int _frameIndex;
         private Transform _follow;
 
@@ -62,6 +64,11 @@ namespace Game.UI
 
         private void HandleComplete()
         {
+            if (IsCounted)
+            {
+                IsCounted = false;
+                --EffectHelper.WorldActiveCount;
+            }
             PrefabLoader.Release(this);
         }
     }

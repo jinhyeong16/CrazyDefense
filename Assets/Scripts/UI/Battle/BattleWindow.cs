@@ -47,7 +47,7 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _ultimateText;
         [SerializeField] private Button _sellButton;
         [SerializeField] private Button _mergeFieldButton;
-        [SerializeField] private TextMeshProUGUI _sellText;
+        [SerializeField] private LocalizeText _sellLabel;
         [Header("Machine")]
         [SerializeField] private RoulettePanel _roulettePanel;
         [SerializeField] private CraftPanel _craftPanel;
@@ -64,8 +64,6 @@ namespace Game.UI
         [SerializeField] private GameObject _spinRoot;
         [SerializeField] private GameObject _spinShine;
         [SerializeField] private GameObject _stopRoot;
-        [SerializeField] private TextMeshProUGUI _spinText;
-        [SerializeField] private TextMeshProUGUI _stopText;
         [SerializeField] private GameObject _spinCostIcon;
         [SerializeField] private TextMeshProUGUI _spinCostText;
         [SerializeField] private TextMeshProUGUI _coinText;
@@ -294,9 +292,7 @@ namespace Game.UI
             HideTooltip();
             _sellButton.gameObject.SetActive(false);
             _mergeFieldButton.gameObject.SetActive(false);
-            _spinText.text = Localization.GetString(LocalKey.Battle_Spin);
-            _stopText.text = Localization.GetString(LocalKey.Battle_Stop);
-            _sellText.text = Localization.GetString(LocalKey.Battle_Sell, GameRoot.Instance.BattleConfigDataContainer.Data.SellCoin);
+            _sellLabel.SetArgs(GameRoot.Instance.BattleConfigDataContainer.Data.SellCoin);
             _isSpinLabelStop = false;
             _spinRoot.SetActive(true);
             _stopRoot.SetActive(false);

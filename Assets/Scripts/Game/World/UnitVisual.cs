@@ -28,9 +28,13 @@ namespace Game.World
         [SerializeField] private Color _enemyHealthColor = Color.red;
 
         private static readonly int FlashId = Shader.PropertyToID("_Flash");
+        private static Material _normalMaterial;
+        private static Material _hitMaterial;
+        private static Material _recallMaterial;
 
         private BattleUnit _unit;
-        private MaterialPropertyBlock _block;
+        private Material _iconMaterial;
+        private bool _isAtlasApplied;
         private float _elapsed;
         private float _lungeRemain;
         private float _hitRemain;
@@ -49,6 +53,7 @@ namespace Game.World
             _hitRemain = 0f;
             _recallRate = 0f;
             _icon.flipX = false;
+            PrepareMaterials();
 
             var iconPath = unit.IsEnemy ? unit.Enemy.IconPath : unit.Hero.IconPath;
             var scale = unit.IsEnemy ? Config.UnitVisualEnemyIconScale : Config.UnitVisualHeroIconScale;
@@ -83,6 +88,25 @@ namespace Game.World
             Tween.Kill(this);
             CachedTransform.localScale = Vector3.one;
             Tick(0f);
+        }
+
+        private void PrepareMaterials()
+        {
+            if (_normalMaterial == null)
+            {
+                _normalMaterial = _base.sharedMaterial;
+                _hitMaterial = new Material(_icon.sharedMaterial);
+                _hitMaterial.SetFloat(FlashId, Config.UnitVisualHitFlash);
+                _recallMaterial = new Material(_icon.sharedMaterial);
+                _recallMaterial.SetFloat(FlashId, 1f);
+            }
+            _iconMaterial = null;
+            if (_isAtlasApplied)
+            {
+                return;
+            }
+            _isAtlasApplied = true;
+            BattleHelper.ApplyAtlasShapes(GetComponentsInChildren<SpriteRenderer>(true));
         }
 
         public void PlayAttack()
@@ -138,13 +162,16 @@ namespace Game.World
             _motionRoot.localRotation = Quaternion.Euler(0f, 0f, -step * Config.UnitVisualWalkTilt);
             var walkSquash = step == 0f ? 0f : (1f - Mathf.Abs(step)) * Config.UnitVisualWalkSquash;
             _motionRoot.localScale = new Vector3((1f - hit * Config.UnitVisualHitSquash + walkSquash) * (1f - _recallRate), (1f + hit * Config.UnitVisualHitSquash - walkSquash) * (1f + _recallRate * 1.5f), 1f);
-            _block ??= new MaterialPropertyBlock();
-            _icon.GetPropertyBlock(_block);
-            _block.SetFloat(FlashId, _recallRate > 0f ? 1f : _hitRemain > 0f ? Config.UnitVisualHitFlash : 0f);
-            _icon.SetPropertyBlock(_block);
+            _icon.color = _unit.IsHidden ? new Color(1f, 1f, 1f, Config.UnitVisualHiddenAlpha) : Color.white;
+            var material = _recallRate > 0f ? _recallMaterial : _hitRemain > 0f ? _hitMaterial : _normalMaterial;
+            if (_iconMaterial != material)
+            {
+                _iconMaterial = material;
+                _icon.sharedMaterial = material;
+            }
 
             var rate = Mathf.Clamp01((float)(_unit.Health / _unit.MaxHealth));
-            _healthRoot.SetActive((rate < 1f || _unit.IsBoss) && _recallRate == 0f);
+            _healthRoot.SetActive((rate < 1f || _unit.IsBoss) && _recallRate == 0f && _unit.IsHidden == false);
             _healthFill.localScale = new Vector3(rate, 1f, 1f);
             var health = Mathf.CeilToInt((float)_unit.Health);
             if (health != _shownHealth)

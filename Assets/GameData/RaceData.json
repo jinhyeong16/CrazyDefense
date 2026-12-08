@@ -29,7 +29,7 @@
     {
         "Id": 4,
         "RaceType": "Demon",
-        "Name": "악마",
+        "Name": "몬스터",
         "Color": "#ff5a7a",
         "ProjectileType": "Bomb",
         "FilePath": "Hero/RaceData",

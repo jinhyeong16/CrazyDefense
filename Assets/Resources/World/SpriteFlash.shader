@@ -14,7 +14,9 @@ Shader "Game/SpriteFlash"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+        CBUFFER_START(UnityPerMaterial)
         float4 _Color; float _Flash;
+        CBUFFER_END
         struct A { float4 p : POSITION; float4 c : COLOR; float2 uv : TEXCOORD0; };
         struct V { float4 p : SV_POSITION; float4 c : COLOR; float2 uv : TEXCOORD0; };
         V vert(A a) { V v; v.p = TransformObjectToHClip(a.p.xyz); v.c = a.c * _Color; v.uv = a.uv; return v; }

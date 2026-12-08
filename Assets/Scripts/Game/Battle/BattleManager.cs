@@ -27,12 +27,21 @@ namespace Game.Battle
 
         private BattleConfigData _config;
         private SpawnConfigData _spawn;
+        private MonsterConfigData _monster;
+        private ChapterStageData _chapterStage;
+        private EnemyData _burstEnemy;
+        private Dictionary<(EnemyTierType, int), EnemyData> _stageEnemyDict = new Dictionary<(EnemyTierType, int), EnemyData>(16);
+        private List<BattleZone> _zoneList = new List<BattleZone>(16);
         private RouletteConfigData _rouletteConfig;
         private HeroConfigData _heroConfig;
         private GreatHeroData _greatHero;
         private List<BattleUnit> _unitList = new List<BattleUnit>(64);
-        private List<BattleUnit> _allyList = new List<BattleUnit>(16);
-        private List<BattleUnit> _enemyList = new List<BattleUnit>(48);
+        private const int GridSize = 1024;
+        private int[] _gridHead = new int[GridSize];
+        private int[] _gridNext = new int[512];
+        private Dictionary<int, List<AbilityMod>> _abilityModDict = new Dictionary<int, List<AbilityMod>>(32);
+        private List<BattleUnit> _allyList = new List<BattleUnit>(32);
+        private List<BattleUnit> _enemyList = new List<BattleUnit>(256);
         private List<BattleUnit> _workList = new List<BattleUnit>(16);
         private List<BattleProjectile> _projectileList = new List<BattleProjectile>(32);
         private List<BattleSpawn> _spawnList = new List<BattleSpawn>(256);
@@ -59,6 +68,9 @@ namespace Game.Battle
         private double _teamSpeed;
         private double _teamMana;
         private double _enemyDefenseDown;
+        private double _teamHealth;
+        private double _appliedTeamHealth;
+        private List<HealSong> _songList = new List<HealSong>(8);
         private double _enemySlow;
         private double _greatHeroCooldown;
         private bool _hasGreatHeroOrder;
@@ -68,6 +80,7 @@ namespace Game.Battle
         private double _heroWeightTotal;
 
         public event Action<BattleUnit> UnitSpawned;
+        public event Action<AreaEffectType, double, double, double> AreaEffectRaised;
         public event Action<BattleUnit> UnitRemoved;
         public event Action<BattleUnit> UnitAttacked;
         public event Action<BattleUnit, BattleUnit> UnitHealed;
@@ -154,18 +167,25 @@ namespace Game.Battle
             var root = GameRoot.Instance;
             _config = root.BattleConfigDataContainer.Data;
             _spawn = root.SpawnConfigDataContainer.Data;
+            _monster = root.MonsterConfigDataContainer.Data;
             _rouletteConfig = root.RouletteConfigDataContainer.Data;
             _heroConfig = root.HeroConfigDataContainer.Data;
             _greatHero = root.GreatHero;
             StageNumber = stageNumber;
             Stage = root.StageDataContainer.Get((stageNumber - 1) / _config.ChapterStageCount + 1);
             _stageMultiplier = Math.Pow(_config.StageMultiplier, stageNumber - 1);
+            _chapterStage = root.ChapterStageDataContainer.Get(ChapterStage);
+            BuildStageEnemies();
+            _zoneList.Clear();
 
             for(int i = _unitList.Count - 1; i >= 0; --i)
             {
                 UnitRemoved?.Invoke(_unitList[i]);
             }
             _unitList.Clear();
+            _allyList.Clear();
+            _abilityModDict.Clear();
+            _enemyList.Clear();
             for(int i = 0; i < _projectileList.Count; ++i)
             {
                 _projectileList[i].IsDone = true;
@@ -202,6 +222,9 @@ namespace Game.Battle
             _hasGreatHeroOrder = false;
             _battleSeconds = 0d;
             _tauntSeconds = 0d;
+            _teamHealth = 0d;
+            _appliedTeamHealth = 0d;
+            _songList.Clear();
             StoneHealth = _config.SummonStoneHealth;
             UltimateSeconds = _greatHero.UltimateStartCooldown;
             RewardOffer = null;
@@ -462,6 +485,8 @@ namespace Game.Battle
             UpdateGreatHero(dt);
             UpdateSummon(dt);
             UpdateUnits(dt);
+            UpdateSongs(dt);
+            UpdateZones(dt);
             if (Phase == BattlePhaseType.Ended)
             {
                 return;

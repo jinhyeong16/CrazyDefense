@@ -39,7 +39,7 @@ namespace Game
         GreatHero_AutoAttack,  // 자동 공격
         GreatHero_RangeCooldown,  // 사거리 · 공격 간격
         GreatHero_RangeCooldownValue,  // {0} · {1}초
-        GreatHero_Ultimate,  // 궁극기 {0}: 범위 {1} 안 모든 적에게 {2}, 쿨타임 {3}초
+        GreatHero_Ultimate,  // 궁극기 {0}: 범위 {1} 안 모든 몬스터에게 {2}, 쿨타임 {3}초
         Battle_Spin,  // SPIN
         Battle_Stop,  // STOP
         Battle_Free,  // 무료
@@ -51,26 +51,26 @@ namespace Game
         Battle_Wave,  // WAVE {0}/{1}
         Battle_WaveStart,  // WAVE {0}
         Battle_Prepare,  // 정비 {0}
-        Battle_Luck,  // 행운 +{0}%
+        Battle_Luck,  // +{0}%
         Battle_Ready,  // 준비하세요...
         Battle_Go,  // 돌려!
         Battle_PrepareTime,  // 정비 시간
         Battle_BossWave,  // 보스 웨이브!
-        Battle_EnemyIncoming,  // 적이 몰려온다
+        Battle_EnemyIncoming,  // 몬스터가 몰려온다
         Battle_BossAppear,  // 보스 출현
         Battle_BossDefeated,  // 보스 격파!
         Battle_FieldFull,  // 전장 가득!
         Battle_BenchFull,  // 대기석 가득
-        Battle_BenchFullSold,  // 대기석 가득 +{0}
+        Battle_BenchFullSold,  // 자리 가득 +{0}
         Battle_Upgraded,  // 강화!
-        Battle_NoEnemyInRange,  // 사정거리 안에 적이 없다
+        Battle_NoEnemyInRange,  // 사정거리 안에 몬스터가 없다
         Battle_MythicBorn,  // 신화 탄생!
         Battle_MythicGained,  // 신화 획득!
         Battle_MergeName,  // {0} 합성
         Battle_MergeRandom,  // {0} 무작위
         Battle_Owned,  // 보유
         Battle_NotOwned,  // 미보유
-        Battle_Count,  // {0}/{1}
+        Battle_Count,  // {0} / {1}
         Battle_Reach,  // 과연!!
         Battle_Hit,  // 대박!
         Battle_ReachMiss,  // 아쉽다
@@ -115,7 +115,7 @@ namespace Game
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>
     public static partial class LocalKeys
     {
-        public const int Count = 99;
+        public const int Count = 98;
 
         /// <summary> 시트 키 이름. enum 에 없는 값이면 null </summary>
         public static string Name(LocalKey key)

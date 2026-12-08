@@ -105,15 +105,22 @@ namespace Game.World
         public void Begin()
         {
             _manager = BattleHelper.Manager;
+            EffectHelper.WorldActiveCount = 0;
             _manager.UnitSpawned += HandleUnitSpawned;
             _manager.UnitRemoved += HandleUnitRemoved;
             _manager.UnitAttacked += HandleUnitAttacked;
             _manager.UnitHealed += HandleUnitHealed;
+            _manager.AreaEffectRaised += HandleAreaEffectRaised;
             _manager.ProjectileSpawned += HandleProjectileSpawned;
             _manager.FloatTextRaised += HandleFloatTextRaised;
             _manager.StoneDamaged += HandleGreatHeroDamaged;
             _manager.GreatHeroAttacked += HandleGreatHeroAttacked;
             _greatHeroIconOrigin = _greatHeroIcon.transform.localPosition;
+
+            var stage = _manager.Stage;
+            _backdrop.GetComponent<SpriteRenderer>().sprite = BattleHelper.GetSprite(stage.BackdropPath);
+            _ground.GetComponent<SpriteRenderer>().sprite = BattleHelper.GetSprite(stage.GroundPath);
+            _dirt.GetComponent<SpriteRenderer>().sprite = BattleHelper.GetSprite(stage.DirtPath);
 
             var sprite = BattleHelper.GetGreatHeroSprite();
             _greatHeroIcon.sprite = sprite;
@@ -167,6 +174,7 @@ namespace Game.World
             _manager.UnitRemoved -= HandleUnitRemoved;
             _manager.UnitAttacked -= HandleUnitAttacked;
             _manager.UnitHealed -= HandleUnitHealed;
+            _manager.AreaEffectRaised -= HandleAreaEffectRaised;
             _manager.ProjectileSpawned -= HandleProjectileSpawned;
             _manager.FloatTextRaised -= HandleFloatTextRaised;
             _manager.StoneDamaged -= HandleGreatHeroDamaged;
@@ -521,6 +529,16 @@ namespace Game.World
             if (string.IsNullOrEmpty(castPath) == false)
             {
                 PlayEffect(castPath, unit.X, unit.Y, unit.Radius * Config.BattleWorldCastEffectRate);
+            }
+        }
+
+        private void HandleAreaEffectRaised(AreaEffectType effect, double x, double y, double radius)
+        {
+            var path = effect == AreaEffectType.Telegraph ? EffectHelper.WorldHealGround : effect == AreaEffectType.Poison ? EffectHelper.WorldHitDark : EffectHelper.WorldExplosion;
+            PlayEffect(path, x, y, radius * Config.BattleWorldAreaEffectRate);
+            if (effect == AreaEffectType.Shockwave || effect == AreaEffectType.Blast)
+            {
+                AddShake(Config.BattleWorldSplashShake, Config.BattleWorldSplashShakeLimit);
             }
         }
 

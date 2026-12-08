@@ -9,6 +9,20 @@ namespace Game.UI
     {
         public static BattleManager Manager => GameManager.Instance.BattleMgr;
 
+        private const string ShapeRoot = "Game/Shape/";
+
+        public static void ApplyAtlasShapes(SpriteRenderer[] rendererArray)
+        {
+            for(int i = 0; i < rendererArray.Length; ++i)
+            {
+                var sprite = rendererArray[i].sprite;
+                if (sprite != null && SpriteLoader.Instance.TryGet(ShapeRoot + sprite.name, out var atlasSprite))
+                {
+                    rendererArray[i].sprite = atlasSprite;
+                }
+            }
+        }
+
         public static Sprite GetSprite(string iconPath)
         {
             return SpriteLoader.Instance.Get(iconPath);

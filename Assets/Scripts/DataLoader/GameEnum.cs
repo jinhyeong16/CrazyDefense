@@ -34,16 +34,35 @@ namespace Game
         Heal
     }
 
-    public enum EnemyType
+    public enum EnemyTierType
     {
-        Apprentice,
-        Lesser,
-        Middle,
-        Greater,
-        Supreme,
-        Rush,
-        Sniper,
+        Grunt,
+        Elite,
+        MidBoss,
         Boss
+    }
+
+    public enum EnemyAttackType
+    {
+        Melee,
+        PoisonBite,
+        Projectile,
+        Lob,
+        Shockwave,
+        Zone,
+        Explode
+    }
+
+    public enum EnemyMoveType
+    {
+        Straight,
+        Zigzag,
+        Spiral,
+        Charge,
+        Burrow,
+        Leap,
+        Roll,
+        Wave
     }
 
     public enum GradeType

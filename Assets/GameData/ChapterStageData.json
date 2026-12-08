@@ -1,0 +1,120 @@
+[
+    {
+        "Id": 1,
+        "GruntCount": 2,
+        "EliteOrderArray": [
+            1
+        ],
+        "MidBossOrder": 0,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 2,
+        "GruntCount": 2,
+        "EliteOrderArray": [
+            2
+        ],
+        "MidBossOrder": 1,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 3,
+        "GruntCount": 3,
+        "EliteOrderArray": [
+            3
+        ],
+        "MidBossOrder": 0,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 4,
+        "GruntCount": 3,
+        "EliteOrderArray": [
+            1,
+            2
+        ],
+        "MidBossOrder": 2,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 5,
+        "GruntCount": 4,
+        "EliteOrderArray": [
+            2,
+            3
+        ],
+        "MidBossOrder": 0,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 6,
+        "GruntCount": 4,
+        "EliteOrderArray": [
+            1,
+            3
+        ],
+        "MidBossOrder": 1,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 7,
+        "GruntCount": 5,
+        "EliteOrderArray": [
+            1,
+            2
+        ],
+        "MidBossOrder": 0,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 8,
+        "GruntCount": 5,
+        "EliteOrderArray": [
+            2,
+            3
+        ],
+        "MidBossOrder": 2,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 9,
+        "GruntCount": 5,
+        "EliteOrderArray": [
+            1,
+            3
+        ],
+        "MidBossOrder": 0,
+        "HasBoss": null,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    },
+    {
+        "Id": 10,
+        "GruntCount": 5,
+        "EliteOrderArray": [
+            1,
+            2,
+            3
+        ],
+        "MidBossOrder": 0,
+        "HasBoss": true,
+        "FilePath": "Stage/ChapterStageData",
+        "FolderPath": "Stage"
+    }
+]

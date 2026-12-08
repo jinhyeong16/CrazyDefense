@@ -12,6 +12,7 @@ namespace Game.DataLoader
         [JsonProperty("AttackRate")] public float AttackRate { get; private set; }
         [JsonProperty("SpeedRate")] public float SpeedRate { get; private set; }
         [JsonProperty("PassiveName")] public string PassiveName { get; private set; }
+        [JsonProperty("ModRaw")] public string ModRaw { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.Core;
 using Game.DataLoader;
 using Game.UIFramework;
 
@@ -45,9 +46,17 @@ namespace Game.UI
             }
         }
 
+        public static int WorldActiveCount;
+
         public static void PlayWorld(string path, Transform parent, Vector3 localPosition, float size, Transform follow = null, bool isScaled = false)
         {
+            if (WorldActiveCount >= GameRoot.Instance.GameConfigDataContainer.Data.BattleWorldEffectLimit)
+            {
+                return;
+            }
+            ++WorldActiveCount;
             var effect = PrefabLoader.Get<FlipbookEffect>(path);
+            effect.IsCounted = true;
             effect.CachedTransform.SetParent(parent, false);
             effect.CachedTransform.localPosition = localPosition;
             effect.gameObject.SetActive(true);

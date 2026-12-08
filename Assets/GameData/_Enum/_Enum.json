@@ -92,36 +92,80 @@
         "Value": "Heal"
     },
     {
-        "Enum": "EnemyType",
-        "Value": "Apprentice"
+        "Enum": "EnemyTierType",
+        "Value": "Grunt"
     },
     {
-        "Enum": "EnemyType",
-        "Value": "Lesser"
+        "Enum": "EnemyTierType",
+        "Value": "Elite"
     },
     {
-        "Enum": "EnemyType",
-        "Value": "Middle"
+        "Enum": "EnemyTierType",
+        "Value": "MidBoss"
     },
     {
-        "Enum": "EnemyType",
-        "Value": "Greater"
-    },
-    {
-        "Enum": "EnemyType",
-        "Value": "Supreme"
-    },
-    {
-        "Enum": "EnemyType",
-        "Value": "Rush"
-    },
-    {
-        "Enum": "EnemyType",
-        "Value": "Sniper"
-    },
-    {
-        "Enum": "EnemyType",
+        "Enum": "EnemyTierType",
         "Value": "Boss"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "Melee"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "PoisonBite"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "Projectile"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "Lob"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "Shockwave"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "Zone"
+    },
+    {
+        "Enum": "EnemyAttackType",
+        "Value": "Explode"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Straight"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Zigzag"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Spiral"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Charge"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Burrow"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Leap"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Roll"
+    },
+    {
+        "Enum": "EnemyMoveType",
+        "Value": "Wave"
     },
     {
         "Enum": "GradeType",

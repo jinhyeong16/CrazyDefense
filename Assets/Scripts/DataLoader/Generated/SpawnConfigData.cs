@@ -33,6 +33,11 @@ namespace Game.DataLoader
         [JsonProperty("BossTimeRate")] public float BossTimeRate { get; private set; }
         [JsonProperty("BossHealthRate")] public float BossHealthRate { get; private set; }
         [JsonProperty("RewardWaveInterval")] public int RewardWaveInterval { get; private set; }
+        [JsonProperty("MidBossWaveInterval")] public int MidBossWaveInterval { get; private set; }
+        [JsonProperty("MidBossTimeRate")] public float MidBossTimeRate { get; private set; }
+        [JsonProperty("MidBossHealthRate")] public float MidBossHealthRate { get; private set; }
+        [JsonProperty("SummonInterval")] public float SummonInterval { get; private set; }
+        [JsonProperty("SummonCount")] public int SummonCount { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

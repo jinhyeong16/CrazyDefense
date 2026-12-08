@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Game.Core;
 using Game.DataLoader;
 using Game.UI;
 using Game.Utility;
@@ -7,6 +9,50 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
+        private IReadOnlyList<AbilityMod> GetAbilityMods(HeroData hero)
+        {
+            if (_abilityModDict.TryGetValue(hero.Id, out var modList))
+            {
+                return modList;
+            }
+            modList = new List<AbilityMod>(4);
+            var level = HeroHelper.GetLevel(hero);
+            var abilityList = GameRoot.Instance.HeroAbilityDataContainer.GetHeroList(hero.Id);
+            for(int i = 0; i < abilityList.Count; ++i)
+            {
+                if (abilityList[i].NeedLevel <= level)
+                {
+                    modList.AddRange(abilityList[i].ModList);
+                }
+            }
+            _abilityModDict.Add(hero.Id, modList);
+            return modList;
+        }
+
+        private double ApplyMods(HeroData hero, SkillData skill, int type, double value)
+        {
+            var modList = GetAbilityMods(hero);
+            for(int i = 0; i < modList.Count; ++i)
+            {
+                var mod = modList[i];
+                if (mod.Param == type && (skill == null || mod.SkillName.Length == 0 || mod.SkillName == skill.Name))
+                {
+                    value = value * (1d + mod.Rate) + mod.Add;
+                }
+            }
+            return value;
+        }
+
+        private double Param(BattleUnit unit, SkillData skill, int type, double fallback = 0d)
+        {
+            return ApplyMods(unit.Hero, skill, type, skill.GetParam(type, fallback));
+        }
+
+        private double Chance(BattleUnit unit, SkillData skill)
+        {
+            return ApplyMods(unit.Hero, skill, SkillParam.Chance, skill.GetChance(_heroConfig.SkillDefaultChance));
+        }
+
         private void UpdateTeamPassives()
         {
             _teamAttack = 0d;
@@ -14,6 +60,7 @@ namespace Game.Battle
             _teamMana = 0d;
             _enemyDefenseDown = 0d;
             _enemySlow = 0d;
+            _teamHealth = 0d;
             for(int i = 0; i < _unitList.Count; ++i)
             {
                 var unit = _unitList[i];
@@ -31,27 +78,122 @@ namespace Game.Battle
                     var description = skill.Description;
                     if (description.Contains("모든 아군") && description.Contains("공격력"))
                     {
-                        _teamAttack += skill.GetParam(SkillParam.AttackBonus) / 100d;
+                        _teamAttack += Param(unit, skill, SkillParam.AttackBonus) / 100d;
                     }
                     if (description.Contains("모든 아군") && description.Contains("공격속도"))
                     {
-                        _teamSpeed += skill.GetParam(SkillParam.SpeedBonus) / 100d;
+                        _teamSpeed += Param(unit, skill, SkillParam.SpeedBonus) / 100d;
                     }
                     if (description.Contains("모든 아군") && description.Contains("마나 회복 속도"))
                     {
-                        _teamMana += skill.GetParam(SkillParam.ManaRegen) / 100d;
+                        _teamMana += Param(unit, skill, SkillParam.ManaRegen) / 100d;
                     }
                     if (description.Contains("모든 적") && description.Contains("방어력"))
                     {
-                        _enemyDefenseDown += skill.GetParam(SkillParam.Defense) / 100d;
+                        _enemyDefenseDown += Param(unit, skill, SkillParam.Defense) / 100d;
+                    }
+                    if (skill.HasParam(SkillParam.MaxHealth))
+                    {
+                        _teamHealth += Param(unit, skill, SkillParam.MaxHealth) / 100d;
                     }
                     if (description.Contains("모든 적") && description.Contains("이동속도"))
                     {
-                        _enemySlow = Math.Max(_enemySlow, skill.GetParam(SkillParam.Slow) / 100d);
+                        _enemySlow = Math.Max(_enemySlow, Param(unit, skill, SkillParam.Slow) / 100d);
                     }
                 }
             }
             _enemySlow = Math.Min(0.9d, _enemySlow);
+            ApplyTeamHealth();
+        }
+
+        private void ApplyTeamHealth()
+        {
+            if (Math.Abs(_teamHealth - _appliedTeamHealth) < 0.0001d)
+            {
+                return;
+            }
+            var rate = (1d + _teamHealth) / (1d + _appliedTeamHealth);
+            _appliedTeamHealth = _teamHealth;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                ScaleAllyHealth(_unitList[i], rate);
+            }
+            for(int i = 0; i < _benchArray.Length; ++i)
+            {
+                ScaleAllyHealth(_benchArray[i], rate);
+            }
+        }
+
+        private static void ScaleAllyHealth(BattleUnit unit, double rate)
+        {
+            if (unit == null || unit.IsEnemy)
+            {
+                return;
+            }
+            unit.Health = Math.Round(unit.Health * rate);
+            unit.MaxHealth = Math.Round(unit.MaxHealth * rate);
+        }
+
+        private void TriggerHealerSkills(BattleUnit healer)
+        {
+            for(int i = 0; i < healer.SkillList.Count; ++i)
+            {
+                var skill = healer.SkillList[i];
+                if (skill.IsProc == false || (skill.HasParam(SkillParam.Heal) == false && skill.HasParam(SkillParam.Shield) == false)
+                    || _battleSeconds < healer.SkillReadyAt[i] || RandomUtil.Chance(Chance(healer, skill) / 100d) == false)
+                {
+                    continue;
+                }
+                healer.SkillReadyAt[i] = _battleSeconds + skill.Cooldown;
+                RaiseFloatText(healer.X, healer.Y - healer.Radius * 2d, skill.Name, FloatTextType.Notice);
+                if (skill.HasParam(SkillParam.Heal))
+                {
+                    _songList.Add(new HealSong
+                    {
+                        Healer = healer,
+                        Seconds = Param(healer, skill, SkillParam.Duration, 3d),
+                        Interval = Param(healer, skill, SkillParam.Interval, 0.5d),
+                        Count = (int)Param(healer, skill, SkillParam.Count, 1d),
+                        Rate = Param(healer, skill, SkillParam.Heal) / 100d,
+                    });
+                    continue;
+                }
+                CastShield(healer, skill);
+            }
+        }
+
+        private void CastShield(BattleUnit healer, SkillData skill)
+        {
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var ally = _unitList[i];
+                if (ally.IsEnemy || ally.IsDead || ally.CellIndex < 0)
+                {
+                    continue;
+                }
+                ally.Shield = Math.Max(ally.Shield, Math.Round(ally.MaxHealth * Param(healer, skill, SkillParam.Shield) / 100d));
+                ally.ShieldSeconds = Param(healer, skill, SkillParam.Duration, 5d);
+            }
+        }
+
+        private void UpdateSongs(double dt)
+        {
+            for(int i = _songList.Count - 1; i >= 0; --i)
+            {
+                var song = _songList[i];
+                if (song.Healer.IsDead || song.Seconds <= 0d)
+                {
+                    _songList.RemoveAt(i);
+                    continue;
+                }
+                song.Seconds -= dt;
+                song.TickLeft -= dt;
+                if (song.TickLeft <= 0d)
+                {
+                    song.TickLeft += song.Interval;
+                    HealLowest(song.Healer, song.Count, song.Rate, false);
+                }
+            }
         }
 
         private void TriggerSkills(BattleUnit unit, BattleUnit target)
@@ -65,7 +207,7 @@ namespace Game.Battle
             for(int i = 0; i < unit.SkillList.Count; ++i)
             {
                 var skill = unit.SkillList[i];
-                if (CanCast(skill) == false)
+                if (CanCast(unit, skill) == false)
                 {
                     continue;
                 }
@@ -85,7 +227,7 @@ namespace Game.Battle
                 {
                     continue;
                 }
-                if (RandomUtil.Chance(skill.GetChance(_heroConfig.SkillDefaultChance) / 100d))
+                if (RandomUtil.Chance(Chance(unit, skill) / 100d))
                 {
                     unit.SkillReadyAt[i] = _battleSeconds + skill.Cooldown;
                     CastSkill(unit, skill, target);
@@ -93,29 +235,29 @@ namespace Game.Battle
             }
         }
 
-        private static bool CanCast(SkillData skill)
+        private bool CanCast(BattleUnit unit, SkillData skill)
         {
-            return skill.GetParam(SkillParam.Damage) > 0d || skill.GetParam(SkillParam.Stun) > 0d || skill.GetParam(SkillParam.Slow) > 0d
-                || skill.IsBuff || skill.GetParam(SkillParam.ManaGain) > 0d;
+            return Param(unit, skill, SkillParam.Damage) > 0d || Param(unit, skill, SkillParam.Stun) > 0d || Param(unit, skill, SkillParam.Slow) > 0d
+                || skill.IsBuff || Param(unit, skill, SkillParam.ManaGain) > 0d;
         }
 
         private void CastSkill(BattleUnit unit, SkillData skill, BattleUnit target)
         {
             RaiseFloatText(unit.X, unit.Y - unit.Radius * 2d, skill.Name, FloatTextType.Notice);
-            if (skill.IsBuff || skill.GetParam(SkillParam.ManaGain) > 0d)
+            if (skill.IsBuff || Param(unit, skill, SkillParam.ManaGain) > 0d)
             {
                 CastBuff(unit, skill);
             }
-            if (skill.GetParam(SkillParam.Damage) <= 0d && skill.GetParam(SkillParam.Stun) <= 0d && skill.GetParam(SkillParam.Slow) <= 0d)
+            if (Param(unit, skill, SkillParam.Damage) <= 0d && Param(unit, skill, SkillParam.Stun) <= 0d && Param(unit, skill, SkillParam.Slow) <= 0d)
             {
                 return;
             }
 
-            var hitCount = skill.HasParam(SkillParam.Interval) ? Math.Max(1, (int)skill.GetParam(SkillParam.Count, 1d)) : 1;
-            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage) * skill.GetParam(SkillParam.Damage) / 100d * hitCount;
-            var stun = skill.GetParam(SkillParam.Stun);
-            var slow = skill.GetParam(SkillParam.Slow);
-            var slowSeconds = skill.GetParam(SkillParam.Duration, 2d);
+            var hitCount = skill.HasParam(SkillParam.Interval) ? Math.Max(1, (int)Param(unit, skill, SkillParam.Count, 1d)) : 1;
+            var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage) * Param(unit, skill, SkillParam.Damage) / 100d * hitCount;
+            var stun = Param(unit, skill, SkillParam.Stun);
+            var slow = Param(unit, skill, SkillParam.Slow);
+            var slowSeconds = Param(unit, skill, SkillParam.Duration, 2d);
 
             _workList.Clear();
             for(int i = 0; i < _unitList.Count; ++i)
@@ -154,10 +296,10 @@ namespace Game.Battle
 
         private void CastBuff(BattleUnit unit, SkillData skill)
         {
-            var seconds = skill.GetParam(SkillParam.Duration, 3d);
-            var damageBonus = skill.GetParam(SkillParam.AttackBonus) + (skill.HasParam(SkillParam.AttackBonus) ? 0d : skill.GetParam(SkillParam.Percent));
-            var speedBonus = skill.GetParam(SkillParam.SpeedBonus);
-            var mana = skill.GetParam(SkillParam.ManaGain);
+            var seconds = Param(unit, skill, SkillParam.Duration, 3d);
+            var damageBonus = Param(unit, skill, SkillParam.AttackBonus) + (skill.HasParam(SkillParam.AttackBonus) ? 0d : Param(unit, skill, SkillParam.Percent));
+            var speedBonus = Param(unit, skill, SkillParam.SpeedBonus);
+            var mana = Param(unit, skill, SkillParam.ManaGain);
             var range = skill.IsAllAllies ? double.MaxValue : _heroConfig.SkillSplashRadius * 2d;
             for(int i = 0; i < _unitList.Count; ++i)
             {
