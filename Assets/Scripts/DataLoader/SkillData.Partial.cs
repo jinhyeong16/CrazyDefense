@@ -52,6 +52,17 @@ namespace Game.DataLoader
         public const int ChanceBonus = 72;
         public const int CoinRate = 73;
         public const int EnergyMax = 74;
+        public const int Lifesteal = 75;
+        public const int ChainCount = 76;
+        public const int SelfCost = 77;
+        public const int SelfCostGate = 78;
+        public const int RageRate = 79;
+        public const int RageDamage = 80;
+        public const int CastHeal = 81;
+        public const int LowestTarget = 82;
+        public const int KillTeamAttack = 83;
+        public const int LowHealthRate = 84;
+        public const int LowHealthBonus = 85;
         public const int AmpHoldBonus = 36;
         public const int AmpHoldMax = 35;
         public const int Crit = 23;

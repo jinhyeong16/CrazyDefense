@@ -145,10 +145,10 @@ TextureImporter:
       name: hero_thrower_run_0
       rect:
         serializedVersion: 2
-        x: 51
-        y: 44
-        width: 155
-        height: 167
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,10 +167,10 @@ TextureImporter:
       name: hero_thrower_run_1
       rect:
         serializedVersion: 2
-        x: 303
-        y: 47
-        width: 162
-        height: 161
+        x: 256
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

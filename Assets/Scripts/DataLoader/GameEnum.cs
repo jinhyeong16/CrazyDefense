@@ -69,7 +69,8 @@ namespace Game
         TeamSpeed,
         TeamMana,
         EnemyDefenseDown,
-        EnemySlow
+        EnemySlow,
+        LastFlame
     }
 
     public enum SkillKindType

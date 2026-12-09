@@ -37,7 +37,7 @@ namespace Game.Battle
                 var mod = modList[i];
                 if (mod.Param == type && (skill == null || mod.SkillName.Length == 0 || mod.SkillName == skill.Name))
                 {
-                    value = value * (1d + mod.Rate) + mod.Add;
+                    value = type == SkillParam.AreaRadius || type == SkillParam.ManaCost ? value + mod.Add + mod.Rate : value * (1d + mod.Rate) + mod.Add;
                 }
             }
             return value;
@@ -99,7 +99,7 @@ namespace Game.Battle
                     }
                 }
             }
-            _teamAttack += _waveTeamAttack;
+            _teamAttack += _waveTeamAttack + (_huntSeconds > 0d ? _huntAttack : 0d);
             _teamSpeed += _waveTeamSpeed;
             _enemySlow = Math.Min(0.9d, _enemySlow);
             ApplyTeamHealth();
@@ -226,7 +226,7 @@ namespace Game.Battle
                     }
                     continue;
                 }
-                if (skill.IsProc == false || _battleSeconds < unit.SkillReadyAt[i])
+                if (skill.IsProc == false || _battleSeconds < unit.SkillReadyAt[i] || IsHealthGated(unit, skill))
                 {
                     continue;
                 }
@@ -258,10 +258,15 @@ namespace Game.Battle
 
         private void CastSkill(BattleUnit unit, SkillData skill, BattleUnit target)
         {
+            if (skill.HasParam(SkillParam.LowestTarget))
+            {
+                target = FindLowestHealthEnemy() ?? target;
+            }
             RaiseFloatText(unit.X, unit.Y - unit.Radius * 2d, skill.Name, FloatTextType.Notice);
             SkillCast?.Invoke(unit);
             OnSkillCast(unit);
             OnAbilityCast(unit, skill);
+            PaySelfCost(unit, skill);
             if (skill.IsCoin)
             {
                 AddCoin((int)Param(unit, skill, SkillParam.Count), unit.X, unit.Y - unit.Radius * 2d);
@@ -278,6 +283,7 @@ namespace Game.Battle
 
             var hitCount = skill.HasParam(SkillParam.Interval) ? Math.Max(1, (int)Param(unit, skill, SkillParam.Count, 1d)) : 1;
             var damage = HeroHelper.GetBaseAttack(unit.Hero) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage + PassiveAttack(unit)) * (1d + CardBonus(unit)) * Param(unit, skill, SkillParam.Damage) / 100d * hitCount;
+            damage *= 1d + LostRate(unit) * Param(unit, skill, SkillParam.RageDamage) / 100d;
             var stun = Param(unit, skill, SkillParam.Stun);
             var slow = Param(unit, skill, SkillParam.Slow);
             var slowSeconds = Param(unit, skill, SkillParam.Duration, 2d);
@@ -295,12 +301,14 @@ namespace Game.Battle
                     continue;
                 }
                 if (enemy == target
-                    || (skill.IsAllEnemy && IsOnField(enemy))
+                    || skill.IsAllEnemy
                     || ((skill.IsArea || Param(unit, skill, SkillParam.ForceArea) > 0d) && Distance(enemy.X, enemy.Y, target.X, target.Y) < radius))
                 {
                     _workList.Add(enemy);
                 }
             }
+            ChainTargets(unit, skill, target);
+            var killBuff = Param(unit, skill, SkillParam.KillTeamAttack);
 
             for(int i = 0; i < _workList.Count; ++i)
             {
@@ -323,17 +331,138 @@ namespace Game.Battle
                 if (damage > 0d)
                 {
                     var hit = damage;
+                    if (enemy.Health / enemy.MaxHealth * 100d <= Param(unit, skill, SkillParam.LowHealthRate))
+                    {
+                        hit *= 1d + Param(unit, skill, SkillParam.LowHealthBonus) / 100d;
+                    }
                     if (flame != null)
                     {
                         hit += FlameExtra(unit, flame, enemy);
                     }
                     Damage(enemy, hit);
+                    if (killBuff > 0d && enemy.IsDead)
+                    {
+                        _huntAttack = killBuff / 100d;
+                        _huntSeconds = Param(unit, skill, SkillParam.Duration, 5d);
+                    }
                     if (burn != null && enemy.IsDead == false)
                     {
                         enemy.BurnSeconds = burn.EffectSub;
                         enemy.BurnDamage = damage * burn.EffectValue / 100d;
                     }
                 }
+            }
+        }
+
+        private bool IsHealthGated(BattleUnit unit, SkillData skill)
+        {
+            return skill.HasParam(SkillParam.SelfCostGate) && unit.Health / unit.MaxHealth * 100d <= Param(unit, skill, SkillParam.SelfCostGate);
+        }
+
+        private void PaySelfCost(BattleUnit unit, SkillData skill)
+        {
+            if (skill.HasParam(SkillParam.SelfCost))
+            {
+                unit.Health = Math.Max(1d, unit.Health - unit.MaxHealth * Param(unit, skill, SkillParam.SelfCost) / 100d);
+            }
+            if (skill.HasParam(SkillParam.CastHeal))
+            {
+                HealLowest(unit, 1, Param(unit, skill, SkillParam.CastHeal) / 100d, false);
+            }
+        }
+
+        private BattleUnit FindLowestHealthEnemy()
+        {
+            BattleUnit best = null;
+            var bestRate = double.MaxValue;
+            for(int i = 0; i < _enemyList.Count; ++i)
+            {
+                var enemy = _enemyList[i];
+                if (enemy.IsDead || enemy.IsHidden)
+                {
+                    continue;
+                }
+                var rate = enemy.Health / enemy.MaxHealth;
+                if (rate < bestRate)
+                {
+                    best = enemy;
+                    bestRate = rate;
+                }
+            }
+            return best;
+        }
+
+        private void ChainTargets(BattleUnit unit, SkillData skill, BattleUnit target)
+        {
+            var count = (int)Param(unit, skill, SkillParam.ChainCount);
+            var last = target;
+            while (_workList.Count < count)
+            {
+                BattleUnit best = null;
+                var bestDistance = (double)_heroConfig.SkillSplashRadius;
+                for(int i = 0; i < _enemyList.Count; ++i)
+                {
+                    var enemy = _enemyList[i];
+                    if (enemy.IsDead || enemy.IsHidden || _workList.Contains(enemy))
+                    {
+                        continue;
+                    }
+                    var distance = Distance(last.X, last.Y, enemy.X, enemy.Y);
+                    if (distance < bestDistance)
+                    {
+                        best = enemy;
+                        bestDistance = distance;
+                    }
+                }
+                if (best == null)
+                {
+                    return;
+                }
+                _workList.Add(best);
+                last = best;
+            }
+        }
+
+        private double LostRate(BattleUnit unit)
+        {
+            return Math.Max(0d, Math.Min(1d, 1d - unit.Health / unit.MaxHealth));
+        }
+
+        private void Lifesteal(BattleUnit unit, double dealt)
+        {
+            if (unit.SkillList == null || dealt <= 0d)
+            {
+                return;
+            }
+            for(int i = 0; i < unit.SkillList.Count; ++i)
+            {
+                var skill = unit.SkillList[i];
+                if (skill.HasParam(SkillParam.Lifesteal))
+                {
+                    unit.Health = Math.Min(unit.MaxHealth, unit.Health + dealt * Param(unit, skill, SkillParam.Lifesteal) / 100d);
+                }
+            }
+        }
+
+        private bool TryLastFlame(BattleUnit unit)
+        {
+            var skill = FindEffectSkill(unit, SkillEffectType.LastFlame);
+            if (skill == null || unit.FlameUsed)
+            {
+                return false;
+            }
+            unit.FlameUsed = true;
+            unit.Health = 1d;
+            unit.FlameSeconds = Param(unit, skill, SkillParam.Duration, 6d);
+            RaiseFloatText(unit.X, unit.Y - unit.Radius * 2d, skill.Name, FloatTextType.Notice);
+            return true;
+        }
+
+        private void UpdateHunt(double dt)
+        {
+            if (_huntSeconds > 0d)
+            {
+                _huntSeconds -= dt;
             }
         }
 

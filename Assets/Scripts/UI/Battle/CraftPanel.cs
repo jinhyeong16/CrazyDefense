@@ -124,21 +124,23 @@ namespace Game.UI
             var isReady = entry.IsReady && canAct;
             _summonButton.interactable = isReady;
 
-            for(int i = 0; i < _materialTileArray.Length; ++i)
+            var tileIndex = 0;
+            for(int i = 0; i < entry.MaterialList.Count; ++i)
             {
-                var tile = _materialTileArray[i];
-                tile.gameObject.SetActive(i < entry.MaterialList.Count);
-                if (i >= entry.MaterialList.Count)
-                {
-                    continue;
-                }
                 var material = entry.MaterialList[i];
-                var isOwned = material.HaveCount >= material.NeedCount;
-                tile.SetHero(material.Hero);
-                tile.SetName(material.NeedCount > 1
-                    ? Localization.GetString(LocalKey.Battle_Count, material.HaveCount, material.NeedCount)
-                    : Localization.GetString(isOwned ? LocalKey.Battle_Owned : LocalKey.Battle_NotOwned));
-                tile.SetState(isOwned, false, isOwned == false);
+                for(int n = 0; n < material.NeedCount && tileIndex < _materialTileArray.Length; ++n)
+                {
+                    var tile = _materialTileArray[tileIndex++];
+                    var isOwned = n < material.HaveCount;
+                    tile.gameObject.SetActive(true);
+                    tile.SetHero(material.Hero);
+                    tile.SetName(Localization.GetString(isOwned ? LocalKey.Battle_Owned : LocalKey.Battle_NotOwned));
+                    tile.SetState(isOwned, false, isOwned == false);
+                }
+            }
+            for(; tileIndex < _materialTileArray.Length; ++tileIndex)
+            {
+                _materialTileArray[tileIndex].gameObject.SetActive(false);
             }
         }
 

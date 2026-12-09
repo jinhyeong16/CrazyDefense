@@ -13,6 +13,7 @@
         "LuckBaseCost": 6,
         "LuckCostGrowth": 0.3,
         "ReachMissRate": 0.3,
+        "HealerWeightRate": 1.5,
         "FilePath": "Roulette/RouletteConfigData",
         "FolderPath": "Roulette"
     }

@@ -17,6 +17,7 @@ namespace Game.UI
             }
             _window = GetWindow(LobbyWindow.Key);
             PrefabLoader.Prewarm<IconTile>(IconTile.Auto.Path, GameRoot.Instance.GameConfigDataContainer.Data.PoolUiCount);
+            PrefabLoader.Prewarm<HeroAbilityRow>(HeroAbilityRow.Auto.Path, GameRoot.Instance.GameConfigDataContainer.Data.PoolUiCount);
             _window.StartClicked += HandleStartClicked;
             _window.HeroClicked += HandleHeroClicked;
             _window.ResetClicked += HandleResetClicked;

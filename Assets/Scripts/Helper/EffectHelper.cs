@@ -17,9 +17,6 @@ namespace Game.UI
         public const string WorldMerge = "World/Effect/fx_merge";
         public const string WorldSkillBurst = "World/Effect/fx_skill_burst";
         public const string WorldSkillAura = "World/Effect/fx_skill_aura";
-        public const string WorldCoreGlow = "World/Effect/fx_core_glow";
-        public const string WorldCoreBreak = "World/Effect/fx_core_break";
-        public const string WorldCoreBreakEnd = "World/Effect/fx_core_break_end";
         public const string UISlotWin = "UI/Effect/fx_slot_win";
         public const string UISummon = "UI/Effect/fx_summon";
         public const string UITrail = "UI/Effect/fx_trail";

@@ -31,6 +31,10 @@ namespace Game.Battle
                     var step = Math.Max(1d, Param(unit, skill, SkillParam.KillStep));
                     bonus += Math.Min(Param(unit, skill, SkillParam.KillMax), Math.Floor(unit.Kills / step)) * Param(unit, skill, SkillParam.KillBonus) / 100d;
                 }
+                if (skill.HasParam(SkillParam.RageRate))
+                {
+                    bonus += LostRate(unit) * Param(unit, skill, SkillParam.RageRate) / 100d;
+                }
                 if (skill.HasParam(SkillParam.StarChance))
                 {
                     bonus += unit.Stars * Param(unit, skill, SkillParam.StarBonus) / 100d;
@@ -173,6 +177,7 @@ namespace Game.Battle
                     continue;
                 }
                 unit.Kills = 0;
+                unit.FlameUsed = false;
                 unit.WaveAttack = 0d;
                 unit.WaveSpeed = 0d;
                 unit.IsResting = false;

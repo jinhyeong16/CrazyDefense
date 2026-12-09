@@ -309,10 +309,10 @@
     },
     {
         "Id": 15,
-        "Name": "태권G",
+        "Name": "블러드백작",
         "GradeType": "Epic",
         "AttackType": "Melee",
-        "RaceType": "Robot",
+        "RaceType": "Demon",
         "Attack": 750,
         "AttackSpeed": 2,
         "Range": 48,
@@ -322,7 +322,7 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": null,
-        "IconPath": "Hero/hero_taekwon_g",
+        "IconPath": "Hero/hero_blood_count",
         "AttackStyleType": "Punch",
         "Mana": null,
         "UpAttack": 37.5,
@@ -592,8 +592,9 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": [
             18,
-            11,
-            3
+            18,
+            18,
+            16
         ],
         "IconPath": "Hero/hero_lifter",
         "AttackStyleType": "Punch",
@@ -775,8 +776,8 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": [
             18,
-            14,
-            4,
+            18,
+            3,
             4
         ],
         "IconPath": "Hero/hero_cleanup_hitter",
@@ -827,10 +828,10 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": [
+            16,
+            16,
             17,
-            13,
-            10,
-            5
+            10
         ],
         "IconPath": "Hero/hero_one_shot",
         "AttackStyleType": "Bullet",
@@ -1038,10 +1039,10 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": [
-            16,
+            52,
             14,
-            6,
-            3
+            14,
+            7
         ],
         "IconPath": "Hero/hero_i_am_tree",
         "AttackStyleType": "Leaf",
@@ -1145,9 +1146,9 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": [
             16,
-            18,
-            12,
-            5
+            16,
+            19,
+            4
         ],
         "IconPath": "Hero/hero_gunpowder_maniac",
         "AttackStyleType": "Bomb",
@@ -1171,10 +1172,10 @@
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": [
-            18,
-            14,
-            10,
-            1
+            52,
+            17,
+            16,
+            2
         ],
         "IconPath": "Hero/hero_sage_owl",
         "AttackStyleType": "Magic",
@@ -1185,25 +1186,26 @@
     },
     {
         "Id": 49,
-        "Name": "광케이블",
+        "Name": "광전사",
         "GradeType": "Mythic",
-        "AttackType": "Ranged",
+        "AttackType": "Melee",
         "RaceType": "Robot",
         "Attack": 13860,
         "AttackSpeed": 1.5,
-        "Range": 170,
-        "MoveSpeed": 55,
+        "Range": 48,
+        "MoveSpeed": 62,
         "RouletteWeight": null,
         "HealTargetCount": null,
         "HealRate": null,
         "IsHealAround": null,
         "MaterialHeroIdArray": [
             19,
-            8,
-            10
+            18,
+            15,
+            3
         ],
         "IconPath": "Hero/hero_optical_cable",
-        "AttackStyleType": "Laser",
+        "AttackStyleType": "Slash",
         "Mana": null,
         "UpAttack": 693,
         "FilePath": "Hero/HeroData",
@@ -1225,8 +1227,8 @@
         "IsHealAround": null,
         "MaterialHeroIdArray": [
             17,
-            11,
-            8,
+            18,
+            16,
             8
         ],
         "IconPath": "Hero/hero_jobless_hero",
@@ -1251,9 +1253,9 @@
         "HealRate": 0.01,
         "IsHealAround": null,
         "MaterialHeroIdArray": [
-            16,
-            10,
-            9,
+            52,
+            52,
+            52,
             2
         ],
         "IconPath": "Hero/hero_world_tree",

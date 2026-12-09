@@ -50,6 +50,8 @@ namespace Game.UI
                 _window.SellClicked += HandleSellClicked;
                 _window.MergeClicked += HandleMergeClicked;
                 _window.SettingClicked += HandleSettingClicked;
+                _window.StartClicked += HandleStartClicked;
+                _window.ShopClicked += HandleShopClicked;
                 _window.WorldShakeRequested += HandleWorldShakeRequested;
             }
             _toastWindow = GetWindow(ToastWindow.Key);
@@ -62,20 +64,25 @@ namespace Game.UI
             _world = PrefabLoader.Get<BattleWorld>(BattleWorld.Path);
             _world.CachedTransform.SetParent(_objectRoot, false);
             _world.gameObject.SetActive(true);
-            _manager.StartBattle(stageId, _world.Bind(_window.FieldArea));
+            _manager.StartBattle(stageId);
+            _world.Bind(_window.FieldArea);
             _world.Begin();
 
             _manager.BannerRaised += _window.ShowBanner;
+            _manager.WaveCleared += HandleWaveCleared;
+            _manager.CoinDropped += HandleCoinDropped;
             _manager.RewardOffered += HandleRewardOffered;
             _manager.Ended += HandleEnded;
             _manager.HeroSummoned += HandleHeroSummoned;
+            _manager.PlaceOutBegan += HandlePlaceOutBegan;
+            _manager.PlaceHeroAppeared += HandlePlaceHeroAppeared;
             _manager.HeroMerged += HandleHeroMerged;
             ClearSelection();
         }
 
         public void PlayIntro()
         {
-            _window.PlayIntro();
+            GetWindow(StoryCutPopup.Key).OpenStart(_window.PlayIntro);
         }
 
         void IUpdate.OnUpdate(float deltaTime)
@@ -119,15 +126,47 @@ namespace Game.UI
             RegisterWindow(BattleWindow.Key, WindowType.Normal);
             RegisterWindow(ToastWindow.Key, WindowType.Toast);
             RegisterWindow(RewardPopup.Key, WindowType.Popup);
+            RegisterWindow(StoryCutPopup.Key, WindowType.Popup);
+            RegisterWindow(ShopPopup.Key, WindowType.Popup);
             RegisterWindow(MessagePopup.Key, WindowType.Popup);
             RegisterWindow(LoadingWindow.Key, WindowType.GlobalPopup);
         }
 
-        private void PlayCoreBreak()
+        private void HandleCoinDropped(BattleUnit unit, int amount)
         {
-            Time.timeScale = Config.CoreBreakSlowScale;
-            Tween.Delay(Config.CoreBreakSlowSeconds, () => Time.timeScale = 1f).SetLink(this);
-            _world.PlayCoreBreak(_window.PlayScreenFlash);
+            if (amount <= 0)
+            {
+                return;
+            }
+            var tier = unit.Enemy.Tier;
+            var count = tier == EnemyTierType.Boss ? Config.DropBossPelletCount : 1;
+            var rate = tier == EnemyTierType.Grunt ? Config.DropSmallRate : Config.DropBigRate;
+            _window.PlayCoinDrop(_world.ToWorld(unit.X, unit.Y), amount, count, rate);
+        }
+
+        private void HandleWaveCleared(int gold)
+        {
+            _window.ShowBanner(Localization.GetString(LocalKey.Battle_WaveClear, gold), string.Empty);
+        }
+
+        private void PlayDefeat()
+        {
+            Time.timeScale = Config.DefeatSlowScale;
+            Tween.Delay(Config.DefeatSlowSeconds, () => Time.timeScale = 1f).SetLink(this);
+            _world.PlayDefeat(_window.PlayScreenFlash);
+        }
+
+        private void HandleShopClicked()
+        {
+            GetWindow(ShopPopup.Key).Open(_toastWindow);
+        }
+
+        private void HandleStartClicked()
+        {
+            if (_manager.StartWave())
+            {
+                ClearSelection();
+            }
         }
 
         private void ClearSelection()
@@ -148,9 +187,13 @@ namespace Game.UI
             Time.timeScale = 1f;
             Tween.Kill(this);
             _manager.BannerRaised -= _window.ShowBanner;
+            _manager.WaveCleared -= HandleWaveCleared;
+            _manager.CoinDropped -= HandleCoinDropped;
             _manager.RewardOffered -= HandleRewardOffered;
             _manager.Ended -= HandleEnded;
             _manager.HeroSummoned -= HandleHeroSummoned;
+            _manager.PlaceOutBegan -= HandlePlaceOutBegan;
+            _manager.PlaceHeroAppeared -= HandlePlaceHeroAppeared;
             _manager.HeroMerged -= HandleHeroMerged;
             _manager.StopBattle();
             _world.End();
@@ -248,6 +291,18 @@ namespace Game.UI
             }
         }
 
+        private void HandlePlaceOutBegan()
+        {
+            var data = GameRoot.Instance.BattleConfigDataContainer.Data;
+            _world.BeginPlaceIn(data.PlaceFirstDelay, data.PlaceGridSeconds);
+        }
+
+        private void HandlePlaceHeroAppeared(BattleUnit unit)
+        {
+            _world.AppearUnit(unit);
+            _window.PlaySummonPillar(_world.ToWorld(unit.X, unit.Y));
+        }
+
         private void HandleHeroSummoned(BattleUnit unit, int benchIndex, RouletteCell cell)
         {
             _world.SetUnitHidden(unit);
@@ -283,16 +338,15 @@ namespace Game.UI
             ClearSelection();
             if (isClear == false)
             {
-                PlayCoreBreak();
+                PlayDefeat();
             }
             if (isClear)
             {
-                _world.StopCoreGlow();
-                Tween.Delay(ClearResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id, _manager.ChapterStage), _manager.RewardText, MessagePopup.RibbonClear)).SetLink(this);
+                Tween.Delay(ClearResultDelay, () => GetWindow(StoryCutPopup.Key).OpenClear(() => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id, _manager.ChapterStage), _manager.RewardText, MessagePopup.RibbonClear))).SetLink(this);
                 return;
             }
-            Tween.Delay(Config.CoreBreakResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_DefeatTitle),
-                Localization.GetString(LocalKey.Result_DefeatDescription, _manager.Stage.Id, _manager.ChapterStage, _manager.WaveIndex + 1, _manager.WaveCount), MessagePopup.RibbonDefeat)).SetLink(this);
+            Tween.Delay(Config.DefeatResultDelay, () => GetWindow(StoryCutPopup.Key).OpenDefeat(() => ShowResult(Localization.GetString(LocalKey.Result_DefeatTitle),
+                Localization.GetString(LocalKey.Result_DefeatDescription, _manager.Stage.Id, _manager.ChapterStage, _manager.WaveIndex + 1, _manager.WaveCount), MessagePopup.RibbonDefeat))).SetLink(this);
         }
 
         private void ShowResult(string title, string description, string ribbon)

@@ -14,6 +14,8 @@ namespace Game.Battle
         private double _performChance;
         private int _performCasts;
         private BattleUnit _performOwner;
+        private double _huntSeconds;
+        private double _huntAttack;
 
         private HeroAbilityData FindAbility(HeroData hero, AbilityEffectType type, int skillId = -1)
         {
@@ -266,7 +268,7 @@ namespace Game.Battle
                 unit.IsMoving = false;
                 return;
             }
-            Engage(unit, target, target.X, target.Y, target.Radius, false, true, dt);
+            Engage(unit, target, target.X, target.Y, target.Radius, true, dt);
         }
 
         private void CallFairy(BattleUnit unit, SkillData skill)
@@ -388,6 +390,22 @@ namespace Game.Battle
         private double SpeedExtra(BattleUnit unit)
         {
             var speed = _performSeconds > 0d ? _performSpeed : 0d;
+            if (unit.SkillList != null)
+            {
+                for(int i = 0; i < unit.SkillList.Count; ++i)
+                {
+                    var skill = unit.SkillList[i];
+                    if (skill.HasParam(SkillParam.RageRate))
+                    {
+                        speed += LostRate(unit) * Param(unit, skill, SkillParam.RageRate) / 100d;
+                    }
+                }
+            }
+            if (unit.FlameSeconds > 0d)
+            {
+                var flame = FindEffectSkill(unit, SkillEffectType.LastFlame);
+                speed += flame == null ? 0d : Param(unit, flame, SkillParam.SpeedBonus) / 100d;
+            }
             if (unit.ReleaseOn)
             {
                 var release = FindEffectSkill(unit, SkillEffectType.Release);

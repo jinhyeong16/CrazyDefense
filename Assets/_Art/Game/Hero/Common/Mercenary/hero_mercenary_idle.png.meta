@@ -151,12 +151,12 @@ TextureImporter:
       name: hero_mercenary_idle_0
       rect:
         serializedVersion: 2
-        x: 41
-        y: 40
-        width: 174
-        height: 175
+        x: 0
+        y: 256
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -173,12 +173,12 @@ TextureImporter:
       name: hero_mercenary_idle_1
       rect:
         serializedVersion: 2
-        x: 297
-        y: 40
-        width: 174
-        height: 172
+        x: 256
+        y: 256
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,12 +195,12 @@ TextureImporter:
       name: hero_mercenary_idle_2
       rect:
         serializedVersion: 2
-        x: 553
-        y: 40
-        width: 174
-        height: 172
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -217,12 +217,12 @@ TextureImporter:
       name: hero_mercenary_idle_3
       rect:
         serializedVersion: 2
-        x: 809
-        y: 40
-        width: 174
-        height: 172
+        x: 256
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -239,7 +239,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ef6c4e41197ae0c4a860da36e20ae42b
     internalID: 0
     vertices: []
     indices: 

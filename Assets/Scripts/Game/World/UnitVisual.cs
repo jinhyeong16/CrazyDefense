@@ -19,6 +19,8 @@ namespace Game.World
         [SerializeField] private SortingGroup _sortingGroup;
         [SerializeField] private SpriteRenderer _icon;
         [SerializeField] private SpriteRenderer _base;
+        private Color _discColor;
+        private float _appearRate = 1f;
         [SerializeField] private Transform _motionRoot;
         [SerializeField] private Color _allyHealthColor = Color.green;
         [SerializeField] private Color _enemyHealthColor = Color.red;
@@ -76,7 +78,8 @@ namespace Game.World
             var grade = unit.IsEnemy ? (unit.IsBoss ? GradeType.Epic : GradeType.Normal) : unit.Hero.GradeType;
             var discColor = HeroHelper.ParseColor(GameRoot.Instance.GradeDataContainer.Get(grade).Color);
             discColor.a = Config.UnitVisualDiscAlpha;
-            _base.color = discColor;
+            _discColor = discColor;
+            _appearRate = 1f;
             ReleaseHealthBar();
             if (unit.IsEnemy == false || unit.IsBoss)
             {
@@ -91,7 +94,7 @@ namespace Game.World
 
         private void PrepareMaterials()
         {
-            if (_normalMaterial == null)
+            if (_normalMaterial == null || _recallMaterial == null)
             {
                 _normalMaterial = _base.sharedMaterial;
                 _recallMaterial = new Material(_icon.sharedMaterial);
@@ -138,6 +141,7 @@ namespace Game.World
             CachedTransform.localPosition = BattleWorld.ToPlane(_unit.X, _unit.Y);
             _sortingGroup.sortingOrder = (int)_unit.Y;
             _base.enabled = _unit.IsEnemy == false;
+            _base.color = new Color(_discColor.r, _discColor.g, _discColor.b, _discColor.a * _appearRate);
 
             if (_unit.FacingX != 0d)
             {
@@ -156,12 +160,12 @@ namespace Game.World
             var step = _unit.IsMoving && isAnimated == false ? Mathf.Sin(_elapsed * Config.UnitVisualBobSpeed) : 0f;
             var bob = Mathf.Abs(step) * Config.UnitVisualBobHeight;
             var hit = _hitRemain / Config.UnitVisualHitSeconds;
-            _motionRoot.localPosition = new Vector3(lunge + hit * Config.UnitVisualHitPush * (_unit.IsEnemy ? 1f : -1f), bob + _recallRate * Config.CoreBreakRecallRise, 0f);
+            _motionRoot.localPosition = new Vector3(lunge + hit * Config.UnitVisualHitPush * (_unit.IsEnemy ? 1f : -1f), bob + _recallRate * Config.DefeatRecallRise, 0f);
             _motionRoot.localRotation = Quaternion.Euler(0f, 0f, -step * Config.UnitVisualWalkTilt);
             var walkSquash = step == 0f ? 0f : (1f - Mathf.Abs(step)) * Config.UnitVisualWalkSquash;
             _motionRoot.localScale = new Vector3((1f - hit * Config.UnitVisualHitSquash + walkSquash) * (1f - _recallRate), (1f + hit * Config.UnitVisualHitSquash - walkSquash) * (1f + _recallRate * 1.5f), 1f);
             var shade = 1f - hit * Config.UnitVisualHitDarken;
-            _icon.color = new Color(shade, shade, shade, _unit.IsHidden ? Config.UnitVisualHiddenAlpha : 1f - hit * Config.UnitVisualHitAlphaDrop);
+            _icon.color = new Color(shade, shade, shade, (_unit.IsHidden ? Config.UnitVisualHiddenAlpha : 1f - hit * Config.UnitVisualHitAlphaDrop) * _appearRate);
             var material = _recallRate > 0f ? _recallMaterial : _normalMaterial;
             if (_iconMaterial != material)
             {
@@ -171,7 +175,7 @@ namespace Game.World
 
             if (_healthBar != null)
             {
-                _healthBar.Refresh(_unit.Health, _unit.MaxHealth, (_unit.Health < _unit.MaxHealth || _unit.IsBoss) && _recallRate == 0f && _unit.IsHidden == false);
+                _healthBar.Refresh(_unit.Health, _unit.MaxHealth, (_unit.Health < _unit.MaxHealth || _unit.IsBoss) && _recallRate == 0f && _unit.IsHidden == false && _appearRate >= 1f);
             }
             return isHit;
         }
@@ -191,10 +195,25 @@ namespace Game.World
             _healthBar = null;
         }
 
+        public void FadeOut(float seconds)
+        {
+            Tween.Kill(this);
+            CachedTransform.localScale = Vector3.one;
+            Tween.Value(1f, 0f, seconds, t => _appearRate = t).SetLink(this).SetScaled();
+        }
+
+        public void Appear(float seconds, float power)
+        {
+            Tween.Kill(this);
+            CachedTransform.localScale = Vector3.one;
+            _appearRate = 0f;
+            Tween.Value(0f, 1f, seconds, t => _appearRate = Mathf.Pow(t, power)).SetLink(this).SetScaled();
+        }
+
         public void Recall(float delay)
         {
             Tween.Kill(this);
-            Tween.Delay(delay, () => Tween.Value(0f, 1f, Config.CoreBreakRecallSeconds, t => _recallRate = t).SetEase(EaseType.InQuad).SetLink(this).SetScaled()
+            Tween.Delay(delay, () => Tween.Value(0f, 1f, Config.DefeatRecallSeconds, t => _recallRate = t).SetEase(EaseType.InQuad).SetLink(this).SetScaled()
                 .SetOnComplete(() => CachedTransform.localScale = Vector3.zero)).SetLink(this).SetScaled();
         }
 

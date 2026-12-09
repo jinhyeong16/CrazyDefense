@@ -18,6 +18,7 @@ namespace Game.DataLoader
         [JsonProperty("LuckBaseCost")] public int LuckBaseCost { get; private set; }
         [JsonProperty("LuckCostGrowth")] public float LuckCostGrowth { get; private set; }
         [JsonProperty("ReachMissRate")] public float ReachMissRate { get; private set; }
+        [JsonProperty("HealerWeightRate")] public float HealerWeightRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

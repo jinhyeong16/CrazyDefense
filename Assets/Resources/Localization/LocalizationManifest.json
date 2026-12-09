@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
-  "bundleVersion": "20261208-114908",
-  "createdUtc": "2026-12-08T11:49:08Z",
+  "bundleVersion": "20261209-150616",
+  "createdUtc": "2026-12-09T15:06:16Z",
   "sourceLabel": "excel:C:\\Project\\CrazyDefense\\_DataExporter\\Localization",
   "sourceLanguage": "Korean",
   "fallbackBaked": true,
@@ -13,8 +13,8 @@
       "fallbackId": null,
       "fontAddress": "Fonts & Materials/LilitaOne SDF",
       "file": "Korean.json",
-      "entryCount": 98,
-      "hash": "bc3011d73f1840ac7c877df243be3b345e2cc7e1064673cc466fc54eca8c59a6"
+      "entryCount": 95,
+      "hash": "98d7d6104e63c95221bcf541467190844b9310d283c540b73b62ff6e9ed8d8ec"
     },
     {
       "id": "English",
@@ -23,8 +23,8 @@
       "fallbackId": "Korean",
       "fontAddress": null,
       "file": "English.json",
-      "entryCount": 98,
-      "hash": "db9ed2ae8013d8fc77da854139204d4baf7891ce514f1796912b9d10f3685d43"
+      "entryCount": 95,
+      "hash": "65569867927e1a7df4f36a16b43c69b09ce2bc69227db9b1362f0d290a8c029e"
     }
   ],
   "tables": []

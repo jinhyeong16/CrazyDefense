@@ -10,6 +10,7 @@ namespace Game.DataLoader
         [JsonProperty("EliteOrderArray")] public int[] EliteOrderArray { get; private set; }
         [JsonProperty("MidBossOrder")] public int MidBossOrder { get; private set; }
         [JsonProperty("HasBoss")] public bool HasBoss { get; private set; }
+        [JsonProperty("EnemyRate")] public float EnemyRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

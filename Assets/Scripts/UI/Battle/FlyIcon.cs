@@ -23,9 +23,9 @@ namespace Game.UI
         private float _trailRate;
         private float _arc;
 
-        public void Play(Sprite sprite, Vector3 from, Vector3 to, float delay, Action onLand)
+        public void Play(Sprite sprite, Vector3 from, Vector3 to, float delay, Action onLand, float sizeRate = 1f)
         {
-            Launch(sprite, Config.FlyIconIconSize, from, to, delay, onLand);
+            Launch(sprite, Config.FlyIconIconSize * sizeRate, from, to, delay, onLand);
         }
 
         public void PlayOrb(Vector3 from, Vector3 to, float delay, Action onLand)

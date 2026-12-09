@@ -18,6 +18,12 @@ namespace Game.Battle
         Ended,
     }
 
+    public enum BattleStepType
+    {
+        Place,
+        Fight,
+    }
+
     public enum FloatTextType
     {
         EnemyDamage,
@@ -41,15 +47,6 @@ namespace Game.Battle
         public double X;
         public double Y;
         public double Radius;
-    }
-
-    public struct BattleSpawn
-    {
-        public EnemyData Enemy;
-        public double Time;
-        public int Direction;
-        public double Along;
-        public double Health;
     }
 
     public struct CraftMaterialEntry
@@ -143,6 +140,9 @@ namespace Game.Battle
         public double BurnSeconds;
         public double BurnDamage;
         public double BurnTick;
+        public double FlameSeconds;
+        public bool FlameUsed;
+        public bool IsAggro;
 
         public double CurrentMoveSpeed => MoveSpeed * (1d - Math.Max(PassiveSlow, SlowSeconds > 0d ? SlowRate : 0d));
         public bool IsEnemy => Enemy != null;
@@ -188,7 +188,6 @@ namespace Game.Battle
         public BattleUnit Target;
         public bool IsEnemy;
         public bool IsMythic;
-        public bool TargetsStone;
         public bool IsDone;
         public bool IsVisualOnly;
         public double X;

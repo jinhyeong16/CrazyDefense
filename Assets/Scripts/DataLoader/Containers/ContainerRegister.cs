@@ -22,9 +22,9 @@ namespace Game.DataLoader
             manager.Register(new StageDataContainer());
             manager.Register(new UpgradeDataContainer());
             manager.Register(new SpawnConfigDataContainer());
-            manager.Register(new SpawnKindDataContainer());
             manager.Register(new ChapterStageDataContainer());
             manager.Register(new MonsterConfigDataContainer());
+            manager.Register(new WaveFormationDataContainer());
         }
     }
 }

@@ -13,7 +13,6 @@ namespace Game.Battle
         {
             IsTestMode = true;
             IsIntro = false;
-            _spawnList.Clear();
             _summonList.Clear();
             for(int i = _unitList.Count - 1; i >= 0; --i)
             {
@@ -48,24 +47,25 @@ namespace Game.Battle
         public void CheatSpawnDummy(EnemyData enemy, int direction, double edgeRate)
         {
             var x = FieldWidth * 0.5d;
-            var y = FieldHeight * 0.5d;
+            var y = _myGridTop + _pitch * _config.GridSize * 0.5d;
+            var offset = _pitch * _config.GridSize * (0.5d - edgeRate);
             switch (direction)
             {
                 case 0:
-                    y = FieldHeight * edgeRate;
+                    y -= offset;
                     break;
                 case 1:
-                    x = FieldWidth * (1d - edgeRate);
+                    x += offset;
                     break;
                 case 2:
-                    y = FieldHeight * (1d - edgeRate);
+                    y += offset;
                     break;
                 default:
-                    x = FieldWidth * edgeRate;
+                    x -= offset;
                     break;
             }
-            CreateEnemy(enemy, x, y, CheatDummyHealth);
-            var unit = _enemyList[_enemyList.Count - 1];
+            var unit = CreateEnemy(enemy, x, y, CheatDummyHealth);
+            unit.IsAggro = true;
             unit.Attack = 0d;
             unit.MoveSpeed = 0d;
         }

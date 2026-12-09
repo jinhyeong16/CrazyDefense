@@ -10,166 +10,7 @@ namespace Game.Battle
     {
         private static int GridBucket(int x, int y)
         {
-            return ((x * 73856093) ^ (y * 19349663)) & (GridSize - 1);
-        }
-
-        private bool IsOnField(BattleUnit unit)
-        {
-            var margin = _config.EnemyVisibleMargin;
-            return unit.X >= margin && unit.X <= _config.FieldWidth - margin && unit.Y >= margin && unit.Y <= FieldHeight - margin;
-        }
-
-        private double GetKindRate(SpawnKindData kind, int waveNumber)
-        {
-            return Math.Min(kind.RateLimit, kind.RateStep * (waveNumber - kind.OpenWave + 1));
-        }
-
-        private EnemyData PickEnemy(int waveNumber, EnemyData fallback)
-        {
-            var roll = RandomUtil.Range(0d, 1d);
-            for(int i = 0; i < _openKindList.Count; ++i)
-            {
-                roll -= GetKindRate(_openKindList[i], waveNumber);
-                if (roll < 0d)
-                {
-                    return FindStageEnemy(_openKindList[i].Tier, _openKindList[i].TierOrder);
-                }
-            }
-            return fallback;
-        }
-
-        private int PickDirection()
-        {
-            if (RandomUtil.Chance(_spawn.MainDirectionRate))
-            {
-                return _mainDirection;
-            }
-            var index = RandomUtil.Index(_spawn.DirectionCount - 1);
-            return index >= _mainDirection ? index + 1 : index;
-        }
-
-        private void PlanSpawn(int waveNumber)
-        {
-            _spawnList.Clear();
-            var root = GameRoot.Instance;
-            var apprentice = FindStageEnemy(EnemyTierType.Grunt, 1);
-            var rush = _burstEnemy;
-            _openKindList.Clear();
-            var kindList = root.SpawnKindDataContainer.AllValueList;
-            for(int i = 0; i < kindList.Count; ++i)
-            {
-                var kind = kindList[i];
-                var isOpen = kind.Tier == EnemyTierType.Grunt ? kind.TierOrder <= _chapterStage.GruntCount : Array.IndexOf(_chapterStage.EliteOrderArray, kind.TierOrder) >= 0;
-                if (isOpen && waveNumber >= kind.OpenWave)
-                {
-                    _openKindList.Add(kind);
-                }
-            }
-
-            var seconds = (double)_spawn.WaveSeconds;
-            var waveRate = _spawn.BaseRate + _spawn.RateStep * (waveNumber - 1);
-            var clumpRate = Math.Min(_spawn.ClumpLimit, _spawn.ClumpBase + _spawn.ClumpStep * waveNumber);
-            var totalHealth = 0d;
-            var time = 0d;
-            while (time < seconds)
-            {
-                var progress = time / seconds;
-                var beat = progress < _spawn.BeatOneEnd ? _spawn.BeatOneRate : progress < _spawn.BeatTwoEnd ? _spawn.BeatTwoRate : _spawn.BeatThreeRate;
-                var interval = RandomUtil.Range(_spawn.IntervalMin, _spawn.IntervalMax) / (waveRate * beat);
-                var enemy = PickEnemy(waveNumber, apprentice);
-                var count = RandomUtil.Chance(clumpRate) ? _spawn.ClumpMinCount + RandomUtil.Index(_spawn.ClumpMaxCount - _spawn.ClumpMinCount + 1) : 1;
-                var direction = PickDirection();
-                var along = RandomUtil.Range(0d, 1d);
-                for(int i = 0; i < count; ++i)
-                {
-                    var health = enemy.Health * _waveHealthScale;
-                    totalHealth += health;
-                    _spawnList.Add(new BattleSpawn { Enemy = enemy, Time = time, Direction = direction, Along = along, Health = health });
-                }
-                time += interval * count;
-            }
-
-            if (waveNumber >= _spawn.BurstStartWave && rush != null)
-            {
-                var burstStart = RandomUtil.Range(_spawn.BurstWindowStart, _spawn.BurstWindowEnd) * seconds;
-                var burstCount = _spawn.BurstBaseCount + waveNumber / _spawn.BurstWaveDivisor;
-                var direction = PickDirection();
-                var along = RandomUtil.Range(0d, 1d);
-                for(int i = 0; i < burstCount; ++i)
-                {
-                    var health = rush.Health * _waveHealthScale;
-                    totalHealth += health;
-                    _spawnList.Add(new BattleSpawn { Enemy = rush, Time = burstStart + _spawn.BurstSeconds * i / burstCount, Direction = direction, Along = along, Health = health });
-                }
-            }
-
-            if (_chapterStage.MidBossOrder > 0 && waveNumber % _spawn.MidBossWaveInterval == 0)
-            {
-                _spawnList.Add(new BattleSpawn
-                {
-                    Enemy = FindStageEnemy(EnemyTierType.MidBoss, _chapterStage.MidBossOrder),
-                    Time = _spawn.MidBossTimeRate * seconds,
-                    Direction = _mainDirection,
-                    Along = 0.5d,
-                    Health = totalHealth * _spawn.MidBossHealthRate,
-                });
-            }
-
-            if (_chapterStage.HasBoss && waveNumber == WaveCount)
-            {
-                _spawnList.Add(new BattleSpawn
-                {
-                    Enemy = root.EnemyDataContainer.Get(Stage.BossEnemyId),
-                    Time = _spawn.BossTimeRate * seconds,
-                    Direction = _mainDirection,
-                    Along = 0.5d,
-                    Health = totalHealth * _spawn.BossHealthRate,
-                });
-            }
-            _spawnList.Sort((x, y) => x.Time.CompareTo(y.Time));
-            WaveEnemyTotal = _spawnList.Count;
-        }
-
-        private void UpdateSpawn()
-        {
-            while (_spawnList.Count > 0 && _spawnList[0].Time <= WaveSeconds)
-            {
-                var spawn = _spawnList[0];
-                _spawnList.RemoveAt(0);
-                SpawnEnemy(spawn);
-            }
-        }
-
-        private void SpawnEnemy(BattleSpawn spawn)
-        {
-            var enemy = spawn.Enemy;
-            if (enemy.Tier == EnemyTierType.Boss)
-            {
-                BannerRaised?.Invoke(enemy.Name, Localization.GetString(LocalKey.Battle_BossAppear));
-            }
-
-            var offset = (double)_config.EnemySpawnOffset;
-            var x = spawn.Along * _config.FieldWidth;
-            var y = spawn.Along * FieldHeight;
-            switch (spawn.Direction)
-            {
-                case 0:
-                    y = -offset;
-                    break;
-                case 1:
-                    x = _config.FieldWidth + offset;
-                    break;
-                case 2:
-                    y = FieldHeight + offset;
-                    break;
-                default:
-                    x = -offset;
-                    break;
-            }
-            x += RandomUtil.Range(-_config.EnemySpawnJitter, _config.EnemySpawnJitter);
-            y += RandomUtil.Range(-_config.EnemySpawnJitter, _config.EnemySpawnJitter);
-
-            CreateEnemy(enemy, x, y, spawn.Health);
+            return ((x * 73856093) ^ (y * 19349663)) & (HashSize - 1);
         }
 
         private const int NumberCacheLimit = 10000;
@@ -186,7 +27,7 @@ namespace Game.Battle
             return NumberCache[number] ?? (NumberCache[number] = number.ToString());
         }
 
-        private void CreateEnemy(EnemyData enemy, double x, double y, double health)
+        private BattleUnit CreateEnemy(EnemyData enemy, double x, double y, double health)
         {
             var unit = new BattleUnit
             {
@@ -207,6 +48,7 @@ namespace Game.Battle
             };
             AddUnit(unit);
             UnitSpawned?.Invoke(unit);
+            return unit;
         }
 
         private void AddUnit(BattleUnit unit)
@@ -229,7 +71,7 @@ namespace Game.Battle
             for(int i = 0; i < list.Count; ++i)
             {
                 var unit = list[i];
-                if (unit.IsDead || (findEnemy && (IsOnField(unit) == false || unit.IsHidden)))
+                if (unit.IsDead || (findEnemy && unit.IsHidden))
                 {
                     continue;
                 }
@@ -284,6 +126,16 @@ namespace Game.Battle
                         unit.AmpSeconds -= dt;
                         unit.AmpElapsed += dt;
                     }
+                    if (unit.FlameSeconds > 0d)
+                    {
+                        unit.FlameSeconds -= dt;
+                        if (unit.FlameSeconds <= 0d)
+                        {
+                            unit.Health = 0d;
+                            unit.IsDead = true;
+                            continue;
+                        }
+                    }
                     if (unit.ShieldSeconds > 0d)
                     {
                         unit.ShieldSeconds -= dt;
@@ -320,10 +172,37 @@ namespace Game.Battle
             if (unit.IsHealer)
             {
                 UpdateHealer(unit);
-                ReturnToCell(unit, dt);
+                if (IsTestMode)
+                {
+                    ReturnToCell(unit, dt);
+                    return;
+                }
+                var near = HasHurtAlly(unit) ? null : FindNearest(unit.X, unit.Y, true, _config.EnemyAggroRange);
+                if (near != null)
+                {
+                    Engage(unit, near, near.X, near.Y, near.Radius, false, dt);
+                    return;
+                }
+                FollowGroup(unit, dt);
                 return;
             }
 
+            if (IsTestMode)
+            {
+                UpdateHoldAlly(unit, dt);
+                return;
+            }
+            var target = FindNearest(unit.X, unit.Y, true, double.MaxValue);
+            if (target == null)
+            {
+                unit.IsMoving = false;
+                return;
+            }
+            Engage(unit, target, target.X, target.Y, target.Radius, true, dt);
+        }
+
+        private void UpdateHoldAlly(BattleUnit unit, double dt)
+        {
             GetHome(unit, out var homeX, out var homeY);
             if (Distance(unit.X, unit.Y, homeX, homeY) > _config.ArriveDistance)
             {
@@ -337,22 +216,79 @@ namespace Game.Battle
                 unit.IsMoving = false;
                 return;
             }
-            Engage(unit, target, target.X, target.Y, target.Radius, false, true, dt);
+            Engage(unit, target, target.X, target.Y, target.Radius, true, dt);
+        }
+
+        private bool HasHurtAlly(BattleUnit healer)
+        {
+            for(int i = 0; i < _allyList.Count; ++i)
+            {
+                var ally = _allyList[i];
+                if (ally != healer && ally.IsDead == false && ally.Health < ally.MaxHealth)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void FollowGroup(BattleUnit healer, double dt)
+        {
+            var count = 0;
+            var x = 0d;
+            var y = 0d;
+            for(int i = 0; i < _allyList.Count; ++i)
+            {
+                var ally = _allyList[i];
+                if (ally.IsDead || ally.IsTemp || ally.IsHealer)
+                {
+                    continue;
+                }
+                x += ally.X;
+                y += ally.Y;
+                ++count;
+            }
+            if (count == 0)
+            {
+                healer.IsMoving = false;
+                return;
+            }
+            x /= count;
+            y = y / count + _config.HealerFollowDistance;
+            var distance = Distance(healer.X, healer.Y, x, y);
+            if (distance <= _config.ArriveDistance)
+            {
+                healer.IsMoving = false;
+                return;
+            }
+            Face(healer, x);
+            var step = Math.Min(distance, healer.CurrentMoveSpeed * dt);
+            healer.X += (x - healer.X) / distance * step;
+            healer.Y += (y - healer.Y) / distance * step;
+            healer.IsMoving = true;
         }
 
         private void UpdateEnemy(BattleUnit unit, double dt)
         {
             var target = FindNearest(unit.X, unit.Y, false, double.MaxValue);
-            var canAttack = IsOnField(unit);
-            if (target != null)
+            if (target == null)
             {
-                Engage(unit, target, target.X, target.Y, target.Radius, false, canAttack, dt);
+                unit.IsMoving = false;
                 return;
             }
-            Engage(unit, null, StoneX, StoneY, StoneRadius, true, canAttack, dt);
+            if (unit.IsAggro == false)
+            {
+                if (FightSeconds < _config.EnemyForceAggroSeconds && Distance(unit.X, unit.Y, target.X, target.Y) > _config.EnemyAggroRange)
+                {
+                    unit.IsMoving = false;
+                    return;
+                }
+                unit.IsAggro = true;
+            }
+            Engage(unit, target, target.X, target.Y, target.Radius, true, dt);
         }
 
-        private void Engage(BattleUnit unit, BattleUnit target, double targetX, double targetY, double targetRadius, bool isStone, bool canAttack, double dt)
+        private void Engage(BattleUnit unit, BattleUnit target, double targetX, double targetY, double targetRadius, bool canAttack, double dt)
         {
             var distance = Distance(unit.X, unit.Y, targetX, targetY);
             Face(unit, targetX);
@@ -382,7 +318,7 @@ namespace Game.Battle
             UnitAttacked?.Invoke(unit);
             if (unit.IsEnemy)
             {
-                AttackByEnemy(unit, target, isStone);
+                AttackByEnemy(unit, target);
                 return;
             }
             AttackByAlly(unit, target);
@@ -479,7 +415,7 @@ namespace Game.Battle
             var style = HeroHelper.GetAttackStyle(unit.Hero);
             if (unit.Hero.AttackType == AttackType.Melee)
             {
-                Damage(target, damage, null, style);
+                Lifesteal(unit, Damage(target, damage, null, style));
                 return;
             }
 
@@ -497,11 +433,10 @@ namespace Game.Battle
                 Target = target,
                 IsEnemy = isEnemy,
                 IsMythic = isMythic,
-                TargetsStone = target == null,
                 X = x,
                 Y = y - _config.ProjectileSpawnHeight,
-                TargetX = target == null ? StoneX : target.X,
-                TargetY = target == null ? StoneY : target.Y,
+                TargetX = target.X,
+                TargetY = target.Y,
                 Damage = damage,
                 IsVisualOnly = isVisualOnly,
             };
@@ -549,12 +484,6 @@ namespace Game.Battle
             {
                 return;
             }
-            if (projectile.TargetsStone)
-            {
-                DamageStone(projectile.Damage);
-                return;
-            }
-
             var splashRadius = projectile.IsMythic ? projectile.Data.MythicSplashRadius : projectile.Data.SplashRadius;
             if (projectile.IsEnemy || splashRadius <= 0d)
             {
@@ -573,18 +502,25 @@ namespace Game.Battle
             }
         }
 
-        private void Damage(BattleUnit target, double damage, ProjectileData projectile = null, AttackStyleData style = null)
+        private double Damage(BattleUnit target, double damage, ProjectileData projectile = null, AttackStyleData style = null)
         {
             if (target.IsDead || target.IsHidden)
             {
-                return;
+                return 0d;
+            }
+            if (target.FlameSeconds > 0d)
+            {
+                target.HitFlashSeconds = 1d;
+                return 0d;
             }
 
             if (target.IsEnemy)
             {
+                target.IsAggro = true;
                 damage *= Math.Max(_config.MinimumDamageRate, 1d - target.Enemy.Defense + _enemyDefenseDown + (target.DefenseDownSeconds > 0d ? target.DefenseDownRate : 0d));
             }
             damage = target.IsEnemy ? Math.Max(1d, Math.Round(damage)) : Math.Max(0.1d, damage);
+            var dealt = damage;
             if (target.Shield > 0d)
             {
                 var absorbed = Math.Min(target.Shield, damage);
@@ -593,7 +529,7 @@ namespace Game.Battle
                 if (damage <= 0d)
                 {
                     target.HitFlashSeconds = 1d;
-                    return;
+                    return dealt;
                 }
             }
             target.Health -= damage;
@@ -603,16 +539,21 @@ namespace Game.Battle
             RaiseFloatText(target.X, target.Y - target.Radius, GetNumberText(damage), target.IsEnemy ? FloatTextType.EnemyDamage : FloatTextType.AllyDamage);
             if (target.Health >= 1d)
             {
-                return;
+                return dealt;
             }
 
+            if (target.IsEnemy == false && TryLastFlame(target))
+            {
+                return dealt;
+            }
             target.Health = 0d;
             target.IsDead = true;
             if (target.IsEnemy == false)
             {
-                return;
+                return dealt;
             }
             KillEnemy(target, 1d);
+            return dealt;
         }
 
         private void KillEnemy(BattleUnit target, double coinRate)
@@ -620,27 +561,13 @@ namespace Game.Battle
             target.Health = 0d;
             target.IsDead = true;
             OnEnemyKilled();
-            AddCoin((int)Math.Round(target.Coin * (1d + _waveCoinRate) * coinRate), target.X, target.Y - target.Radius * 2d);
+            var gold = (int)Math.Round(target.Coin * (1d + _waveCoinRate) * coinRate);
+            Coin += gold;
+            CoinDropped?.Invoke(target, gold);
+            Touch();
             if (target.IsBoss)
             {
                 BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_BossDefeated), null);
-            }
-        }
-
-        private void DamageStone(double damage)
-        {
-            if (damage <= 0d)
-            {
-                return;
-            }
-
-            damage = Math.Max(1d, Math.Round(damage));
-            StoneHealth = Math.Max(0d, StoneHealth - damage);
-            RaiseFloatText(StoneX, StoneY - StoneRadius * 2d, Localization.GetString(LocalKey.Battle_Damage, damage), FloatTextType.AllyDamage);
-            StoneDamaged?.Invoke();
-            if (StoneHealth <= 0d)
-            {
-                LoseBattle();
             }
         }
 

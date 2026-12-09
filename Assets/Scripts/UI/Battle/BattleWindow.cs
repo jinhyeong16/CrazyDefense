@@ -35,12 +35,17 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _luckText;
         [SerializeField] private Image _enemyIcon;
         [SerializeField] private TextMeshProUGUI _enemyText;
-        [SerializeField] private SlicedFilledImage _coreFill;
-        [SerializeField] private TextMeshProUGUI _coreText;
         [SerializeField] private Image _screenFlash;
         [SerializeField] private Button _coinButton;
+        [SerializeField] private Button _startButton;
         [SerializeField] private Button _luckButton;
         [SerializeField] private Button _countButton;
+        [SerializeField] private Button _shopButton;
+        [SerializeField] private Button _previewButton;
+        [SerializeField] private Image _previewIcon;
+        [SerializeField] private Sprite _previewSprite;
+        [SerializeField] private Sprite _previewBackSprite;
+        [SerializeField] private GameObject[] _previewHideArray;
         [SerializeField] private TextMeshProUGUI _countText;
         [SerializeField] private RectTransform _tooltip;
         [SerializeField] private TextMeshProUGUI _tooltipText;
@@ -78,7 +83,7 @@ namespace Game.UI
         private int _costKey = -1;
         private int _countKey = -1;
         private int _enemyKey = -1;
-        private int _coreKey = -1;
+        private int _previewKey = -1;
         private readonly Dictionary<TextMeshProUGUI, (Vector2 Position, Color Color)> _denyBaseDict = new Dictionary<TextMeshProUGUI, (Vector2, Color)>();
         private bool _isSpinLabelStop;
         private RectTransform _tooltipTarget;
@@ -90,6 +95,8 @@ namespace Game.UI
         public event Action SellClicked;
         public event Action MergeClicked;
         public event Action SettingClicked;
+        public event Action StartClicked;
+        public event Action ShopClicked;
         public event Action<float> WorldShakeRequested;
 
         public RectTransform FieldArea => _fieldArea;
@@ -113,8 +120,8 @@ namespace Game.UI
         {
             _screenFlash.gameObject.SetActive(true);
             SetScreenFlash(0f);
-            Tween.Delay(Config.CoreBreakFlashDelay, () => Tween.Value(0f, 1f, Config.CoreBreakFlashFadeIn, SetScreenFlash).SetEase(EaseType.OutQuad).SetLink(this)
-                .SetOnComplete(() => Tween.Value(1f, 0f, Config.CoreBreakFlashFadeOut, SetScreenFlash).SetEase(EaseType.InQuad).SetLink(this)
+            Tween.Delay(Config.DefeatFlashDelay, () => Tween.Value(0f, 1f, Config.DefeatFlashFadeIn, SetScreenFlash).SetEase(EaseType.OutQuad).SetLink(this)
+                .SetOnComplete(() => Tween.Value(1f, 0f, Config.DefeatFlashFadeOut, SetScreenFlash).SetEase(EaseType.InQuad).SetLink(this)
                     .SetOnComplete(() => _screenFlash.gameObject.SetActive(false)))).SetLink(this);
         }
 
@@ -215,9 +222,14 @@ namespace Game.UI
             return fly;
         }
 
-        private void HandleOrbLanded(Vector3 worldPosition, Action onReveal)
+        public void PlaySummonPillar(Vector3 worldPosition)
         {
             EffectHelper.PlayUI(EffectHelper.UISummon, _effectRoot, worldPosition, Config.BattleWindowPillarWidth);
+        }
+
+        private void HandleOrbLanded(Vector3 worldPosition, Action onReveal)
+        {
+            PlaySummonPillar(worldPosition);
             Tween.Delay(Config.BattleWindowSummonRevealSeconds, onReveal).SetLink(this);
         }
 
@@ -226,9 +238,12 @@ namespace Game.UI
             var manager = BattleHelper.Manager;
             RefreshTexts(manager);
 
-            var isLocked = manager.IsLocked || _slotPanel.IsBusy;
+            var isLocked = manager.IsLocked || _slotPanel.IsBusy || manager.CanAct == false;
             _mythicButton.interactable = isLocked == false;
             _upgradeButton.interactable = isLocked == false;
+            _shopButton.interactable = manager.CanAct;
+            RefreshPreview(manager);
+            _startButton.interactable = manager.CanStartWave && _slotPanel.IsBusy == false;
             _spinShine.SetActive(_tabType == BattleTabType.Slot && manager.CanSpin && _slotPanel.IsBusy == false);
             _spinButton.interactable = _tabType != BattleTabType.Slot || manager.IsSpinning || _slotPanel.IsBusy || manager.CanAct;
 
@@ -272,8 +287,11 @@ namespace Game.UI
             _spinButton.onClick.AddListener(HandleSpinClicked);
             _settingButton.onClick.AddListener(HandleSettingClicked);
             _coinButton.onClick.AddListener(HandleCoinClicked);
+            _startButton.onClick.AddListener(HandleStartClicked);
             _luckButton.onClick.AddListener(HandleLuckClicked);
             _countButton.onClick.AddListener(HandleCountClicked);
+            _previewButton.onClick.AddListener(HandlePreviewClicked);
+            _shopButton.onClick.AddListener(HandleShopClicked);
             _sellButton.onClick.AddListener(HandleSellClicked);
         }
 
@@ -281,7 +299,7 @@ namespace Game.UI
         {
             _revision = -1;
             _waveKey = -1;
-            _coreKey = -1;
+            _previewKey = -1;
             _screenFlash.gameObject.SetActive(false);
             _phaseKey = -1;
             _luckKey = -1;
@@ -313,6 +331,35 @@ namespace Game.UI
             CloseTab();
         }
 
+        private void RefreshPreview(BattleManager manager)
+        {
+            var isFight = manager.IsFightStep;
+            _startButton.gameObject.SetActive(isFight == false && manager.IsPreview == false);
+            var key = (isFight ? 1 : 0) + (manager.IsPreview ? 2 : 0);
+            if (_previewKey == key)
+            {
+                return;
+            }
+            _previewKey = key;
+            _previewButton.gameObject.SetActive(isFight == false);
+            _previewIcon.sprite = manager.IsPreview ? _previewBackSprite : _previewSprite;
+            for(int i = 0; i < _previewHideArray.Length; ++i)
+            {
+                _previewHideArray[i].SetActive(manager.IsPreview == false);
+            }
+        }
+
+        private void HandleShopClicked()
+        {
+            ShopClicked?.Invoke();
+        }
+
+        private void HandlePreviewClicked()
+        {
+            var manager = BattleHelper.Manager;
+            manager.SetPreview(manager.IsPreview == false);
+        }
+
         private void RefreshTexts(BattleManager manager)
         {
             var waveKey = manager.WaveIndex;
@@ -322,7 +369,7 @@ namespace Game.UI
                 _waveText.SetText(Localization.GetString(LocalKey.Battle_Wave), manager.WaveIndex + 1, manager.WaveCount);
             }
 
-            var seconds = (int)manager.WaveSeconds;
+            var seconds = (int)Math.Ceiling(manager.IsFightStep ? Math.Max(0d, manager.FightLimit - manager.FightSeconds) : manager.FightLimit);
             if (_phaseKey != seconds)
             {
                 _phaseKey = seconds;
@@ -348,14 +395,6 @@ namespace Game.UI
             {
                 _enemyKey = enemyKey;
                 _enemyText.SetText(Localization.GetString(LocalKey.Battle_Count), manager.WaveEnemyLeft, manager.WaveEnemyTotal);
-            }
-
-            var coreKey = Mathf.CeilToInt((float)manager.StoneHealth);
-            if (_coreKey != coreKey)
-            {
-                _coreKey = coreKey;
-                _coreText.SetText("{0}", coreKey);
-                _coreFill.fillAmount = Mathf.Clamp((float)(manager.StoneHealth / manager.StoneMaxHealth), Config.BattleWindowCoreFillMinimum, 1f);
             }
 
             var isCoinChanged = _coinKey != manager.Coin;
@@ -493,11 +532,31 @@ namespace Game.UI
 
         private void ShowCoinGain()
         {
+            ShowCoinGain(1);
+        }
+
+        public void PlayCoinDrop(Vector3 from, int amount, int pelletCount, float sizeRate)
+        {
+            var z = _effectRoot.position.z;
+            for(int i = 0; i < pelletCount; ++i)
+            {
+                var spread = (Vector3)(UnityEngine.Random.insideUnitCircle * Config.DropSpread * _effectRoot.lossyScale.x);
+                var fly = PrefabLoader.Get<FlyIcon>(FlyIcon.Path);
+                fly.CachedTransform.SetParent(_effectRoot, false);
+                fly.gameObject.SetActive(true);
+                var isLast = i == pelletCount - 1;
+                fly.Play(_coinIcon.sprite, new Vector3(from.x + spread.x, from.y + spread.y, z), new Vector3(CoinIconCenter.x, CoinIconCenter.y, z),
+                    Config.DropFlyDelay + i * Config.DropFlyInterval, isLast ? () => ShowCoinGain(amount) : (Action)null, sizeRate);
+            }
+        }
+
+        private void ShowCoinGain(int amount)
+        {
             var text = PrefabLoader.Get<GainText>(GainText.Path);
             text.CachedTransform.SetParent(_effectRoot, false);
             text.gameObject.SetActive(true);
             var position = CoinIconCenter;
-            text.Play("+1", new Vector3(position.x, position.y, _effectRoot.position.z));
+            text.Play("+" + amount, new Vector3(position.x, position.y, _effectRoot.position.z));
         }
 
         private void HandleBigWinPresented(int lineCount, bool isJackpot)
@@ -675,6 +734,11 @@ namespace Game.UI
         {
             _tooltipTarget = null;
             _tooltip.gameObject.SetActive(false);
+        }
+
+        private void HandleStartClicked()
+        {
+            StartClicked?.Invoke();
         }
 
         private void HandleSellClicked()

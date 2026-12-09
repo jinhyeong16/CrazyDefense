@@ -75,12 +75,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - game_atlas
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6389eb381a67cab4486b59cea2b7520c
-    m_Address: SpawnKindData
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - game_data
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6695221abe6a8694e959e0cba71cd416
     m_Address: EnemyData
     m_ReadOnly: 0
@@ -143,6 +137,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4e6f1538b5f87644acd6f5d0690e632
     m_Address: RaceData
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - game_data
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b7c002e3236a2ed4283fd119d8e871da
+    m_Address: WaveFormationData
     m_ReadOnly: 0
     m_SerializedLabels:
     - game_data

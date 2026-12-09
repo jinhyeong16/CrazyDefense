@@ -10,7 +10,6 @@ namespace Game.DataLoader
         [JsonProperty("BenchCount")] public int BenchCount { get; private set; }
         [JsonProperty("EnemyGrowthPerWave")] public float EnemyGrowthPerWave { get; private set; }
         [JsonProperty("MythicGrowthPerWave")] public float MythicGrowthPerWave { get; private set; }
-        [JsonProperty("StageMultiplier")] public float StageMultiplier { get; private set; }
         [JsonProperty("EnemyAttackRate")] public float EnemyAttackRate { get; private set; }
         [JsonProperty("SellCoin")] public int SellCoin { get; private set; }
         [JsonProperty("MaxDeltaTime")] public float MaxDeltaTime { get; private set; }
@@ -19,12 +18,9 @@ namespace Game.DataLoader
         [JsonProperty("OverlapRate")] public float OverlapRate { get; private set; }
         [JsonProperty("RewardHeroCardCount")] public int RewardHeroCardCount { get; private set; }
         [JsonProperty("FieldWidth")] public float FieldWidth { get; private set; }
-        [JsonProperty("EnemySpawnOffset")] public float EnemySpawnOffset { get; private set; }
-        [JsonProperty("EnemySpawnJitter")] public float EnemySpawnJitter { get; private set; }
         [JsonProperty("EnemySpeedJitter")] public float EnemySpeedJitter { get; private set; }
         [JsonProperty("EnemyFirstCooldownMinimum")] public float EnemyFirstCooldownMinimum { get; private set; }
         [JsonProperty("EnemyFirstCooldownMaximum")] public float EnemyFirstCooldownMaximum { get; private set; }
-        [JsonProperty("EnemyVisibleMargin")] public float EnemyVisibleMargin { get; private set; }
         [JsonProperty("ProjectileHitDistance")] public float ProjectileHitDistance { get; private set; }
         [JsonProperty("ProjectileSpawnHeight")] public float ProjectileSpawnHeight { get; private set; }
         [JsonProperty("ArriveDistance")] public float ArriveDistance { get; private set; }
@@ -35,19 +31,31 @@ namespace Game.DataLoader
         [JsonProperty("SummonInterval")] public float SummonInterval { get; private set; }
         [JsonProperty("JackpotSummonInterval")] public float JackpotSummonInterval { get; private set; }
         [JsonProperty("ChapterStageCount")] public int ChapterStageCount { get; private set; }
-        [JsonProperty("SummonStoneHealth")] public float SummonStoneHealth { get; private set; }
         [JsonProperty("StartHeroCount")] public int StartHeroCount { get; private set; }
         [JsonProperty("FieldCellGapRate")] public float FieldCellGapRate { get; private set; }
-        [JsonProperty("FieldCellWidthDivisor")] public float FieldCellWidthDivisor { get; private set; }
-        [JsonProperty("FieldCellHeightDivisor")] public float FieldCellHeightDivisor { get; private set; }
         [JsonProperty("FieldCellCount")] public int FieldCellCount { get; private set; }
-        [JsonProperty("StoneYOffsetRate")] public float StoneYOffsetRate { get; private set; }
-        [JsonProperty("StoneRadiusRate")] public float StoneRadiusRate { get; private set; }
         [JsonProperty("RepositionSpeedRate")] public float RepositionSpeedRate { get; private set; }
         [JsonProperty("ViewWidth")] public float ViewWidth { get; private set; }
         [JsonProperty("ViewTiltRate")] public float ViewTiltRate { get; private set; }
         [JsonProperty("MaxHeroCount")] public int MaxHeroCount { get; private set; }
         [JsonProperty("MinimumDamageRate")] public float MinimumDamageRate { get; private set; }
+        [JsonProperty("GridSize")] public int GridSize { get; private set; }
+        [JsonProperty("GridPitchDivisor")] public float GridPitchDivisor { get; private set; }
+        [JsonProperty("GridGap")] public float GridGap { get; private set; }
+        [JsonProperty("EnemyAggroRange")] public float EnemyAggroRange { get; private set; }
+        [JsonProperty("HealerFollowDistance")] public float HealerFollowDistance { get; private set; }
+        [JsonProperty("WaveClearGoldBase")] public int WaveClearGoldBase { get; private set; }
+        [JsonProperty("WaveClearGoldStep")] public int WaveClearGoldStep { get; private set; }
+        [JsonProperty("ShopCardCount")] public int ShopCardCount { get; private set; }
+        [JsonProperty("ShopHealerCount")] public int ShopHealerCount { get; private set; }
+        [JsonProperty("PlaceFirstDelay")] public float PlaceFirstDelay { get; private set; }
+        [JsonProperty("PlaceHeroInterval")] public float PlaceHeroInterval { get; private set; }
+        [JsonProperty("PlaceActiveDelay")] public float PlaceActiveDelay { get; private set; }
+        [JsonProperty("PlaceGridSeconds")] public float PlaceGridSeconds { get; private set; }
+        [JsonProperty("FirstSpinMinAttackers")] public int FirstSpinMinAttackers { get; private set; }
+        [JsonProperty("WaveScaleExponent")] public float WaveScaleExponent { get; private set; }
+        [JsonProperty("EnemyForceAggroSeconds")] public float EnemyForceAggroSeconds { get; private set; }
+        [JsonProperty("FieldCellFreeAlpha")] public float FieldCellFreeAlpha { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

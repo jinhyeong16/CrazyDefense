@@ -121,10 +121,6 @@ namespace Game.Utility
                 new Layer { Tex = "ring", Flat = Tilt, Delay = 0.15f, LifeMin = 0.55f, LifeMax = 0.55f, SizeMin = 1.3f, SizeMax = 1.3f, SizeFrom = 0.3f, SizeTo = 1f, Color = gold, Alpha = 0.8f },
                 new Layer { Tex = "spark", Count = 9, LifeMin = 0.5f, LifeMax = 0.8f, SizeMin = 0.18f, SizeMax = 0.3f, Radius = 0.45f, Up = 1.4f, SizeFrom = 1f, SizeTo = 0f, Color = gold },
             });
-            Save("fx_core_glow", 1.6f, true, new[]
-            {
-                new Layer { Tex = "glow", Add = true, LifeMin = 1.6f, LifeMax = 1.6f, SizeMin = 1f, SizeMax = 1f, Color = cyan, Alpha = 0.45f, Pulse = true, Loop = true },
-            });
             BuildUi();
             BuildSummon();
             AssetDatabase.SaveAssets();

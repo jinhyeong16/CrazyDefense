@@ -29,14 +29,12 @@ namespace Game.Battle
         private SpawnConfigData _spawn;
         private MonsterConfigData _monster;
         private ChapterStageData _chapterStage;
-        private EnemyData _burstEnemy;
-        private Dictionary<(EnemyTierType, int), EnemyData> _stageEnemyDict = new Dictionary<(EnemyTierType, int), EnemyData>(16);
         private List<BattleZone> _zoneList = new List<BattleZone>(16);
         private RouletteConfigData _rouletteConfig;
         private HeroConfigData _heroConfig;
         private List<BattleUnit> _unitList = new List<BattleUnit>(64);
-        private const int GridSize = 1024;
-        private int[] _gridHead = new int[GridSize];
+        private const int HashSize = 1024;
+        private int[] _gridHead = new int[HashSize];
         private int[] _gridNext = new int[512];
         private Dictionary<int, List<AbilityMod>> _abilityModDict = new Dictionary<int, List<AbilityMod>>(32);
         private Dictionary<int, List<HeroAbilityData>> _effectAbilityDict = new Dictionary<int, List<HeroAbilityData>>(32);
@@ -44,14 +42,19 @@ namespace Game.Battle
         private List<BattleUnit> _enemyList = new List<BattleUnit>(256);
         private List<BattleUnit> _workList = new List<BattleUnit>(16);
         private List<BattleProjectile> _projectileList = new List<BattleProjectile>(32);
-        private List<BattleSpawn> _spawnList = new List<BattleSpawn>(256);
-        private List<SpawnKindData> _openKindList = new List<SpawnKindData>(8);
         private Dictionary<(int, int), int> _craftCountDict = new Dictionary<(int, int), int>(128);
-        private int[] _cellOrder;
+        private double _pitch;
+        private double _gridLeft;
+        private double _enemyGridTop;
+        private double _myGridTop;
         private List<SummonEntry> _summonList = new List<SummonEntry>(16);
         private List<FieldCell> _cellList = new List<FieldCell>(16);        private List<HeroData> _heroWorkList = new List<HeroData>(32);
         private Dictionary<int, int> _upgradeIdLevelDict = new Dictionary<int, int>(4);
         private BattleUnit[] _benchArray;
+        private double _placeElapsed;
+        private int _placeNext;
+        private List<BattleUnit> _placeQueue = new List<BattleUnit>(32);
+        private List<HeroData> _healerWorkList = new List<HeroData>(8);
         private SpinOutcome _spinOutcome = new SpinOutcome();
         private int[,] _grid = new int[RouletteEvaluator.RowCount, RouletteEvaluator.ColumnCount];
         private int _uidSeed;
@@ -62,7 +65,6 @@ namespace Game.Battle
         private double _battleSeconds;
         private double _waveHealthScale;
         private double _waveAttackScale;
-        private int _mainDirection;
         private double _teamAttack;
         private double _teamSpeed;
         private double _teamMana;
@@ -81,12 +83,16 @@ namespace Game.Battle
         public event Action<BattleUnit, BattleUnit> UnitHealed;
         public event Action<BattleProjectile> ProjectileSpawned;
         public event Action<BattleFloatText> FloatTextRaised;
+        public event Action<BattleUnit, int> CoinDropped;
         public event Action<string, string> BannerRaised;
         public event Action<BattleRewardOffer> RewardOffered;
         public event Action<bool, int> Ended;
 
         public string RewardText { get; private set; }
-        public event Action StoneDamaged;
+        public event Action<int> WaveCleared;
+        public event Action<bool> WaveStarted;
+        public event Action PlaceOutBegan;
+        public event Action<BattleUnit> PlaceHeroAppeared;
         public event Action<BattleUnit> SkillCast;
         public event Action<BattleUnit> SkillHit;
         public event Action<BattleUnit, int, RouletteCell> HeroSummoned;
@@ -105,12 +111,15 @@ namespace Game.Battle
         public int WaveIndex { get; private set; }
         public int LuckLevel { get; private set; }
         public double FieldHeight { get; private set; }
-        public double WaveSeconds { get; private set; }
-        public double StoneHealth { get; private set; }
-        public FieldCell CoreCell { get; private set; }
-        public double StoneX { get; private set; }
-        public double StoneY { get; private set; }
-        public double StoneRadius { get; private set; }
+        public BattleStepType Step { get; private set; }
+        public bool IsPreview { get; private set; }
+        public double FightSeconds { get; private set; }
+        public bool IsReturning { get; private set; }
+        public int GridSize => _config.GridSize;
+        public double GridPitch => _pitch;
+        public double EnemyGridTop => _enemyGridTop;
+        public double MyGridTop => _myGridTop;
+        public double GridLeft => _gridLeft;
 
         public IReadOnlyList<BattleUnit> UnitList => _unitList;
         public IReadOnlyList<BattleUnit> BenchList => _benchArray;
@@ -118,13 +127,13 @@ namespace Game.Battle
         public int[,] Grid => _grid;
         public int ChapterStage => (StageNumber - 1) % _config.ChapterStageCount + 1;
         public int WaveCount => Stage.WaveCount;
-        public double WaveLength => _spawn.WaveSeconds;
+        public double FightLimit => GameRoot.Instance.GameConfigDataContainer.Data.FightLimitSeconds;
         public int WaveEnemyTotal { get; private set; }
         public int WaveEnemyLeft
         {
             get
             {
-                var count = _spawnList.Count;
+                var count = 0;
                 for(int i = 0; i < _unitList.Count; ++i)
                 {
                     if (_unitList[i].IsEnemy && _unitList[i].IsDead == false)
@@ -140,7 +149,9 @@ namespace Game.Battle
         public int LuckCost => (int)Math.Round(_rouletteConfig.LuckBaseCost * (1d + LuckLevel * _rouletteConfig.LuckCostGrowth));
         public bool IsLuckMax => LuckLevel >= _rouletteConfig.LuckMaxLevel;
         public bool IsFighting => Phase == BattlePhaseType.Wave;
-        public bool CanAct => IsFighting && IsPaused == false && IsIntro == false;
+        public bool IsFightStep => IsFighting && Step == BattleStepType.Fight;
+        public bool CanAct => IsFighting && (Step == BattleStepType.Place || IsTestMode) && IsPaused == false && IsIntro == false && IsReturning == false && IsPreview == false;
+        public bool CanStartWave => CanAct && IsTestMode == false && IsSpinning == false && _summonList.Count == 0 && RewardOffer == null && CountAliveHeroes() > 0;
         public bool IsLocked => IsSpinning || IsIntro;
         public bool CanSpin => CanAct && IsSpinning == false && SpinBlock == SpinBlockType.None;
         public int HeroCount => CountField();
@@ -148,11 +159,10 @@ namespace Game.Battle
         public bool IsHeroFull => HeroCount + _summonList.Count >= _config.MaxHeroCount;
         public SpinBlockType SpinBlock => IsHeroFull ? SpinBlockType.Full : IsFreeSpin == false && Coin < SpinCost ? SpinBlockType.Coin : SpinBlockType.None;
         public double NoticeX => _config.FieldWidth / 2d;
-        public double NoticeY => FieldHeight * 0.08d;
-        public double StoneMaxHealth => _config.SummonStoneHealth;
+        public double NoticeY => _myGridTop + _pitch * 2.5d;
         public double DryRate => Math.Min(_rouletteConfig.FailCap, _dryCount * (double)_rouletteConfig.FailStep);
 
-        public void StartBattle(int stageNumber, double fieldHeight)
+        public void StartBattle(int stageNumber)
         {
             var root = GameRoot.Instance;
             _config = root.BattleConfigDataContainer.Data;
@@ -162,9 +172,8 @@ namespace Game.Battle
             _heroConfig = root.HeroConfigDataContainer.Data;
             StageNumber = stageNumber;
             Stage = root.StageDataContainer.Get((stageNumber - 1) / _config.ChapterStageCount + 1);
-            _stageMultiplier = Stage.HealthRate * Math.Pow(_config.StageMultiplier, ChapterStage - 1);
             _chapterStage = root.ChapterStageDataContainer.Get(ChapterStage);
-            BuildStageEnemies();
+            _stageMultiplier = Stage.HealthRate * _chapterStage.EnemyRate;
             _zoneList.Clear();
 
             for(int i = _unitList.Count - 1; i >= 0; --i)
@@ -177,19 +186,18 @@ namespace Game.Battle
             _effectAbilityDict.Clear();
             _performSeconds = 0d;
             _performOwner = null;
+            _huntSeconds = 0d;
             _enemyList.Clear();
             for(int i = 0; i < _projectileList.Count; ++i)
             {
                 _projectileList[i].IsDone = true;
             }
             _projectileList.Clear();
-            _spawnList.Clear();
             _summonList.Clear();
             _upgradeIdLevelDict.Clear();
             _craftCountDict.Clear();
             _benchArray = new BattleUnit[_config.BenchCount];
 
-            FieldHeight = fieldHeight;
             BuildCells();
 
             _heroWeightTotal = 0d;
@@ -208,13 +216,16 @@ namespace Game.Battle
             _dryCount = 0;
             LuckLevel = 0;
             WaveIndex = 0;
-            WaveSeconds = 0d;
+            _firstWaveStarted = false;
+            FightSeconds = 0d;
+            Step = BattleStepType.Place;
+            IsReturning = false;
+            IsPreview = false;
             _mythicMultiplier = 1d;
             _battleSeconds = 0d;
             _teamHealth = 0d;
             _appliedTeamHealth = 0d;
             _songList.Clear();
-            StoneHealth = _config.SummonStoneHealth;
             RewardOffer = null;
 
             for(int row = 0; row < RouletteEvaluator.RowCount; ++row)
@@ -226,7 +237,8 @@ namespace Game.Battle
             }
 
             Phase = BattlePhaseType.Wave;
-            BeginWave();
+            RefreshShop();
+            BeginPlace();
             for(int i = 0; i < _config.StartHeroCount; ++i)
             {
                 var grade = RandomUtil.PickWeighted(root.GradeDataContainer.AllValueList, x => x.StartRate);
@@ -427,26 +439,20 @@ namespace Game.Battle
             }
 
             double dt = deltaTime;
-            _battleSeconds += dt;
-            WaveSeconds += dt;
-            if (IsTestMode == false)
+            if (Step == BattleStepType.Place && IsTestMode == false)
             {
-                UpdateSpawn();
-            }
-            if (IsTestMode == false && WaveSeconds >= _spawn.WaveSeconds)
-            {
-                AdvanceWave();
-                if (Phase == BattlePhaseType.Ended)
-                {
-                    return;
-                }
+                UpdatePlace(dt);
+                return;
             }
 
+            _battleSeconds += dt;
+            FightSeconds += dt;
             UpdateTeamPassives();
             UpdateSummon(dt);
             UpdateUnits(dt);
             UpdateSongs(dt);
             UpdatePerform(dt);
+            UpdateHunt(dt);
             UpdateZones(dt);
             if (Phase == BattlePhaseType.Ended)
             {
@@ -455,6 +461,10 @@ namespace Game.Battle
             UpdateOverlap();
             UpdateProjectiles(dt);
             RemoveDeadUnits();
+            if (IsTestMode == false)
+            {
+                CheckFightEnd();
+            }
         }
 
         void IGameUpdate.OnFixedUpdate(float fixedDeltaTime)
@@ -509,29 +519,18 @@ namespace Game.Battle
         private void BuildCells()
         {
             _cellList.Clear();
-            var radius = Math.Min(_config.FieldWidth / _config.FieldCellWidthDivisor, FieldHeight / _config.FieldCellHeightDivisor);
-            var slotHeight = radius * Math.Sqrt(3d);
-            var centerX = _config.FieldWidth / 2d;
-            var centerY = FieldHeight / 2d;
-            CoreCell = new FieldCell { X = centerX, Y = centerY, Radius = radius };
-            StoneX = centerX;
-            StoneY = centerY + slotHeight * _config.StoneYOffsetRate;
-            StoneRadius = radius * _config.StoneRadiusRate;
-
-            var columnArray = new[]
+            var size = _config.GridSize;
+            _pitch = _config.FieldWidth / _config.GridPitchDivisor;
+            _gridLeft = (_config.FieldWidth - size * _pitch) / 2d;
+            _enemyGridTop = 0d;
+            _myGridTop = size * _pitch + _config.GridGap;
+            FieldHeight = _myGridTop + size * _pitch;
+            var radius = _pitch / 2d;
+            for(int row = 0; row < size; ++row)
             {
-                new[] { -1d, 0d, 1d },
-                new[] { -1.5d, -0.5d, 0.5d, 1.5d },
-                new[] { -2d, -1d, 1d, 2d },
-                new[] { -1.5d, -0.5d, 0.5d, 1.5d },
-                new[] { -1d, 0d, 1d },
-            };
-            for(int column = 0; column < columnArray.Length; ++column)
-            {
-                var x = centerX + (column - 2) * radius * 1.5d;
-                for(int i = 0; i < columnArray[column].Length; ++i)
+                for(int column = 0; column < size; ++column)
                 {
-                    _cellList.Add(new FieldCell { X = x, Y = centerY + columnArray[column][i] * slotHeight, Radius = radius });
+                    _cellList.Add(new FieldCell { X = _gridLeft + (column + 0.5d) * _pitch, Y = _myGridTop + (row + 0.5d) * _pitch, Radius = radius });
                 }
             }
 
@@ -539,13 +538,6 @@ namespace Game.Battle
             {
                 throw new InvalidOperationException($"BattleConfigData.FieldCellCount {_config.FieldCellCount} 와 배치한 칸 수 {_cellList.Count} 가 다르다");
             }
-
-            _cellOrder = new int[_cellList.Count];
-            for(int i = 0; i < _cellOrder.Length; ++i)
-            {
-                _cellOrder[i] = i;
-            }
-            Array.Sort(_cellOrder, (a, b) => Distance(_cellList[a].X, _cellList[a].Y, StoneX, StoneY).CompareTo(Distance(_cellList[b].X, _cellList[b].Y, StoneX, StoneY)));
         }
 
         private int RollSymbol()
@@ -563,11 +555,80 @@ namespace Game.Battle
             return RollHero().Id;
         }
 
+        private bool _firstWaveStarted;
+        private readonly List<HeroData> _attackerWorkList = new List<HeroData>();
+
+        private bool NeedAttacker()
+        {
+            if (_firstWaveStarted || _config.FirstSpinMinAttackers <= 0)
+            {
+                return false;
+            }
+            var count = 0;
+            for(int i = 0; i < _unitList.Count; ++i)
+            {
+                var unit = _unitList[i];
+                if (unit.IsEnemy == false && unit.IsDead == false && unit.IsTemp == false && unit.IsHealer == false)
+                {
+                    ++count;
+                }
+            }
+            for(int i = 0; i < _summonList.Count; ++i)
+            {
+                if (_summonList[i].Hero.HealTargetCount <= 0)
+                {
+                    ++count;
+                }
+            }
+            return count < _config.FirstSpinMinAttackers;
+        }
+
         private HeroData RollHero()
         {
             var root = GameRoot.Instance;
             var grade = RandomUtil.PickWeighted(root.GradeDataContainer.AllValueList, GetLuckRate);
-            return RandomUtil.PickWeighted(root.HeroDataContainer.GetGradeList(grade.GradeType), hero => hero.RouletteWeight);
+            var list = root.HeroDataContainer.GetGradeList(grade.GradeType);
+            if (NeedAttacker())
+            {
+                _attackerWorkList.Clear();
+                for(int i = 0; i < list.Count; ++i)
+                {
+                    if (list[i].HealTargetCount <= 0)
+                    {
+                        _attackerWorkList.Add(list[i]);
+                    }
+                }
+                if (_attackerWorkList.Count > 0)
+                {
+                    return RandomUtil.PickWeighted(_attackerWorkList, GetRollWeight);
+                }
+            }
+            return RandomUtil.PickWeighted(list, GetRollWeight);
+        }
+
+        private HeroData RollHealer()
+        {
+            if (NeedAttacker())
+            {
+                return RollHero();
+            }
+            var root = GameRoot.Instance;
+            var grade = RandomUtil.PickWeighted(root.GradeDataContainer.AllValueList, x => x.GradeType == GradeType.Mythic ? 0d : GetLuckRate(x));
+            var list = root.HeroDataContainer.GetGradeList(grade.GradeType);
+            _healerWorkList.Clear();
+            for(int i = 0; i < list.Count; ++i)
+            {
+                if (list[i].HealTargetCount > 0)
+                {
+                    _healerWorkList.Add(list[i]);
+                }
+            }
+            return _healerWorkList.Count == 0 ? RollHero() : RandomUtil.PickWeighted(_healerWorkList, GetRollWeight);
+        }
+
+        private double GetRollWeight(HeroData hero)
+        {
+            return hero.HealTargetCount > 0 ? hero.RouletteWeight * _rouletteConfig.HealerWeightRate : hero.RouletteWeight;
         }
 
         private void RollGrid()
@@ -601,38 +662,6 @@ namespace Game.Battle
             for(int i = 0; i < RouletteEvaluator.MinimumLineLength; ++i)
             {
                 _grid[forcedRow, forcedColumn + i] = forcedHero.Id;
-            }
-        }
-
-        private void BeginWave()
-        {
-            var waveNumber = WaveIndex + 1;
-            WaveSeconds = 0d;
-            _mainDirection = RandomUtil.Index(_spawn.DirectionCount);
-            var stageScale = Math.Pow(_stageMultiplier, waveNumber / (double)WaveCount);
-            _waveHealthScale = stageScale * Math.Pow(_spawn.HealthGrowth, waveNumber - 1);
-            _waveAttackScale = stageScale * (1d + (waveNumber - 1) * (double)_config.EnemyGrowthPerWave) * _config.EnemyAttackRate;
-            PlanSpawn(waveNumber);
-            RollWavePassives();
-            Touch();
-        }
-
-        private void AdvanceWave()
-        {
-            var finished = WaveIndex + 1;
-            if (finished >= WaveCount)
-            {
-                ClearStage();
-                return;
-            }
-
-            ++WaveIndex;
-            _mythicMultiplier *= _config.MythicGrowthPerWave;
-            BeginWave();
-            BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_WaveStart, WaveIndex + 1), Localization.GetString(LocalKey.Battle_EnemyIncoming));
-            if (finished % _spawn.RewardWaveInterval == 0)
-            {
-                OfferReward();
             }
         }
 

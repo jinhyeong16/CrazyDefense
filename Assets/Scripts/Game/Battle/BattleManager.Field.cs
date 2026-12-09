@@ -506,16 +506,25 @@ namespace Game.Battle
                     return i;
                 }
             }
-            var isBack = hero.AttackType != AttackType.Melee;
-            for(int i = 0; i < _cellOrder.Length; ++i)
+            var isBack = hero.AttackType != AttackType.Melee || hero.HealTargetCount > 0;
+            var size = _config.GridSize;
+            for(int i = 0; i < _cellList.Count; ++i)
             {
-                var index = _cellOrder[isBack ? i : _cellOrder.Length - 1 - i];
+                var row = isBack ? size - 1 - i / size : i / size;
+                var index = row * size + ColumnOrder(size, i % size);
                 if (FindCellUnit(index) == null)
                 {
                     return index;
                 }
             }
             return -1;
+        }
+
+        private static int ColumnOrder(int size, int rank)
+        {
+            var middle = size / 2;
+            var offset = (rank + 1) / 2;
+            return rank % 2 == 1 ? middle - offset : middle + offset;
         }
 
         private void SetCell(BattleUnit unit, int cellIndex)

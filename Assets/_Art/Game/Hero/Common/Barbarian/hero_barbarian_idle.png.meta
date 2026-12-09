@@ -151,10 +151,10 @@ TextureImporter:
       name: hero_barbarian_idle_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 297
-        width: 221
-        height: 173
+        x: 0
+        y: 256
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -173,10 +173,10 @@ TextureImporter:
       name: hero_barbarian_idle_1
       rect:
         serializedVersion: 2
-        x: 274
-        y: 299
-        width: 221
-        height: 170
+        x: 256
+        y: 256
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,10 +195,10 @@ TextureImporter:
       name: hero_barbarian_idle_2
       rect:
         serializedVersion: 2
-        x: 17
-        y: 44
-        width: 222
-        height: 168
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -217,10 +217,10 @@ TextureImporter:
       name: hero_barbarian_idle_3
       rect:
         serializedVersion: 2
-        x: 274
-        y: 43
-        width: 221
-        height: 170
+        x: 256
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

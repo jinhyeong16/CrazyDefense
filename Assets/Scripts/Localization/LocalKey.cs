@@ -83,8 +83,8 @@ namespace Game
         Reward_Miss,  // 꽝
         Result_ClearTitle,  // {0}-{1} 클리어!
         Result_DefeatTitle,  // 패배
-        Result_DefeatDescription,  // {0}-{1} · WAVE {2}/{3}
-        Result_ToLobby,  // 편성 화면으로
+        Result_DefeatDescription,  // {0}-{1} / WAVE {2}/{3}
+        Result_ToLobby,  // 로비로
         Setting_Title,  // 설정
         Setting_ToLobby,  // 로비로
         Loading_Progress,  // 로딩 중
@@ -102,12 +102,17 @@ namespace Game
         Battle_SpinFull,  // 인원 꽉참
         Battle_SpinNoCoin,  // 골드 부족
         Battle_CountTip,  // 배치한 영웅 수와 배치할 수 있는 최대 인원
+        Cut_StartLine,  // 마왕이 용병을 이끌고 길을 오르기 시작한다
+        Cut_ClearLine,  // 성문이 열리고, 공주는 마왕에게 끌려갔다
+        Cut_DefeatLine,  // 마왕은 쓰러지고, 용병들은 뿔뿔이 흩어졌다
+        Battle_Start,  // 시작
+        Battle_WaveClear,  // 웨이브 클리어 +{0} 골드
     }
 
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>
     public static partial class LocalKeys
     {
-        public const int Count = 98;
+        public const int Count = 95;
 
         /// <summary> 시트 키 이름. enum 에 없는 값이면 null </summary>
         public static string Name(LocalKey key)

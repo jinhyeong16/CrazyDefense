@@ -14,6 +14,7 @@ namespace Game.DataLoader
         [JsonProperty("LuckRateMinimum")] public double LuckRateMinimum { get; private set; }
         [JsonProperty("LuckRateMaximum")] public double LuckRateMaximum { get; private set; }
         [JsonProperty("StartRate")] public float StartRate { get; private set; }
+        [JsonProperty("ShopPrice")] public int ShopPrice { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

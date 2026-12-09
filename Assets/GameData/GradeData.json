@@ -9,6 +9,7 @@
         "LuckRateMinimum": 97.47,
         "LuckRateMaximum": 51.28,
         "StartRate": 100,
+        "ShopPrice": 3,
         "FilePath": "Hero/GradeData",
         "FolderPath": "Hero"
     },
@@ -22,6 +23,7 @@
         "LuckRateMinimum": 1.95,
         "LuckRateMaximum": 34.87,
         "StartRate": 0,
+        "ShopPrice": 8,
         "FilePath": "Hero/GradeData",
         "FolderPath": "Hero"
     },
@@ -35,6 +37,7 @@
         "LuckRateMinimum": 0.49,
         "LuckRateMaximum": 11.54,
         "StartRate": 0,
+        "ShopPrice": 25,
         "FilePath": "Hero/GradeData",
         "FolderPath": "Hero"
     },
@@ -48,6 +51,7 @@
         "LuckRateMinimum": 0.1,
         "LuckRateMaximum": 2.31,
         "StartRate": 0,
+        "ShopPrice": 80,
         "FilePath": "Hero/GradeData",
         "FolderPath": "Hero"
     },
@@ -61,6 +65,7 @@
         "LuckRateMinimum": null,
         "LuckRateMaximum": null,
         "StartRate": 0,
+        "ShopPrice": 0,
         "FilePath": "Hero/GradeData",
         "FolderPath": "Hero"
     }

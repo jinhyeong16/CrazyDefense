@@ -23,8 +23,9 @@ namespace Game.World
                 BattleHelper.ApplyAtlasShapes(new[] { _renderer });
             }
             CachedTransform.localPosition = new Vector3((float)cell.X, -(float)cell.Y, 0f);
-            CachedTransform.localRotation = Quaternion.Euler(0f, 0f, 90f);
-            CachedTransform.localScale = Vector3.one * ((float)cell.Radius * 2f * GameRoot.Instance.BattleConfigDataContainer.Data.FieldCellGapRate / _renderer.sprite.bounds.size.x);
+            CachedTransform.localRotation = Quaternion.identity;
+            CachedTransform.localScale = Vector3.one;
+            _renderer.size = Vector2.one * ((float)cell.Radius * 2f * GameRoot.Instance.BattleConfigDataContainer.Data.FieldCellGapRate);
         }
 
         public void SetColor(Color color)

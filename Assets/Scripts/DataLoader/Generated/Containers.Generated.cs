@@ -111,12 +111,6 @@ namespace Game.DataLoader
         public override string Name => "SpawnConfigData";
     }
 
-    public abstract class SpawnKindDataDictionaryContainer
-        : DictionaryContainer<int, SpawnKindData>
-    {
-        public override string Name => "SpawnKindData";
-    }
-
     public abstract class StageDataDictionaryContainer
         : DictionaryContainer<int, StageData>
     {
@@ -145,6 +139,12 @@ namespace Game.DataLoader
         : SingleContainer<int, WaveData>
     {
         public override string Name => "WaveData";
+    }
+
+    public abstract class WaveFormationDataDictionaryContainer
+        : DictionaryContainer<int, WaveFormationData>
+    {
+        public override string Name => "WaveFormationData";
     }
 
     public abstract class WaveGroupDataDictionaryContainer

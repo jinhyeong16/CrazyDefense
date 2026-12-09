@@ -7,30 +7,6 @@ namespace Game.Battle
 {
     public partial class BattleManager
     {
-        private void BuildStageEnemies()
-        {
-            _stageEnemyDict.Clear();
-            _burstEnemy = null;
-            var list = GameRoot.Instance.EnemyDataContainer.AllValueList;
-            for(int i = 0; i < list.Count; ++i)
-            {
-                if (list[i].StageId != Stage.Id)
-                {
-                    continue;
-                }
-                _stageEnemyDict[(list[i].Tier, list[i].TierOrder)] = list[i];
-                if (list[i].IsBurst)
-                {
-                    _burstEnemy = list[i];
-                }
-            }
-        }
-
-        private EnemyData FindStageEnemy(EnemyTierType tier, int order)
-        {
-            return _stageEnemyDict.TryGetValue((tier, order), out var enemy) ? enemy : null;
-        }
-
         private void MoveEnemy(BattleUnit unit, double targetX, double targetY, double distance, double dt)
         {
             var m = _monster;
@@ -124,12 +100,12 @@ namespace Game.Battle
             }
         }
 
-        private void AttackByEnemy(BattleUnit unit, BattleUnit target, bool isStone)
+        private void AttackByEnemy(BattleUnit unit, BattleUnit target)
         {
             var m = _monster;
             var damage = unit.Attack;
-            var x = target == null ? StoneX : target.X;
-            var y = target == null ? StoneY : target.Y;
+            var x = target.X;
+            var y = target.Y;
             switch (unit.Enemy.AttackPattern)
             {
                 case EnemyAttackType.Projectile:
@@ -149,28 +125,15 @@ namespace Game.Battle
                     Damage(unit, unit.MaxHealth);
                     break;
                 case EnemyAttackType.PoisonBite:
-                    HitTarget(target, isStone, damage);
-                    if (isStone == false)
-                    {
-                        target.PoisonSeconds = m.PoisonSeconds;
-                        target.PoisonTick = m.PoisonTickSeconds;
-                        target.PoisonDamage = damage * m.PoisonDamageRate;
-                    }
+                    Damage(target, damage);
+                    target.PoisonSeconds = m.PoisonSeconds;
+                    target.PoisonTick = m.PoisonTickSeconds;
+                    target.PoisonDamage = damage * m.PoisonDamageRate;
                     break;
                 default:
-                    HitTarget(target, isStone, damage);
+                    Damage(target, damage);
                     break;
             }
-        }
-
-        private void HitTarget(BattleUnit target, bool isStone, double damage)
-        {
-            if (isStone)
-            {
-                DamageStone(damage);
-                return;
-            }
-            Damage(target, damage);
         }
 
         private void Blast(double x, double y, double radius, double damage, AreaEffectType effect)
@@ -184,10 +147,6 @@ namespace Game.Battle
                     continue;
                 }
                 Damage(ally, damage);
-            }
-            if (Distance(StoneX, StoneY, x, y) <= radius + StoneRadius)
-            {
-                DamageStone(damage);
             }
         }
 
@@ -248,7 +207,7 @@ namespace Game.Battle
 
         private void UpdateEnemySummon(BattleUnit unit, double dt)
         {
-            if (unit.Enemy.SummonEnemyId <= 0 || unit.IsHidden || IsOnField(unit) == false)
+            if (unit.Enemy.SummonEnemyId <= 0 || unit.IsHidden || unit.IsAggro == false)
             {
                 return;
             }
@@ -262,7 +221,7 @@ namespace Game.Battle
             for(int i = 0; i < _spawn.SummonCount; ++i)
             {
                 var spread = (double)_monster.SummonSpread;
-                CreateEnemy(enemy, unit.X + RandomUtil.Range(-spread, spread), unit.Y + RandomUtil.Range(-spread, spread), enemy.Health * _waveHealthScale);
+                CreateEnemy(enemy, unit.X + RandomUtil.Range(-spread, spread), unit.Y + RandomUtil.Range(-spread, spread), enemy.Health * _waveHealthScale).IsAggro = true;
             }
         }
     }

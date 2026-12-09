@@ -24,7 +24,7 @@ namespace Game.Core
         public StageDataContainer StageDataContainer => GetContainer<StageDataContainer>();
         public UpgradeDataContainer UpgradeDataContainer => GetContainer<UpgradeDataContainer>();
         public SpawnConfigDataContainer SpawnConfigDataContainer => GetContainer<SpawnConfigDataContainer>();
-        public SpawnKindDataContainer SpawnKindDataContainer => GetContainer<SpawnKindDataContainer>();
+        public WaveFormationDataContainer WaveFormationDataContainer => GetContainer<WaveFormationDataContainer>();
         public ChapterStageDataContainer ChapterStageDataContainer => GetContainer<ChapterStageDataContainer>();
         public MonsterConfigDataContainer MonsterConfigDataContainer => GetContainer<MonsterConfigDataContainer>();
 

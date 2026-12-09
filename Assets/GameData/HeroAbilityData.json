@@ -2,7 +2,7 @@
     {
         "Id": 101,
         "HeroId": 1,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -18,8 +18,8 @@
     {
         "Id": 102,
         "HeroId": 1,
-        "NeedLevel": 6,
-        "Description": "노획 스킬의 코인 획득량이 +8 증가합니다",
+        "NeedLevel": 5,
+        "Description": "노획 스킬의 골드 획득량이 +8 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "두둑한 전리품",
@@ -34,7 +34,7 @@
     {
         "Id": 103,
         "HeroId": 1,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -50,7 +50,7 @@
     {
         "Id": 105,
         "HeroId": 1,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "약탈 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -82,7 +82,7 @@
     {
         "Id": 201,
         "HeroId": 2,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -98,7 +98,7 @@
     {
         "Id": 202,
         "HeroId": 2,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "치료한 아군에게 3초 동안 최대 HP의 10%만큼 보호막을 부여합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -114,7 +114,7 @@
     {
         "Id": 203,
         "HeroId": 2,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -130,7 +130,7 @@
     {
         "Id": 205,
         "HeroId": 2,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "치료 대상이 +1명 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -162,7 +162,7 @@
     {
         "Id": 301,
         "HeroId": 3,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -178,7 +178,7 @@
     {
         "Id": 302,
         "HeroId": 3,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "강타 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -194,7 +194,7 @@
     {
         "Id": 303,
         "HeroId": 3,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -210,7 +210,7 @@
     {
         "Id": 305,
         "HeroId": 3,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "치명타 피해가 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -242,7 +242,7 @@
     {
         "Id": 401,
         "HeroId": 4,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -258,7 +258,7 @@
     {
         "Id": 402,
         "HeroId": 4,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "폭발 범위가 +100% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -274,7 +274,7 @@
     {
         "Id": 403,
         "HeroId": 4,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -290,7 +290,7 @@
     {
         "Id": 405,
         "HeroId": 4,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "폭탄에 맞은 몬스터가 3초 동안 불타 초당 폭탄 피해의 20%를 입습니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -322,7 +322,7 @@
     {
         "Id": 501,
         "HeroId": 5,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -338,7 +338,7 @@
     {
         "Id": 502,
         "HeroId": 5,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "더블샷 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -354,7 +354,7 @@
     {
         "Id": 503,
         "HeroId": 5,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -370,7 +370,7 @@
     {
         "Id": 505,
         "HeroId": 5,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "더블샷 스킬의 발동 확률이 +80% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -402,7 +402,7 @@
     {
         "Id": 601,
         "HeroId": 6,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -418,7 +418,7 @@
     {
         "Id": 602,
         "HeroId": 6,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "기절 지속시간이 +20% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -434,7 +434,7 @@
     {
         "Id": 603,
         "HeroId": 6,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -450,7 +450,7 @@
     {
         "Id": 605,
         "HeroId": 6,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "방어력 감소 효과가 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -482,7 +482,7 @@
     {
         "Id": 701,
         "HeroId": 7,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -498,7 +498,7 @@
     {
         "Id": 702,
         "HeroId": 7,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "개구리노래의 지속시간이 +2초 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -514,7 +514,7 @@
     {
         "Id": 703,
         "HeroId": 7,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -530,7 +530,7 @@
     {
         "Id": 705,
         "HeroId": 7,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "치료한 아군의 중독을 없앱니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -562,7 +562,7 @@
     {
         "Id": 801,
         "HeroId": 8,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -578,7 +578,7 @@
     {
         "Id": 802,
         "HeroId": 8,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "스킬 발동 확률이 +3% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -594,7 +594,7 @@
     {
         "Id": 803,
         "HeroId": 8,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -610,12 +610,12 @@
     {
         "Id": 805,
         "HeroId": 8,
-        "NeedLevel": 12,
-        "Description": "발도의 피해량이 +50% 증가하고 체력이 낮은 몬스터에게 피해가 10% 더 늘어납니다",
+        "NeedLevel": 10,
+        "Description": "성광 발도의 피해량이 +50% 증가하고 체력이 30% 이하인 몬스터에게는 피해가 10% 더 늘어납니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "일섬",
-        "ModRaw": "발도~1:0:0.5",
+        "ModRaw": "성광 발도~1:0:0.5;성광 발도~84:30:0;성광 발도~85:10:0",
         "EffectType": null,
         "EffectSkillId": null,
         "EffectValue": null,
@@ -642,7 +642,7 @@
     {
         "Id": 901,
         "HeroId": 9,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -658,7 +658,7 @@
     {
         "Id": 902,
         "HeroId": 9,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "기절 지속시간이 +20% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -674,7 +674,7 @@
     {
         "Id": 903,
         "HeroId": 9,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -690,7 +690,7 @@
     {
         "Id": 905,
         "HeroId": 9,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "기절 지속시간이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -722,7 +722,7 @@
     {
         "Id": 1001,
         "HeroId": 10,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -738,7 +738,7 @@
     {
         "Id": 1002,
         "HeroId": 10,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "마법 화살이 범위로 적용됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -754,7 +754,7 @@
     {
         "Id": 1003,
         "HeroId": 10,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -770,7 +770,7 @@
     {
         "Id": 1005,
         "HeroId": 10,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "마법 화살의 피해량이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -802,7 +802,7 @@
     {
         "Id": 1101,
         "HeroId": 11,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -818,12 +818,12 @@
     {
         "Id": 1102,
         "HeroId": 11,
-        "NeedLevel": 6,
-        "Description": "물어뜯기 스킬이 몬스터를 3초 간 기절시킵니다",
+        "NeedLevel": 5,
+        "Description": "달빛 사냥 스킬이 몬스터를 3초 간 기절시킵니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "포효",
-        "ModRaw": "물어뜯기~5:3:0",
+        "ModRaw": "달빛 사냥~5:3:0",
         "EffectType": null,
         "EffectSkillId": null,
         "EffectValue": null,
@@ -834,7 +834,7 @@
     {
         "Id": 1103,
         "HeroId": 11,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -850,7 +850,7 @@
     {
         "Id": 1105,
         "HeroId": 11,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "할퀴기 수가 1회 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -882,7 +882,7 @@
     {
         "Id": 1201,
         "HeroId": 12,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -898,7 +898,7 @@
     {
         "Id": 1202,
         "HeroId": 12,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "버드 스트라이크 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -914,7 +914,7 @@
     {
         "Id": 1203,
         "HeroId": 12,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -930,7 +930,7 @@
     {
         "Id": 1205,
         "HeroId": 12,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "깃털을 추가로 2개 더 날립니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -962,7 +962,7 @@
     {
         "Id": 1301,
         "HeroId": 13,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -978,7 +978,7 @@
     {
         "Id": 1302,
         "HeroId": 13,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "산탄총에 맞은 몬스터의 이동속도가 3초 동안 30% 둔화됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -994,7 +994,7 @@
     {
         "Id": 1303,
         "HeroId": 13,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1010,7 +1010,7 @@
     {
         "Id": 1305,
         "HeroId": 13,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "방어력 감소 효과가 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1042,7 +1042,7 @@
     {
         "Id": 1401,
         "HeroId": 14,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1058,7 +1058,7 @@
     {
         "Id": 1402,
         "HeroId": 14,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "덩굴의 지속시간이 +2초 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1074,7 +1074,7 @@
     {
         "Id": 1403,
         "HeroId": 14,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1090,7 +1090,7 @@
     {
         "Id": 1405,
         "HeroId": 14,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "덩굴에 닿은 몬스터의 방어력이 덩굴이 지속되는 동안 10% 감소합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1122,7 +1122,7 @@
     {
         "Id": 1501,
         "HeroId": 15,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1138,12 +1138,12 @@
     {
         "Id": 1502,
         "HeroId": 15,
-        "NeedLevel": 6,
-        "Description": "기절 지속시간이 +20% 증가합니다",
+        "NeedLevel": 5,
+        "Description": "흡혈로 회복하는 양이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
-        "PassiveName": "날카로운 기절",
-        "ModRaw": "~5:0:0.2",
+        "PassiveName": "깊은 송곳니",
+        "ModRaw": "흡혈~75:0:0.5",
         "EffectType": null,
         "EffectSkillId": null,
         "EffectValue": null,
@@ -1154,7 +1154,7 @@
     {
         "Id": 1503,
         "HeroId": 15,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1170,12 +1170,12 @@
     {
         "Id": 1505,
         "HeroId": 15,
-        "NeedLevel": 12,
-        "Description": "감전 스킬의 피해 범위가 +50% 증가합니다",
+        "NeedLevel": 10,
+        "Description": "혈계 폭발의 피해 범위가 +50% 늘고 바치는 체력이 5%로 줄어듭니다",
         "AttackRate": 0,
         "SpeedRate": 0,
-        "PassiveName": "넓은 감전",
-        "ModRaw": "감전~45:0:0.5",
+        "PassiveName": "피의 대가",
+        "ModRaw": "혈계 폭발~45:0.5:0;혈계 폭발~77:-5:0",
         "EffectType": null,
         "EffectSkillId": null,
         "EffectValue": null,
@@ -1202,7 +1202,7 @@
     {
         "Id": 1601,
         "HeroId": 16,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1218,7 +1218,7 @@
     {
         "Id": 1602,
         "HeroId": 16,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "난사 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1234,7 +1234,7 @@
     {
         "Id": 1603,
         "HeroId": 16,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1250,7 +1250,7 @@
     {
         "Id": 1605,
         "HeroId": 16,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "난사의 총알이 +5발 늘고 스킬 피해량이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1282,7 +1282,7 @@
     {
         "Id": 1701,
         "HeroId": 17,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1298,7 +1298,7 @@
     {
         "Id": 1702,
         "HeroId": 17,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "폭풍 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1314,7 +1314,7 @@
     {
         "Id": 1703,
         "HeroId": 17,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1330,7 +1330,7 @@
     {
         "Id": 1705,
         "HeroId": 17,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "강풍과 폭풍에 맞은 몬스터는 방어력이 3초 동안 30% 감소합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1362,7 +1362,7 @@
     {
         "Id": 1801,
         "HeroId": 18,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1378,7 +1378,7 @@
     {
         "Id": 1802,
         "HeroId": 18,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "정권지르기 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1394,7 +1394,7 @@
     {
         "Id": 1803,
         "HeroId": 18,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1410,7 +1410,7 @@
     {
         "Id": 1805,
         "HeroId": 18,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "정권지르기 스킬이 범위로 적용됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1442,7 +1442,7 @@
     {
         "Id": 1901,
         "HeroId": 19,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1458,7 +1458,7 @@
     {
         "Id": 1902,
         "HeroId": 19,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "화염 방사 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1474,7 +1474,7 @@
     {
         "Id": 1903,
         "HeroId": 19,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1490,7 +1490,7 @@
     {
         "Id": 1905,
         "HeroId": 19,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "기절 지속시간이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1522,7 +1522,7 @@
     {
         "Id": 2001,
         "HeroId": 20,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1538,7 +1538,7 @@
     {
         "Id": 2002,
         "HeroId": 20,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "암살 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1554,7 +1554,7 @@
     {
         "Id": 2003,
         "HeroId": 20,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1586,7 +1586,7 @@
     {
         "Id": 2005,
         "HeroId": 20,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "인법 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1618,7 +1618,7 @@
     {
         "Id": 2101,
         "HeroId": 21,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1634,7 +1634,7 @@
     {
         "Id": 2102,
         "HeroId": 21,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "끈끈이 트랩 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1650,7 +1650,7 @@
     {
         "Id": 2103,
         "HeroId": 21,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1682,7 +1682,7 @@
     {
         "Id": 2105,
         "HeroId": 21,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "잡아먹기 스킬의 공격력 증가 효과가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1714,7 +1714,7 @@
     {
         "Id": 2201,
         "HeroId": 22,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1730,7 +1730,7 @@
     {
         "Id": 2202,
         "HeroId": 22,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "스킬 발동 확률이 +3% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1746,7 +1746,7 @@
     {
         "Id": 2203,
         "HeroId": 22,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1778,7 +1778,7 @@
     {
         "Id": 2205,
         "HeroId": 22,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "기절 지속시간이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1810,7 +1810,7 @@
     {
         "Id": 2301,
         "HeroId": 23,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1826,7 +1826,7 @@
     {
         "Id": 2302,
         "HeroId": 23,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "냥냥펀치 스킬의 마나 획득량이 +3 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1842,7 +1842,7 @@
     {
         "Id": 2303,
         "HeroId": 23,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1874,7 +1874,7 @@
     {
         "Id": 2305,
         "HeroId": 23,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "스킬에 마나 회복 효과가 100% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1906,7 +1906,7 @@
     {
         "Id": 2401,
         "HeroId": 24,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -1922,7 +1922,7 @@
     {
         "Id": 2402,
         "HeroId": 24,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "웨이브가 시작될 때 충전 게이지가 30 찬 채로 시작합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -1938,7 +1938,7 @@
     {
         "Id": 2403,
         "HeroId": 24,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -1970,7 +1970,7 @@
     {
         "Id": 2405,
         "HeroId": 24,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "에너지 구체의 피해량이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2002,7 +2002,7 @@
     {
         "Id": 2501,
         "HeroId": 25,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2018,7 +2018,7 @@
     {
         "Id": 2502,
         "HeroId": 25,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "알이 부화할 때 모든 아군의 공격력이 5초 동안 10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2034,7 +2034,7 @@
     {
         "Id": 2503,
         "HeroId": 25,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2066,7 +2066,7 @@
     {
         "Id": 2505,
         "HeroId": 25,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "화염 숨결 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2098,7 +2098,7 @@
     {
         "Id": 2601,
         "HeroId": 26,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2114,7 +2114,7 @@
     {
         "Id": 2602,
         "HeroId": 26,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "기폭발 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2130,7 +2130,7 @@
     {
         "Id": 2603,
         "HeroId": 26,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2162,7 +2162,7 @@
     {
         "Id": 2605,
         "HeroId": 26,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "거대한 주먹 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2194,7 +2194,7 @@
     {
         "Id": 2701,
         "HeroId": 27,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2210,7 +2210,7 @@
     {
         "Id": 2702,
         "HeroId": 27,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "눈보라 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2226,7 +2226,7 @@
     {
         "Id": 2703,
         "HeroId": 27,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2258,7 +2258,7 @@
     {
         "Id": 2705,
         "HeroId": 27,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "빙하 충돌 스킬의 빙하 수가 +10개 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2290,7 +2290,7 @@
     {
         "Id": 2801,
         "HeroId": 28,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2306,7 +2306,7 @@
     {
         "Id": 2802,
         "HeroId": 28,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "불기둥 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2322,7 +2322,7 @@
     {
         "Id": 2803,
         "HeroId": 28,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2354,7 +2354,7 @@
     {
         "Id": 2805,
         "HeroId": 28,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "체력이 50% 이하인 몬스터에게는 불꽃의 추가 피해가 2배로 들어갑니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2386,7 +2386,7 @@
     {
         "Id": 2901,
         "HeroId": 29,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2402,7 +2402,7 @@
     {
         "Id": 2902,
         "HeroId": 29,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "슈트 충전에 필요한 처치 수가 5 감소합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2418,7 +2418,7 @@
     {
         "Id": 2903,
         "HeroId": 29,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2450,7 +2450,7 @@
     {
         "Id": 2905,
         "HeroId": 29,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "슈트 충전에 필요한 처치 수가 5 더 감소하고 펄스 빔 피해량이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2482,7 +2482,7 @@
     {
         "Id": 3001,
         "HeroId": 30,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2498,7 +2498,7 @@
     {
         "Id": 3002,
         "HeroId": 30,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "마나 스킬의 필요 마나량이 20% 줄어듭니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2514,7 +2514,7 @@
     {
         "Id": 3003,
         "HeroId": 30,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2546,7 +2546,7 @@
     {
         "Id": 3005,
         "HeroId": 30,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "황금 손길이 보스에게도 통해 보스 최대 HP의 20%만큼 피해를 줍니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2578,7 +2578,7 @@
     {
         "Id": 3101,
         "HeroId": 31,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2594,7 +2594,7 @@
     {
         "Id": 3102,
         "HeroId": 31,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "공포 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2610,7 +2610,7 @@
     {
         "Id": 3103,
         "HeroId": 31,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2642,7 +2642,7 @@
     {
         "Id": 3105,
         "HeroId": 31,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "스킬 피해량이 +100% 증가하고 사령술로 소환된 임프가 2마리 나옵니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2674,7 +2674,7 @@
     {
         "Id": 3201,
         "HeroId": 32,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2690,7 +2690,7 @@
     {
         "Id": 3202,
         "HeroId": 32,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "내려 치기 스킬이 몬스터를 3초 간 기절시킵니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2706,7 +2706,7 @@
     {
         "Id": 3203,
         "HeroId": 32,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2738,7 +2738,7 @@
     {
         "Id": 3205,
         "HeroId": 32,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "저주 풀기 스킬의 확률이 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2770,7 +2770,7 @@
     {
         "Id": 3301,
         "HeroId": 33,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2786,7 +2786,7 @@
     {
         "Id": 3302,
         "HeroId": 33,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "배트 강화에 실패해도 단계가 내려가지 않습니다(웨이브마다 1회)",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2802,7 +2802,7 @@
     {
         "Id": 3303,
         "HeroId": 33,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2834,7 +2834,7 @@
     {
         "Id": 3305,
         "HeroId": 33,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "배트 강화 단계가 최대에 이르면 그 웨이브 동안 공격속도가 30% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2866,7 +2866,7 @@
     {
         "Id": 3401,
         "HeroId": 34,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2882,7 +2882,7 @@
     {
         "Id": 3402,
         "HeroId": 34,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "감염 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2898,7 +2898,7 @@
     {
         "Id": 3403,
         "HeroId": 34,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -2930,7 +2930,7 @@
     {
         "Id": 3405,
         "HeroId": 34,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "감염 스킬에 방어력 감소 효과가 +30% 적용됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2962,7 +2962,7 @@
     {
         "Id": 3501,
         "HeroId": 35,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -2978,7 +2978,7 @@
     {
         "Id": 3502,
         "HeroId": 35,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "금화살 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -2994,7 +2994,7 @@
     {
         "Id": 3503,
         "HeroId": 35,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3026,7 +3026,7 @@
     {
         "Id": 3505,
         "HeroId": 35,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "데굴 공격이 주변 몬스터에게도 닿습니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3058,7 +3058,7 @@
     {
         "Id": 3601,
         "HeroId": 36,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3074,7 +3074,7 @@
     {
         "Id": 3602,
         "HeroId": 36,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "웨이브마다 얻는 보물 버프가 2개로 늘어납니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3090,7 +3090,7 @@
     {
         "Id": 3603,
         "HeroId": 36,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3122,8 +3122,8 @@
     {
         "Id": 3605,
         "HeroId": 36,
-        "NeedLevel": 12,
-        "Description": "보물 상자에서 나오는 코인이 +100% 증가합니다",
+        "NeedLevel": 10,
+        "Description": "보물 상자에서 나오는 골드가 +100% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "보물 감정사",
@@ -3154,7 +3154,7 @@
     {
         "Id": 3701,
         "HeroId": 37,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3170,7 +3170,7 @@
     {
         "Id": 3702,
         "HeroId": 37,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "방출 모드에서 에너지를 소비할 때 30% 확률로 소비하지 않습니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3186,7 +3186,7 @@
     {
         "Id": 3703,
         "HeroId": 37,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3218,7 +3218,7 @@
     {
         "Id": 3705,
         "HeroId": 37,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "에너지 흡수 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3250,7 +3250,7 @@
     {
         "Id": 3801,
         "HeroId": 38,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3266,7 +3266,7 @@
     {
         "Id": 3802,
         "HeroId": 38,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "칼날 베기 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3282,7 +3282,7 @@
     {
         "Id": 3803,
         "HeroId": 38,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3314,7 +3314,7 @@
     {
         "Id": 3805,
         "HeroId": 38,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "동족 포식 공격력 증가 효과가 +5% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3346,7 +3346,7 @@
     {
         "Id": 3901,
         "HeroId": 39,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3362,7 +3362,7 @@
     {
         "Id": 3902,
         "HeroId": 39,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "오버클럭 성공 확률이 +15% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3378,7 +3378,7 @@
     {
         "Id": 3903,
         "HeroId": 39,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3410,7 +3410,7 @@
     {
         "Id": 3905,
         "HeroId": 39,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "리미트 해제 스킬이 해금됩니다.",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3442,7 +3442,7 @@
     {
         "Id": 4001,
         "HeroId": 40,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3458,7 +3458,7 @@
     {
         "Id": 4002,
         "HeroId": 40,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "폭풍의 눈 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3474,7 +3474,7 @@
     {
         "Id": 4003,
         "HeroId": 40,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3506,7 +3506,7 @@
     {
         "Id": 4005,
         "HeroId": 40,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "칼바람 스킬의 발동 확률이 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3538,7 +3538,7 @@
     {
         "Id": 4101,
         "HeroId": 41,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3554,7 +3554,7 @@
     {
         "Id": 4102,
         "HeroId": 41,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "완벽한 계산의 마법 미사일이 2개 늘어납니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3570,7 +3570,7 @@
     {
         "Id": 4103,
         "HeroId": 41,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3602,7 +3602,7 @@
     {
         "Id": 4105,
         "HeroId": 41,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "마력 증폭 중 몬스터를 처치할 때마다 지속시간이 1초 늘어납니다(최대 40초)",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3634,7 +3634,7 @@
     {
         "Id": 4201,
         "HeroId": 42,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3650,7 +3650,7 @@
     {
         "Id": 4202,
         "HeroId": 42,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "불꽃 생성 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3666,7 +3666,7 @@
     {
         "Id": 4203,
         "HeroId": 42,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3698,7 +3698,7 @@
     {
         "Id": 4205,
         "HeroId": 42,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "스킬 피해량이 +50% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3730,7 +3730,7 @@
     {
         "Id": 4301,
         "HeroId": 43,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3746,7 +3746,7 @@
     {
         "Id": 4302,
         "HeroId": 43,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "가시 씨앗 스킬의 발동 확률이 +5% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3762,7 +3762,7 @@
     {
         "Id": 4303,
         "HeroId": 43,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3794,7 +3794,7 @@
     {
         "Id": 4305,
         "HeroId": 43,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "특급 영양제 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3826,7 +3826,7 @@
     {
         "Id": 4401,
         "HeroId": 44,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3842,7 +3842,7 @@
     {
         "Id": 4402,
         "HeroId": 44,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "안단테의 발동 확률이 +5% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3858,7 +3858,7 @@
     {
         "Id": 4403,
         "HeroId": 44,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3890,7 +3890,7 @@
     {
         "Id": 4405,
         "HeroId": 44,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "변주 중 아군의 스킬이 10번 발동할 때마다 무료 룰렛을 1회 얻습니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3922,7 +3922,7 @@
     {
         "Id": 4501,
         "HeroId": 45,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -3938,7 +3938,7 @@
     {
         "Id": 4502,
         "HeroId": 45,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "별의 힘 1개당 공격력 증가가 2배가 됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -3954,7 +3954,7 @@
     {
         "Id": 4503,
         "HeroId": 45,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -3986,7 +3986,7 @@
     {
         "Id": 4505,
         "HeroId": 45,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "빛의 씨앗 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4018,7 +4018,7 @@
     {
         "Id": 4601,
         "HeroId": 46,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4034,7 +4034,7 @@
     {
         "Id": 4602,
         "HeroId": 46,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "신비한 시계 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4050,7 +4050,7 @@
     {
         "Id": 4603,
         "HeroId": 46,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4082,7 +4082,7 @@
     {
         "Id": 4605,
         "HeroId": 46,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "가져온 힘 스킬의 물리피해 증가 효과가 +5% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4114,7 +4114,7 @@
     {
         "Id": 4701,
         "HeroId": 47,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4130,12 +4130,12 @@
     {
         "Id": 4702,
         "HeroId": 47,
-        "NeedLevel": 6,
-        "Description": "속사의 피해가 +4% 증가합니다",
+        "NeedLevel": 5,
+        "Description": "속사의 공격 속도 증가량이 +4% 늘어납니다(15% → 19%)",
         "AttackRate": 0,
         "SpeedRate": 0,
         "PassiveName": "속사 숙련",
-        "ModRaw": "속사~1:0:0.04",
+        "ModRaw": "속사~4:4:0",
         "EffectType": null,
         "EffectSkillId": null,
         "EffectValue": null,
@@ -4146,7 +4146,7 @@
     {
         "Id": 4703,
         "HeroId": 47,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4178,7 +4178,7 @@
     {
         "Id": 4705,
         "HeroId": 47,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "폭발탄의 피해가 +100% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4210,7 +4210,7 @@
     {
         "Id": 4801,
         "HeroId": 48,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4226,7 +4226,7 @@
     {
         "Id": 4802,
         "HeroId": 48,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "카드 증폭의 스킬 피해 증가가 점수 1당 1%에서 1.5%로 늘어납니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4242,7 +4242,7 @@
     {
         "Id": 4803,
         "HeroId": 48,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4274,7 +4274,7 @@
     {
         "Id": 4805,
         "HeroId": 48,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "매직 서클 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4306,7 +4306,7 @@
     {
         "Id": 4901,
         "HeroId": 49,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4322,12 +4322,12 @@
     {
         "Id": 4902,
         "HeroId": 49,
-        "NeedLevel": 6,
-        "Description": "증폭 송신의 지속시간이 +2초 증가합니다",
+        "NeedLevel": 5,
+        "Description": "폭주 회로로 오르는 양이 +30% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
-        "PassiveName": "과부하 방지",
-        "ModRaw": "증폭 송신~11:2:0",
+        "PassiveName": "과전류",
+        "ModRaw": "폭주 회로~79:0:0.3",
         "EffectType": null,
         "EffectSkillId": null,
         "EffectValue": null,
@@ -4338,7 +4338,7 @@
     {
         "Id": 4903,
         "HeroId": 49,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4352,29 +4352,13 @@
         "FolderPath": "Hero"
     },
     {
-        "Id": 4904,
-        "HeroId": 49,
-        "NeedLevel": 10,
-        "Description": "재활용이 해금됩니다",
-        "AttackRate": 0,
-        "SpeedRate": 0,
-        "PassiveName": "재활용",
-        "ModRaw": null,
-        "EffectType": null,
-        "EffectSkillId": null,
-        "EffectValue": null,
-        "EffectSub": null,
-        "FilePath": "Hero/HeroAbilityData",
-        "FolderPath": "Hero"
-    },
-    {
         "Id": 4905,
         "HeroId": 49,
-        "NeedLevel": 12,
-        "Description": "동력 축적 스킬이 해금됩니다",
+        "NeedLevel": 10,
+        "Description": "마지막 불꽃 스킬이 해금됩니다",
         "AttackRate": 0,
         "SpeedRate": 0,
-        "PassiveName": "동력 축적",
+        "PassiveName": "마지막 불꽃",
         "ModRaw": null,
         "EffectType": null,
         "EffectSkillId": null,
@@ -4402,7 +4386,7 @@
     {
         "Id": 5001,
         "HeroId": 50,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4418,7 +4402,7 @@
     {
         "Id": 5002,
         "HeroId": 50,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "사거리가 +35% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4434,7 +4418,7 @@
     {
         "Id": 5003,
         "HeroId": 50,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4466,7 +4450,7 @@
     {
         "Id": 5005,
         "HeroId": 50,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "검 날리기의 피해가 +4000% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4498,7 +4482,7 @@
     {
         "Id": 5101,
         "HeroId": 51,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4514,7 +4498,7 @@
     {
         "Id": 5102,
         "HeroId": 51,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "요정이 소환될 때 모든 아군에게 최대 HP의 15%만큼 보호막을 5초 동안 부여합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4530,7 +4514,7 @@
     {
         "Id": 5103,
         "HeroId": 51,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4562,7 +4546,7 @@
     {
         "Id": 5105,
         "HeroId": 51,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "다발 공격 스킬의 화살 수가 +2개 증가합니다.",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4594,7 +4578,7 @@
     {
         "Id": 5201,
         "HeroId": 52,
-        "NeedLevel": 3,
+        "NeedLevel": 5,
         "Description": "공격력이 +10% 증가합니다",
         "AttackRate": 0.1,
         "SpeedRate": 0,
@@ -4610,7 +4594,7 @@
     {
         "Id": 5202,
         "HeroId": 52,
-        "NeedLevel": 6,
+        "NeedLevel": 5,
         "Description": "보호막 양이 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,
@@ -4626,7 +4610,7 @@
     {
         "Id": 5203,
         "HeroId": 52,
-        "NeedLevel": 9,
+        "NeedLevel": 10,
         "Description": "공격속도가 +10% 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0.1,
@@ -4642,7 +4626,7 @@
     {
         "Id": 5205,
         "HeroId": 52,
-        "NeedLevel": 12,
+        "NeedLevel": 10,
         "Description": "치료 대상이 +2명 증가합니다",
         "AttackRate": 0,
         "SpeedRate": 0,

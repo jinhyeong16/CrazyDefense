@@ -125,6 +125,7 @@ MonoBehaviour:
   _motion: {fileID: 0}
   _ribbonList: {fileID: 6793067344793373568}
   _titleText: {fileID: 4491562860289046140}
+  _panel: {fileID: 1825710529803020596}
   _descriptionText: {fileID: 2798824285249158804}
   _confirmButton: {fileID: 3765664976843393705}
   _confirmText: {fileID: 6738739077188477840}
@@ -797,7 +798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_Pivot.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_AnchorMax.x
@@ -805,7 +806,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_AnchorMin.x
@@ -813,7 +814,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_SizeDelta.x
@@ -821,7 +822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 200
+      value: 244
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -857,7 +858,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -20
+      value: -190
       objectReference: {fileID: 0}
     - target: {fileID: 8820327687506179588, guid: 086fbc00f0abbba4aba105d9171221c4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
