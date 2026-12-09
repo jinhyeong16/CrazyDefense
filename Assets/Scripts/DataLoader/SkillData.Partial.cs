@@ -47,6 +47,13 @@ namespace Game.DataLoader
         public const int BatDrop = 67;
         public const int Treasure = 68;
         public const int CritDamage = 69;
+        public const int GaugeAttack = 70;
+        public const int GaugeRobot = 71;
+        public const int ChanceBonus = 72;
+        public const int CoinRate = 73;
+        public const int EnergyMax = 74;
+        public const int AmpHoldBonus = 36;
+        public const int AmpHoldMax = 35;
         public const int Crit = 23;
         public const int KillAttack = 27;
     }
@@ -55,17 +62,9 @@ namespace Game.DataLoader
     {
         private Dictionary<int, double> _paramDict;
 
-        public bool IsUltimate => Kind == "Ultimate";
-        public bool IsProc => Kind == "Proc" || (Kind == "Passive" && HasParam(SkillParam.Damage) && (HasParam(SkillParam.Chance) || HasParam(SkillParam.ChanceAlt)) && Description.Contains("소멸") == false);
-        public bool IsPassive => Kind == "Passive" && IsProc == false;
-        public bool IsAllAllies => Description.Contains("모든 아군");
-        public bool IsAllyArea => Description.Contains("아군");
-        public bool IsBuff => HasParam(SkillParam.Damage) == false && Description.Contains("증가")
-            && (HasParam(SkillParam.AttackBonus) || HasParam(SkillParam.SpeedBonus) || (HasParam(SkillParam.Percent) && Description.Contains("피해")));
-        public bool IsArea => Description.Contains("범위") || Description.Contains("모든 몬스터") || Description.Contains("무작위");
-        public bool IsCoin => Kind == "Proc" && HasParam(SkillParam.Damage) == false && HasParam(SkillParam.Count) && Description.Contains("코인") && Description.Contains("획득");
-        public bool IsSummonCoin => Kind == "Passive" && HasParam(SkillParam.Count) && Description.Contains("소환 시 코인");
-        public bool IsAllEnemy => Description.Contains("모든 몬스터") || Description.Contains("무작위");
+        public bool IsUltimate => Kind == SkillKindType.Ultimate;
+        public bool IsProc => Kind == SkillKindType.Proc || (Kind == SkillKindType.Passive && HasParam(SkillParam.Damage) && (HasParam(SkillParam.Chance) || HasParam(SkillParam.ChanceAlt)) && IsExpire == false);
+        public bool IsPassive => Kind == SkillKindType.Passive && IsProc == false;
 
         public bool HasParam(int type)
         {

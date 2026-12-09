@@ -11,8 +11,9 @@ namespace Game.UI
 
         private BaseWindow _window;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _window = GetComponentInParent<BaseWindow>();
             _button.onClick.AddListener(HandleClicked);
         }

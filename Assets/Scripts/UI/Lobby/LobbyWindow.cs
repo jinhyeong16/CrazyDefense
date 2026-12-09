@@ -26,16 +26,11 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _goldText;
         [Header("Lobby")]
         [SerializeField] private GameObject _lobbyBody;
-        [SerializeField] private Image _greatHeroIcon;
         [SerializeField] private TextMeshProUGUI _bestWaveText;
         [SerializeField] private Button _startButton;
         [Header("Hero")]
         [SerializeField] private GameObject _heroBody;
         [SerializeField] private Image _heroBanner;
-        [SerializeField] private Button _greatHeroTabButton;
-        [SerializeField] private Button _heroTabButton;
-        [SerializeField] private GameObject _greatHeroTabOnMark;
-        [SerializeField] private GameObject _heroTabOnMark;
         [SerializeField] private Transform _heroGridRoot;
         [SerializeField] private Button _resetButton;
         [Header("Navigation")]
@@ -45,7 +40,6 @@ namespace Game.UI
         private List<IconTile> _heroTileList = new List<IconTile>(24);
         private LobbyTabType _tabType = LobbyTabType.Lobby;
         private int _stageId;
-        private bool _isGreatHeroTab = true;
 
         public event Action<int> StartClicked;
         public event Action<HeroData> HeroClicked;
@@ -84,8 +78,6 @@ namespace Game.UI
             base.Awake();
             _startButton.onClick.AddListener(HandleStartClicked);
             _resetButton.onClick.AddListener(HandleResetClicked);
-            _greatHeroTabButton.onClick.AddListener(HandleGreatHeroTabClicked);
-            _heroTabButton.onClick.AddListener(HandleHeroTabClicked);
             for(int i = 0; i < _navigationButtonArray.Length; ++i)
             {
                 var tabType = (LobbyTabType)i;
@@ -108,35 +100,17 @@ namespace Game.UI
         private void RefreshLobby(SaveManager save)
         {
             var stageCount = GameRoot.Instance.BattleConfigDataContainer.Data.ChapterStageCount;
-            _greatHeroIcon.sprite = BattleHelper.GetGreatHeroSprite();
             _bestWaveText.text = Localization.GetString(LocalKey.Lobby_BestWave, (_stageId - 1) / stageCount + 1, (_stageId - 1) % stageCount + 1, save.GetBestWave(_stageId));
         }
 
         private void RefreshHero()
         {
-            _greatHeroTabOnMark.SetActive(_isGreatHeroTab);
-            _heroTabOnMark.SetActive(_isGreatHeroTab == false);
-            if (_isGreatHeroTab)
-            {
-                var selected = GameRoot.Instance.GreatHero;
-                var greatHeroList = GameRoot.Instance.GreatHeroDataContainer.AllValueList;
-                for(int i = 0; i < greatHeroList.Count; ++i)
-                {
-                    var tile = IconTile.Auto.CreateForUI(_heroGridRoot);
-                    tile.SetGreatHero(greatHeroList[i]);
-                    tile.SetState(false, greatHeroList[i] == selected, false);
-                    tile.Clicked += HandleHeroTileClicked;
-                    _heroTileList.Add(tile);
-                }
-                _heroBanner.sprite = BattleHelper.GetGreatHeroSprite();
-                return;
-            }
-
             var heroList = GameRoot.Instance.HeroDataContainer.RouletteHeroList;
             for(int i = 0; i < heroList.Count; ++i)
             {
                 var tile = IconTile.Auto.CreateForUI(_heroGridRoot);
                 tile.SetHero(heroList[i]);
+                tile.SetLevelUp(GameManager.Instance.SaveMgr.CanLevelUp(heroList[i]));
                 tile.Clicked += HandleHeroTileClicked;
                 _heroTileList.Add(tile);
             }
@@ -159,30 +133,10 @@ namespace Game.UI
             Refresh();
         }
 
-        private void HandleGreatHeroTabClicked()
-        {
-            _isGreatHeroTab = true;
-            Refresh();
-        }
-
-        private void HandleHeroTabClicked()
-        {
-            _isGreatHeroTab = false;
-            Refresh();
-        }
-
         private void HandleHeroTileClicked(IconTile tile)
         {
             var hero = tile.Hero;
-            if (hero == null)
-            {
-                GameManager.Instance.SaveMgr.SelectGreatHero(tile.GreatHero.Id);
-                Refresh();
-            }
-            else
-            {
-                _heroBanner.sprite = BattleHelper.GetHeroSprite(hero);
-            }
+            _heroBanner.sprite = BattleHelper.GetHeroSprite(hero);
             HeroClicked?.Invoke(hero);
         }
 

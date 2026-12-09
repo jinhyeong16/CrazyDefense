@@ -27,14 +27,14 @@ namespace Game.World
         [SerializeField] private Transform _fieldRoot;
         [SerializeField] private Transform _cellRoot;
         [SerializeField] private Transform _unitRoot;
-        [SerializeField] private Transform _ground;
-        [SerializeField] private Transform _dirt;
-        [SerializeField] private Transform _backdrop;
-        [SerializeField] private Transform _greatHeroRoot;
-        [SerializeField] private SpriteRenderer _greatHeroIcon;
+        [SerializeField] private SpriteRenderer _ground;
+        [SerializeField] private SpriteRenderer _dirt;
+        [SerializeField] private SpriteRenderer _backdrop;
         [SerializeField] private Transform _stoneRoot;
         [SerializeField] private SpriteRenderer _stoneIcon;
         [SerializeField] private Transform _coreFxRoot;
+        [SerializeField] private LineRenderer _arrowLine;
+        [SerializeField] private LineRenderer _arrowHead;
         [SerializeField] private Transform _rangeCircle;
         [SerializeField] private Transform _selectRing;
         [SerializeField] private Color[] _floatColorArray;
@@ -45,25 +45,22 @@ namespace Game.World
         private List<ProjectileVisual> _projectileList = new List<ProjectileVisual>(32);
         private List<FieldCellVisual> _cellList = new List<FieldCellVisual>(16);
         private FieldCellVisual _coreCell;
-        private LoopFlipbook _coreGlow;
+        private ParticleFx _coreGlow;
         private ParticleFx _breakVfx;
         private ParticleFx _breakEndVfx;
         private Vector3[] _cornerArray = new Vector3[4];
         private BattleManager _manager;
         private Vector3 _stoneOrigin;
+        private bool _isArrowReady;
         private float _stoneFlashRemain;
-        private float _greatHeroFlashRemain;
         private bool _isCoreFlashHeld;
         private float _breakShakeElapsed = -1f;
         private float _boingElapsed = -1f;
-        private Vector3 _greatHeroIconOrigin;
         private MaterialPropertyBlock _flashBlock;
         private static readonly int FlashId = Shader.PropertyToID("_Flash");
         private Vector3 _fieldOrigin;
         private float _shake;
         private float _hitShakeRemain;
-        private LineRenderer _arrowLine;
-        private LineRenderer _arrowHead;
 
         public double Bind(RectTransform fieldArea)
         {
@@ -82,50 +79,86 @@ namespace Game.World
             _fieldRoot.position = _fieldOrigin;
             _fieldRoot.localScale = new Vector3(scale, scale, 1f);
             var extend = config.FieldWidth * 4f;
-            _ground.localPosition = new Vector3(config.FieldWidth / 2f, -height * TiltRate / 2f, 0f);
-            _ground.GetComponent<SpriteRenderer>().size = new Vector2(config.FieldWidth + extend * 2f, height * TiltRate + extend * 2f);
-            var dirtSize = _dirt.GetComponent<SpriteRenderer>().sprite.bounds.size;
-            _dirt.localPosition = _ground.localPosition;
+            _ground.transform.localPosition = new Vector3(config.FieldWidth / 2f, -height * TiltRate / 2f, 0f);
+            _ground.size = new Vector2(config.FieldWidth + extend * 2f, height * TiltRate + extend * 2f);
+            var dirtSize = _dirt.sprite.bounds.size;
+            _dirt.transform.localPosition = _ground.transform.localPosition;
             var radius = Mathf.Min(config.FieldWidth / config.FieldCellWidthDivisor, height / config.FieldCellHeightDivisor);
             var dirtWidth = radius * 8f * Config.BattleWorldDirtRate;
             var dirtHeight = radius * Mathf.Sqrt(3f) * 5f * TiltRate * Config.BattleWorldDirtRate;
-            _dirt.localScale = new Vector3(dirtWidth / dirtSize.x, dirtHeight / dirtSize.y, 1f);
+            _dirt.transform.localScale = new Vector3(dirtWidth / dirtSize.x, dirtHeight / dirtSize.y, 1f);
 
             var cam = Camera.main;
             var halfH = cam.orthographicSize;
             var halfW = halfH * cam.aspect;
             var viewCenter = ((Vector2)(cam.transform.position - _fieldOrigin)) / scale;
-            var backdropSize = _backdrop.GetComponent<SpriteRenderer>().sprite.bounds.size;
+            var backdropSize = _backdrop.sprite.bounds.size;
             var cover = Mathf.Max(halfW * 2f / scale / backdropSize.x, halfH * 2f / scale / backdropSize.y);
-            _backdrop.localScale = new Vector3(cover, cover, 1f);
-            _backdrop.localPosition = new Vector3(viewCenter.x, viewCenter.y, 0f);
+            _backdrop.transform.localScale = new Vector3(cover, cover, 1f);
+            _backdrop.transform.localPosition = new Vector3(viewCenter.x, viewCenter.y, 0f);
             return height;
+        }
+
+        private static readonly string[] WarmEffectPathArray =
+        {
+            EffectHelper.WorldHitSword,
+            EffectHelper.WorldHitArrow,
+            EffectHelper.WorldHitMagic,
+            EffectHelper.WorldHeal,
+            EffectHelper.WorldTelegraph,
+            EffectHelper.WorldPoof,
+            EffectHelper.WorldExplosion,
+            EffectHelper.WorldMerge,
+            EffectHelper.WorldSkillBurst,
+            EffectHelper.WorldSkillAura,
+        };
+
+        private System.Collections.Generic.HashSet<string> _warmPathSet = new System.Collections.Generic.HashSet<string>();
+
+        private void Prewarm()
+        {
+            PrefabLoader.Prewarm<UnitVisual>(UnitVisual.Path, Config.PoolUnitVisualCount);
+            PrefabLoader.Prewarm<FloatTextVisual>(FloatTextVisual.Path, Config.PoolFloatTextCount, FloatTextVisual.Warm);
+            PrefabLoader.Prewarm<ProjectileVisual>(ProjectileVisual.Path, Config.PoolProjectileCount);
+            PrefabLoader.Prewarm<UnitHealthBar>(UnitHealthBar.Path, Config.PoolHealthBarCount);
+            PrefabLoader.Prewarm<LevelUpFx>(LevelUpFx.Path, Config.PoolLevelUpCount);
+            _warmPathSet.Clear();
+            for(int i = 0; i < WarmEffectPathArray.Length; ++i)
+            {
+                _warmPathSet.Add(WarmEffectPathArray[i]);
+            }
+            foreach (var path in _warmPathSet)
+            {
+                if (string.IsNullOrEmpty(path) == false)
+                {
+                    PrefabLoader.Prewarm<ParticleFx>(path, Config.PoolEffectCount);
+                }
+            }
         }
 
         public void Begin()
         {
             _manager = BattleHelper.Manager;
+            Prewarm();
             EffectHelper.WorldActiveCount = 0;
+            _levelUpActive = 0;
             _manager.UnitSpawned += HandleUnitSpawned;
             _manager.UnitRemoved += HandleUnitRemoved;
             _manager.UnitAttacked += HandleUnitAttacked;
             _manager.UnitHealed += HandleUnitHealed;
+            _manager.UnitUpgraded += HandleUnitUpgraded;
             _manager.AreaEffectRaised += HandleAreaEffectRaised;
             _manager.ProjectileSpawned += HandleProjectileSpawned;
             _manager.FloatTextRaised += HandleFloatTextRaised;
-            _manager.StoneDamaged += HandleGreatHeroDamaged;
-            _manager.GreatHeroAttacked += HandleGreatHeroAttacked;
-            _greatHeroIconOrigin = _greatHeroIcon.transform.localPosition;
+            _manager.StoneDamaged += HandleStoneDamaged;
+            _manager.SkillCast += HandleSkillCast;
+            _manager.SkillHit += HandleSkillHit;
 
             var stage = _manager.Stage;
-            _backdrop.GetComponent<SpriteRenderer>().sprite = BattleHelper.GetSprite(stage.BackdropPath);
-            _ground.GetComponent<SpriteRenderer>().sprite = BattleHelper.GetSprite(stage.GroundPath);
-            _dirt.GetComponent<SpriteRenderer>().sprite = BattleHelper.GetSprite(stage.DirtPath);
+            _backdrop.sprite = BattleHelper.GetSprite(stage.BackdropPath);
+            _ground.sprite = BattleHelper.GetSprite(stage.GroundPath);
+            _dirt.sprite = BattleHelper.GetSprite(stage.DirtPath);
 
-            var sprite = BattleHelper.GetGreatHeroSprite();
-            _greatHeroIcon.sprite = sprite;
-            _greatHeroIcon.transform.localScale = Vector3.one * (Config.UnitVisualGreatHeroIconScale * UnitSpriteAnim.CellPixels / sprite.rect.width * Config.UnitVisualCellFillRate);
-            _greatHeroRoot.localPosition = ToPlane(_manager.GreatHeroX, _manager.GreatHeroY);
 
             var stoneSprite = SpriteLoader.Instance.Get(StoneIconPath);
             _stoneIcon.sprite = stoneSprite;
@@ -135,14 +168,13 @@ namespace Game.World
             _hitShakeRemain = 0f;
             _stoneRoot.gameObject.SetActive(true);
             ReleaseCoreGlow();
-            _coreGlow = PrefabLoader.Get<LoopFlipbook>(EffectHelper.WorldCoreGlow);
+            _coreGlow = PrefabLoader.Get<ParticleFx>(EffectHelper.WorldCoreGlow);
             _coreGlow.CachedTransform.SetParent(_coreFxRoot, false);
             _coreGlow.CachedTransform.localPosition = _stoneIcon.transform.localPosition;
             _coreGlow.gameObject.SetActive(true);
-            _coreGlow.Play(stoneSprite.bounds.size.x * _stoneIcon.transform.localScale.x * Config.CoreGlowSizeRate, Config.CoreGlowAlpha);
+            _coreGlow.Play(stoneSprite.bounds.size.x * _stoneIcon.transform.localScale.x * Config.CoreGlowSizeRate, false);
             _isCoreFlashHeld = false;
             _stoneFlashRemain = 0f;
-            _greatHeroFlashRemain = 0f;
             _breakShakeElapsed = -1f;
             _boingElapsed = -1f;
             _stoneRoot.localScale = Vector3.one;
@@ -165,7 +197,7 @@ namespace Game.World
             {
                 HandleUnitSpawned(_manager.UnitList[i]);
             }
-            SetSelection(null, false, -1);
+            SetSelection(null, -1);
         }
 
         public void End()
@@ -174,11 +206,13 @@ namespace Game.World
             _manager.UnitRemoved -= HandleUnitRemoved;
             _manager.UnitAttacked -= HandleUnitAttacked;
             _manager.UnitHealed -= HandleUnitHealed;
+            _manager.UnitUpgraded -= HandleUnitUpgraded;
             _manager.AreaEffectRaised -= HandleAreaEffectRaised;
             _manager.ProjectileSpawned -= HandleProjectileSpawned;
             _manager.FloatTextRaised -= HandleFloatTextRaised;
-            _manager.StoneDamaged -= HandleGreatHeroDamaged;
-            _manager.GreatHeroAttacked -= HandleGreatHeroAttacked;
+            _manager.StoneDamaged -= HandleStoneDamaged;
+            _manager.SkillCast -= HandleSkillCast;
+            _manager.SkillHit -= HandleSkillHit;
 
             foreach (var pair in _unitVisualDict)
             {
@@ -199,6 +233,11 @@ namespace Game.World
             _coreCell = null;
             ReleaseCoreGlow();
             ReleaseBreakVfx();
+        }
+
+        public void StopCoreGlow()
+        {
+            ReleaseCoreGlow();
         }
 
         private void ReleaseCoreGlow()
@@ -225,6 +264,7 @@ namespace Game.World
 
         public void PlayCoreBreak(Action onBurst)
         {
+            ReleaseBreakVfx();
             _isCoreFlashHeld = true;
             var center = _stoneIcon.transform.position;
             _breakVfx = PlayVfx(EffectHelper.WorldCoreBreak, center);
@@ -332,10 +372,11 @@ namespace Game.World
 
         public void SetDragArrow(bool isVisible, double fromX, double fromY, double toX, double toY)
         {
-            if (_arrowLine == null)
+            if (_isArrowReady == false)
             {
-                _arrowLine = CreateArrowLine("DragArrowLine");
-                _arrowHead = CreateArrowLine("DragArrowHead");
+                _isArrowReady = true;
+                ConfigureArrowLine(_arrowLine);
+                ConfigureArrowLine(_arrowHead);
             }
             var from = ToWorld(fromX, fromY);
             var to = ToWorld(toX, toY);
@@ -362,21 +403,18 @@ namespace Game.World
             _arrowHead.SetPosition(1, to);
         }
 
-        private LineRenderer CreateArrowLine(string objectName)
+        private void ConfigureArrowLine(LineRenderer line)
         {
-            var line = new GameObject(objectName).AddComponent<LineRenderer>();
-            line.transform.SetParent(_fieldRoot, false);
             line.useWorldSpace = true;
             line.positionCount = 2;
             line.numCapVertices = 0;
-            line.sharedMaterial = _greatHeroIcon.sharedMaterial;
+            line.sharedMaterial = _stoneIcon.sharedMaterial;
             line.startColor = _cellHotColor;
             line.endColor = _cellHotColor;
             line.sortingOrder = Config.BattleWorldArrowSortingOrder;
-            return line;
         }
 
-        public void SetSelection(BattleUnit selectedUnit, bool isGreatHeroSelected, int hotCellIndex)
+        public void SetSelection(BattleUnit selectedUnit, int hotCellIndex)
         {
             for(int i = 0; i < _cellList.Count; ++i)
             {
@@ -384,7 +422,7 @@ namespace Game.World
             }
 
             _selectRing.gameObject.SetActive(selectedUnit != null);
-            _rangeCircle.gameObject.SetActive(selectedUnit != null || isGreatHeroSelected);
+            _rangeCircle.gameObject.SetActive(selectedUnit != null);
             if (selectedUnit != null)
             {
                 var position = ToPlane(selectedUnit.X, selectedUnit.Y);
@@ -393,12 +431,6 @@ namespace Game.World
                 _selectRing.localScale = new Vector3(1f, TiltRate, 1f) * ringSize;
                 _rangeCircle.localPosition = position;
                 _rangeCircle.localScale = new Vector3(1f, TiltRate, 1f) * ((float)(selectedUnit.Range + selectedUnit.Radius) * 2f);
-                return;
-            }
-            if (isGreatHeroSelected)
-            {
-                _rangeCircle.localPosition = _greatHeroRoot.localPosition;
-                _rangeCircle.localScale = new Vector3(1f, TiltRate, 1f) * (GameRoot.Instance.GreatHero.Range * 2f);
             }
         }
 
@@ -453,12 +485,8 @@ namespace Game.World
                 projectile.Tick();
             }
 
-            _greatHeroRoot.localPosition = ToPlane(_manager.GreatHeroX, _manager.GreatHeroY);
-            _greatHeroIcon.flipX = _manager.GreatHeroFacingX < 0d;
             _stoneFlashRemain = Mathf.Max(0f, _stoneFlashRemain - deltaTime);
-            _greatHeroFlashRemain = Mathf.Max(0f, _greatHeroFlashRemain - deltaTime);
             SetFlash(_stoneIcon, _isCoreFlashHeld || _stoneFlashRemain > 0f);
-            SetFlash(_greatHeroIcon, _greatHeroFlashRemain > 0f);
             _hitShakeRemain = Mathf.Max(0f, _hitShakeRemain - deltaTime);
             var shake = _hitShakeRemain > 0f ? Mathf.Sin(_hitShakeRemain * 60f) * Config.BattleWorldHitShakeDistance : 0f;
             _stoneRoot.localPosition = _stoneOrigin + Vector3.right * shake;
@@ -495,11 +523,11 @@ namespace Game.World
             }
             if (unit.IsBoss)
             {
-                PlayEffect(EffectHelper.WorldExplosion, unit.X, unit.Y, unit.Radius * Config.BattleWorldBossDeathEffectRate);
+                PlayEffect(EffectHelper.WorldExplosion, unit.X, unit.Y, unit.Radius * Config.BattleWorldBossDeathEffectRate * Config.BattleWorldDeathEffectScale);
                 AddShake(Config.BattleWorldBossDeathShake, Config.BattleWorldBossDeathShake);
                 return;
             }
-            PlayEffect(EffectHelper.WorldPoof, unit.X, unit.Y, unit.Radius * Config.BattleWorldDeathEffectRate);
+            PlayEffect(EffectHelper.WorldPoof, unit.X, unit.Y, unit.Radius * Config.BattleWorldDeathEffectRate * Config.BattleWorldDeathEffectScale);
             AddShake(Config.BattleWorldDeathShake, Config.BattleWorldDeathShakeLimit);
         }
 
@@ -508,33 +536,34 @@ namespace Game.World
             EffectHelper.PlayWorld(path, _unitRoot, ToPlane(x, y), (float)size, null, isScaled);
         }
 
-        private void HandleGreatHeroAttacked(BattleUnit target)
+        private void HandleStoneDamaged()
         {
-            var dx = (float)(target.X - _manager.GreatHeroX);
-            var dy = (float)(target.Y - _manager.GreatHeroY);
-            var length = Mathf.Max(0.01f, Mathf.Sqrt(dx * dx + dy * dy));
-            var push = new Vector3(dx / length, -dy / length * TiltRate, 0f) * (GameRoot.Instance.GreatHero.Radius * Config.BattleWorldGreatHeroLunge);
-            Tween.Kill(_greatHeroIcon);
-            Tween.Value(0f, 1f, Config.UnitVisualLungeSeconds, t => _greatHeroIcon.transform.localPosition = _greatHeroIconOrigin + push * Mathf.Sin(t * Mathf.PI)).SetLink(_greatHeroIcon);
+            _stoneFlashRemain = Config.UnitVisualHitSeconds;
+            _hitShakeRemain = Config.BattleWorldHitShakeSeconds;
+            PlayEffect(EffectHelper.WorldHitSword, _manager.StoneX, _manager.StoneY, Config.BattleWorldStoneHitEffectSize);
         }
 
         private void HandleUnitAttacked(BattleUnit unit)
         {
             _unitVisualDict[unit].PlayAttack();
-            if (unit.IsEnemy)
+        }
+
+        private void HandleSkillCast(BattleUnit unit)
+        {
+            if (unit.IsMythic)
             {
-                return;
+                PlayEffect(EffectHelper.WorldSkillAura, unit.X, unit.Y, unit.Radius * Config.BattleWorldSkillAuraRate);
             }
-            var castPath = HeroHelper.GetAttackStyle(unit.Hero).CastEffectPath;
-            if (string.IsNullOrEmpty(castPath) == false)
-            {
-                PlayEffect(castPath, unit.X, unit.Y, unit.Radius * Config.BattleWorldCastEffectRate);
-            }
+        }
+
+        private void HandleSkillHit(BattleUnit enemy)
+        {
+            PlayEffect(EffectHelper.WorldSkillBurst, enemy.X, enemy.Y, enemy.Radius * Config.BattleWorldSkillBurstRate);
         }
 
         private void HandleAreaEffectRaised(AreaEffectType effect, double x, double y, double radius)
         {
-            var path = effect == AreaEffectType.Telegraph ? EffectHelper.WorldHealGround : effect == AreaEffectType.Poison ? EffectHelper.WorldHitDark : EffectHelper.WorldExplosion;
+            var path = effect == AreaEffectType.Telegraph ? EffectHelper.WorldTelegraph : effect == AreaEffectType.Poison ? EffectHelper.WorldHitMagic : EffectHelper.WorldExplosion;
             PlayEffect(path, x, y, radius * Config.BattleWorldAreaEffectRate);
             if (effect == AreaEffectType.Shockwave || effect == AreaEffectType.Blast)
             {
@@ -542,16 +571,47 @@ namespace Game.World
             }
         }
 
-        private void HandleUnitHealed(BattleUnit healer, BattleUnit target)
+        private int _levelUpActive;
+        private int _levelUpBatch;
+        private int _levelUpFrame = -1;
+
+        private void HandleUnitUpgraded(BattleUnit unit)
         {
-            if (_unitVisualDict.TryGetValue(target, out var visual) == false)
+            if (_levelUpActive >= Config.PoolLevelUpCount)
             {
                 return;
             }
-            var position = ToPlane(target.X, target.Y);
-            var size = (float)target.Radius * Config.BattleWorldHealEffectRate;
-            EffectHelper.PlayWorld(EffectHelper.WorldHealGround, _unitRoot, position, size, visual.CachedTransform);
-            EffectHelper.PlayWorld(HeroHelper.GetAttackStyle(healer.Hero).HitEffectPath, _unitRoot, position, size, visual.CachedTransform);
+            if (_levelUpFrame != Time.frameCount)
+            {
+                _levelUpFrame = Time.frameCount;
+                _levelUpBatch = 0;
+            }
+            ++_levelUpActive;
+            Tween.Delay(_levelUpBatch++ * Config.LevelUpStaggerSeconds, () => PlayLevelUp(unit)).SetScaled().SetLink(this);
+        }
+
+        private void PlayLevelUp(BattleUnit unit)
+        {
+            if (unit.IsDead || _unitVisualDict.ContainsKey(unit) == false)
+            {
+                --_levelUpActive;
+                return;
+            }
+            var fx = PrefabLoader.Get<LevelUpFx>(LevelUpFx.Path);
+            fx.OnReleased = () => --_levelUpActive;
+            fx.Play(_fieldRoot, ToWorld(unit.X, unit.Y));
+        }
+
+        private void HandleUnitHealed(BattleUnit healer, BattleUnit target)
+        {
+            if (_unitVisualDict.TryGetValue(healer, out var visual) == false)
+            {
+                return;
+            }
+            var side = healer.FacingX < 0d ? -1f : 1f;
+            var offset = new Vector3(side * Config.BattleWorldHealCrossX, Config.BattleWorldHealCrossY, 0f) * (float)healer.Radius;
+            var size = (float)healer.Radius * Config.BattleWorldHealEffectRate;
+            EffectHelper.PlayWorld(EffectHelper.WorldHeal, _unitRoot, ToPlane(healer.X, healer.Y) + offset, size, visual.CachedTransform, false, offset);
         }
 
         private void HandleProjectileSpawned(BattleProjectile projectile)
@@ -561,7 +621,6 @@ namespace Game.World
             visual.gameObject.SetActive(true);
             visual.Bind(projectile);
             _projectileList.Add(visual);
-            PlayEffect(EffectHelper.WorldHit, projectile.X + projectile.DirectionX * Config.BattleWorldMuzzleOffset, projectile.Y + projectile.DirectionY * Config.BattleWorldMuzzleOffset, Config.BattleWorldMuzzleEffectSize);
         }
 
         private void HandleFloatTextRaised(BattleFloatText floatText)
@@ -572,12 +631,5 @@ namespace Game.World
             visual.Play(floatText, _floatColorArray[(int)floatText.Type]);
         }
 
-        private void HandleGreatHeroDamaged()
-        {
-            _stoneFlashRemain = Config.UnitVisualHitSeconds;
-            _greatHeroFlashRemain = Config.UnitVisualHitSeconds;
-            _hitShakeRemain = Config.BattleWorldHitShakeSeconds;
-            PlayEffect(EffectHelper.WorldHit, _manager.StoneX, _manager.StoneY, Config.BattleWorldStoneHitEffectSize);
-        }
     }
 }

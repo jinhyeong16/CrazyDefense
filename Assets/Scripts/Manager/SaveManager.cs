@@ -11,7 +11,6 @@ namespace Game.Core
     {
         public int Gem;
         public int OpenStageId = 1;
-        public int GreatHeroId;
         public int Gold;
         public int MythicStone;
         public Dictionary<int, int> HeroLevelDict = new Dictionary<int, int>(32);
@@ -27,7 +26,6 @@ namespace Game.Core
 
         public int Gem => _data.Gem;
         public int OpenStageId => _data.OpenStageId;
-        public int GreatHeroId => _data.GreatHeroId;
 
         public int Gold => _data.Gold;
         public int MythicStone => _data.MythicStone;
@@ -54,16 +52,6 @@ namespace Game.Core
             _data.Gem += gem;
             _data.StageIdBestWaveDict[stageId] = waveCount;
             _data.OpenStageId = Math.Max(_data.OpenStageId, nextStageId);
-            Save();
-        }
-
-        public void SelectGreatHero(int greatHeroId)
-        {
-            if (_data.GreatHeroId == greatHeroId)
-            {
-                return;
-            }
-            _data.GreatHeroId = greatHeroId;
             Save();
         }
 

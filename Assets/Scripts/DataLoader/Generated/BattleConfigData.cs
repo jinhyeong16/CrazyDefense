@@ -29,13 +29,11 @@ namespace Game.DataLoader
         [JsonProperty("ProjectileSpawnHeight")] public float ProjectileSpawnHeight { get; private set; }
         [JsonProperty("ArriveDistance")] public float ArriveDistance { get; private set; }
         [JsonProperty("UnitPickMargin")] public float UnitPickMargin { get; private set; }
-        [JsonProperty("GreatHeroPickRadius")] public float GreatHeroPickRadius { get; private set; }
         [JsonProperty("SameSideOverlapRate")] public float SameSideOverlapRate { get; private set; }
         [JsonProperty("OtherSideOverlapRate")] public float OtherSideOverlapRate { get; private set; }
         [JsonProperty("SummonDelay")] public float SummonDelay { get; private set; }
         [JsonProperty("SummonInterval")] public float SummonInterval { get; private set; }
         [JsonProperty("JackpotSummonInterval")] public float JackpotSummonInterval { get; private set; }
-        [JsonProperty("GreatHeroId")] public int GreatHeroId { get; private set; }
         [JsonProperty("ChapterStageCount")] public int ChapterStageCount { get; private set; }
         [JsonProperty("SummonStoneHealth")] public float SummonStoneHealth { get; private set; }
         [JsonProperty("StartHeroCount")] public int StartHeroCount { get; private set; }
@@ -44,14 +42,11 @@ namespace Game.DataLoader
         [JsonProperty("FieldCellHeightDivisor")] public float FieldCellHeightDivisor { get; private set; }
         [JsonProperty("FieldCellCount")] public int FieldCellCount { get; private set; }
         [JsonProperty("StoneYOffsetRate")] public float StoneYOffsetRate { get; private set; }
-        [JsonProperty("GreatHeroYOffsetRate")] public float GreatHeroYOffsetRate { get; private set; }
         [JsonProperty("StoneRadiusRate")] public float StoneRadiusRate { get; private set; }
         [JsonProperty("RepositionSpeedRate")] public float RepositionSpeedRate { get; private set; }
         [JsonProperty("ViewWidth")] public float ViewWidth { get; private set; }
         [JsonProperty("ViewTiltRate")] public float ViewTiltRate { get; private set; }
-        [JsonProperty("GreatHeroMoveSpeed")] public float GreatHeroMoveSpeed { get; private set; }
         [JsonProperty("MaxHeroCount")] public int MaxHeroCount { get; private set; }
-        [JsonProperty("GreatHeroHoldSeconds")] public float GreatHeroHoldSeconds { get; private set; }
         [JsonProperty("MinimumDamageRate")] public float MinimumDamageRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }

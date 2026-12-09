@@ -127,6 +127,22 @@ namespace Game.Battle
         public int Coin;
         public bool IsDead;
         public bool IsMoving;
+        public double Gauge;
+        public double Energy;
+        public bool ReleaseOn;
+        public int FairyCount;
+        public bool StepReady;
+        public double AmpSeconds;
+        public double AmpElapsed;
+        public double AmpHold;
+        public double AmpLastTime;
+        public int AmpTargetUid;
+        public bool IsTemp;
+        public double TempSeconds;
+        public double TempRate;
+        public double BurnSeconds;
+        public double BurnDamage;
+        public double BurnTick;
 
         public double CurrentMoveSpeed => MoveSpeed * (1d - Math.Max(PassiveSlow, SlowSeconds > 0d ? SlowRate : 0d));
         public bool IsEnemy => Enemy != null;
@@ -174,6 +190,7 @@ namespace Game.Battle
         public bool IsMythic;
         public bool TargetsStone;
         public bool IsDone;
+        public bool IsVisualOnly;
         public double X;
         public double Y;
         public double TargetX;

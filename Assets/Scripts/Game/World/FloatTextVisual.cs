@@ -17,17 +17,45 @@ namespace Game.World
 
         [SerializeField] private TextMeshPro _text;
 
+        private const string WarmText = "0123456789+-,.%!?";
+
+        private static Material _sharedMaterial;
+
         private Vector3 _origin;
         private float _spread;
+        private bool _isWarmed;
+
+        public static void Warm(FloatTextVisual visual)
+        {
+            visual.Prepare();
+            visual._text.text = WarmText;
+            visual._text.ForceMeshUpdate();
+            visual._text.text = string.Empty;
+        }
+
+        private void Prepare()
+        {
+            if (_isWarmed)
+            {
+                return;
+            }
+            _isWarmed = true;
+            if (_sharedMaterial == null)
+            {
+                _text.outlineWidth = Config.FloatTextOutlineWidth;
+                _text.outlineColor = Color.black;
+                _sharedMaterial = _text.fontMaterial;
+            }
+            _text.fontSharedMaterial = _sharedMaterial;
+        }
 
         public void Play(BattleFloatText floatText, Color color)
         {
+            Prepare();
             _spread = Random.Range(-Config.FloatTextSpreadX, Config.FloatTextSpreadX);
             _origin = BattleWorld.ToPlane(floatText.X, floatText.Y);
             _text.text = floatText.Text;
             _text.color = color;
-            _text.outlineWidth = Config.FloatTextOutlineWidth;
-            _text.outlineColor = Color.black;
             CachedTransform.localPosition = _origin;
             Tween.Play(Config.FloatTextSeconds, HandleProgress).SetLink(this).SetOnComplete(HandleComplete);
         }

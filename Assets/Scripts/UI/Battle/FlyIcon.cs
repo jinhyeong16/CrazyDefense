@@ -21,6 +21,7 @@ namespace Game.UI
         private Vector3 _from;
         private Vector3 _to;
         private float _trailRate;
+        private float _arc;
 
         public void Play(Sprite sprite, Vector3 from, Vector3 to, float delay, Action onLand)
         {
@@ -39,6 +40,7 @@ namespace Game.UI
             _to = to;
             _onLand = onLand;
             _trailRate = 0f;
+            _arc = Config.FlyIconArcHeight * CachedTransform.parent.lossyScale.y;
             _image.sprite = sprite;
             _image.enabled = false;
             CachedTransform.position = from;
@@ -49,8 +51,9 @@ namespace Game.UI
         private void HandleProgress(float rate)
         {
             _image.enabled = true;
-            var arc = Mathf.Sin(rate * Mathf.PI) * Config.FlyIconArcHeight * CachedTransform.lossyScale.y / Mathf.Max(0.0001f, CachedTransform.localScale.y);
-            var position = Vector3.LerpUnclamped(_from, _to, rate * rate) + Vector3.up * arc;
+            var t = rate * rate;
+            var control = (_from + _to) * 0.5f + Vector3.up * (_arc * 2f);
+            var position = (1f - t) * (1f - t) * _from + 2f * (1f - t) * t * control + t * t * _to;
             CachedTransform.position = position;
             CachedTransform.localScale = Vector3.one * Mathf.Lerp(Config.FlyIconStartScale, Config.FlyIconEndScale, rate);
             if (rate - _trailRate >= Config.FlyIconTrailSeconds / Config.FlyIconSeconds)

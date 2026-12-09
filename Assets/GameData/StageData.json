@@ -11,6 +11,7 @@
         "BackdropPath": "World/battle_bg",
         "GroundPath": "World/ground_grass",
         "DirtPath": "World/ground_dirt",
+        "HealthRate": 1,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     },
@@ -26,6 +27,7 @@
         "BackdropPath": "World/battle_bg_desert",
         "GroundPath": "World/ground_desert",
         "DirtPath": "World/ground_desert_dirt",
+        "HealthRate": 1.7,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     },
@@ -41,6 +43,7 @@
         "BackdropPath": "World/battle_bg_cave",
         "GroundPath": "World/ground_cave",
         "DirtPath": "World/ground_cave_dirt",
+        "HealthRate": 1.8,
         "FilePath": "Stage/StageData",
         "FolderPath": "Stage"
     }

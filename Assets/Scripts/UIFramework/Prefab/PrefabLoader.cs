@@ -36,6 +36,11 @@ namespace Game.UIFramework
             return ScenePrefabPool.Instance.Core.Get<T>(path);
         }
 
+        public static void Prewarm<T>(string path, int count, System.Action<T> onWarm = null) where T : BaseComponent
+        {
+            ScenePrefabPool.Instance.Core.Prewarm(path, count, onWarm);
+        }
+
         public static T GetGlobal<T>(string path) where T : BaseComponent
         {
             return GlobalPrefabPool.Instance.Core.Get<T>(path);

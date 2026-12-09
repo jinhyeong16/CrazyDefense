@@ -8,11 +8,20 @@ namespace Game.DataLoader
         [JsonProperty("Id")] public int Id { get; private set; }
         [JsonProperty("HeroId")] public int HeroId { get; private set; }
         [JsonProperty("Name")] public string Name { get; private set; }
-        [JsonProperty("Kind")] public string Kind { get; private set; }
+        [JsonProperty("Kind")] public SkillKindType Kind { get; private set; }
         [JsonProperty("Cooldown")] public float Cooldown { get; private set; }
         [JsonProperty("Description")] public string Description { get; private set; }
         [JsonProperty("RawParams")] public string RawParams { get; private set; }
         [JsonProperty("UnlockLevel")] public int UnlockLevel { get; private set; }
+        [JsonProperty("SkillEffectType")] public SkillEffectType SkillEffectType { get; private set; }
+        [JsonProperty("IsAllAllies")] public bool IsAllAllies { get; private set; }
+        [JsonProperty("IsAllyArea")] public bool IsAllyArea { get; private set; }
+        [JsonProperty("IsBuff")] public bool IsBuff { get; private set; }
+        [JsonProperty("IsArea")] public bool IsArea { get; private set; }
+        [JsonProperty("IsCoin")] public bool IsCoin { get; private set; }
+        [JsonProperty("IsSummonCoin")] public bool IsSummonCoin { get; private set; }
+        [JsonProperty("IsAllEnemy")] public bool IsAllEnemy { get; private set; }
+        [JsonProperty("IsExpire")] public bool IsExpire { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

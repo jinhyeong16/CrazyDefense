@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,6 +12,8 @@ namespace Game.UI
     public class HeroInfoPopup : BaseWindow
     {
         public static readonly WindowKey<HeroInfoPopup> Key = new WindowKey<HeroInfoPopup>("UI/Popup/HeroInfoPopup");
+
+        public event Action LeveledUp;
 
         [SerializeField] private IconTile _portraitTile;
         [SerializeField] private TextMeshProUGUI _nameText;
@@ -74,39 +77,6 @@ namespace Game.UI
             RefreshLevel();
         }
 
-        public void OpenGreatHero()
-        {
-            OpenInternal();
-            _hero = null;
-            ClearAbilityList();
-            ClearSkillList();
-            _skillRoot.SetActive(false);
-            _tabRoot.SetActive(false);
-            _abilityPageRoot.SetActive(false);
-            _pager.IsLocked = true;
-            _pager.SetPage(0, true);
-            _levelRoot.SetActive(false);
-            _upgradeButton.gameObject.SetActive(false);
-            SetCloseX(0f);
-
-            var root = GameRoot.Instance;
-            var config = root.GreatHero;
-            var color = HeroHelper.ParseColor(root.GradeDataContainer.Get(GradeType.Legendary).Color);
-            _portraitTile.SetGreatHero(config);
-            _gradeChip.color = color;
-            _gradeBadge.color = color;
-            _nameText.text = config.Name;
-            _gradeText.text = Localization.GetString(LocalKey.Lobby_GreatHero);
-            _attackTypeText.text = Localization.GetString(LocalKey.Hero_Ranged);
-            _raceChip.SetActive(false);
-            _firstLabelText.text = Localization.GetString(LocalKey.GreatHero_AutoAttack);
-            _firstValueText.text = config.Attack.ToString("0");
-            _secondLabelText.text = Localization.GetString(LocalKey.GreatHero_RangeCooldown);
-            _secondValueText.text = Localization.GetString(LocalKey.GreatHero_RangeCooldownValue, config.Range, config.Cooldown);
-            _descriptionText.text = Localization.GetString(LocalKey.GreatHero_Description) + "\n"
-                + Localization.GetString(LocalKey.GreatHero_Ultimate, config.UltimateName, config.UltimateRange, config.UltimateDamage, config.UltimateCooldown);
-        }
-
         protected override void Awake()
         {
             base.Awake();
@@ -147,6 +117,7 @@ namespace Game.UI
             if (_hero != null && GameManager.Instance.SaveMgr.TryLevelUp(_hero))
             {
                 RefreshLevel();
+                LeveledUp?.Invoke();
             }
         }
 

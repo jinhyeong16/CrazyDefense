@@ -14,8 +14,9 @@ namespace Game.UI
         private Sprite _normalSprite;
         private bool _isDisabled;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _normalSprite = _image.sprite;
         }
 

@@ -34,6 +34,51 @@ namespace Game
         Heal
     }
 
+    public enum AbilityEffectType
+    {
+        None,
+        HealShield,
+        BombBurn,
+        HealCleanse,
+        CastCooldownCut,
+        WaveStartGauge,
+        HatchBuff,
+        FlameFinish,
+        MidasBoss,
+        BatMaxSpeed,
+        EnergySave,
+        AmpExtend,
+        EncoreSpin,
+        FairyShield
+    }
+
+    public enum SkillEffectType
+    {
+        None,
+        StepStrike,
+        GoldTouch,
+        Perform,
+        Amplify,
+        Release,
+        EnergyCharge,
+        EnergyOrb,
+        Hatch,
+        Flame,
+        FairyCall,
+        TeamAttack,
+        TeamSpeed,
+        TeamMana,
+        EnemyDefenseDown,
+        EnemySlow
+    }
+
+    public enum SkillKindType
+    {
+        Passive,
+        Proc,
+        Ultimate
+    }
+
     public enum EnemyTierType
     {
         Grunt,

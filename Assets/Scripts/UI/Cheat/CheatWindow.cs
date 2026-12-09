@@ -8,22 +8,54 @@ namespace Game.UI
 {
     public class CheatWindow : MonoBehaviour
     {
-        private static readonly string[] CategoryNameArray = { "전투" };
-        private const int HeroColumnCount = 3;
+        private const string BattleTabName = "전투";
+        private const int HeroColumnCount = 4;
         private const float ReferenceHeight = 900f;
+        private const float ButtonHeight = 44f;
+        private const float TabHeight = 48f;
+        private const int FontSize = 18;
 
         private bool _isOpen;
         private int _category;
         private Vector2 _scroll;
+        private List<string> _tabNameList = new List<string> { BattleTabName };
+        private List<Action> _tabDrawList = new List<Action> { null };
+
+        public static float Height => ButtonHeight;
+
+        public void AddTab(string name, Action draw)
+        {
+            _tabNameList.Add(name);
+            _tabDrawList.Add(draw);
+        }
+
+        public void RemoveTab(Action draw)
+        {
+            var index = _tabDrawList.IndexOf(draw);
+            if (index < 0)
+            {
+                return;
+            }
+            _tabNameList.RemoveAt(index);
+            _tabDrawList.RemoveAt(index);
+            _category = Mathf.Min(_category, _tabNameList.Count - 1);
+        }
+
+        public void Toggle()
+        {
+            _isOpen = !_isOpen;
+        }
 
         private void OnGUI()
         {
             var scale = Mathf.Max(1f, Screen.height / ReferenceHeight);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            GUI.skin.button.fontSize = FontSize;
+            GUI.skin.label.fontSize = FontSize;
             var width = Screen.width / scale;
             var height = Screen.height / scale;
 
-            if (GUI.Button(new Rect(width - 70f, 4f, 66f, 30f), _isOpen ? "닫기" : "CHEAT"))
+            if (GUI.Button(new Rect(width - 90f, 4f, 86f, ButtonHeight), _isOpen ? "닫기" : "CHEAT"))
             {
                 _isOpen = !_isOpen;
             }
@@ -32,14 +64,21 @@ namespace Game.UI
                 return;
             }
 
-            var area = new Rect(width - 320f, 38f, 316f, height - 44f);
-            GUI.Box(area, GUIContent.none);
+            var area = new Rect(8f, ButtonHeight + 8f, width - 16f, height - ButtonHeight - 16f);
+            var color = GUI.color;
+            GUI.color = new Color(0.08f, 0.08f, 0.1f, 1f);
+            GUI.DrawTexture(area, Texture2D.whiteTexture);
+            GUI.color = color;
             GUILayout.BeginArea(area);
-            _category = GUILayout.Toolbar(_category, CategoryNameArray);
+            _category = GUILayout.Toolbar(_category, _tabNameList.ToArray(), GUILayout.Height(TabHeight));
             _scroll = GUILayout.BeginScrollView(_scroll);
             if (_category == 0)
             {
                 DrawBattle();
+            }
+            else
+            {
+                _tabDrawList[_category]();
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
@@ -75,7 +114,7 @@ namespace Game.UI
                 GUILayout.BeginHorizontal();
                 for(int j = i; j < i + HeroColumnCount && j < list.Count; ++j)
                 {
-                    if (GUILayout.Button(list[j].Name, GUILayout.Height(30f)))
+                    if (GUILayout.Button(list[j].Name, GUILayout.Height(ButtonHeight)))
                     {
                         battle.CheatGiveHero(list[j]);
                     }

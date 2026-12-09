@@ -101,9 +101,10 @@ namespace Game.Battle
                     continue;
                 }
                 ++unit.Kills;
+                ExtendAmp(unit);
                 for(int j = 0; j < unit.SkillList.Count; ++j)
                 {
-                    if (unit.SkillList[j].HasParam(SkillParam.KillAttack) && unit.SkillList[j].Kind == "Passive")
+                    if (unit.SkillList[j].HasParam(SkillParam.KillAttack) && unit.SkillList[j].Kind == SkillKindType.Passive)
                     {
                         unit.FlatAttack += Param(unit, unit.SkillList[j], SkillParam.KillAttack) * HeroHelper.GetBaseAttack(unit.Hero) / 1000d;
                     }
@@ -144,6 +145,7 @@ namespace Game.Battle
 
         private void OnSkillCast(BattleUnit unit)
         {
+            CountEncore();
             if (unit.SkillList == null)
             {
                 return;
@@ -174,6 +176,7 @@ namespace Game.Battle
                 unit.WaveAttack = 0d;
                 unit.WaveSpeed = 0d;
                 unit.IsResting = false;
+                OnWaveStartEffects(unit);
                 for(int j = 0; j < unit.SkillList.Count; ++j)
                 {
                     var skill = unit.SkillList[j];
@@ -228,6 +231,11 @@ namespace Game.Battle
                 unit.BatLevel = Math.Min(Param(unit, skill, SkillParam.BatMax), unit.BatLevel + 1d);
                 unit.BuffDamage = Math.Max(unit.BuffDamage, 0.3d);
                 unit.BuffSeconds = Math.Max(unit.BuffSeconds, Param(unit, skill, SkillParam.BatSeconds));
+                var batMax = FindAbility(unit.Hero, AbilityEffectType.BatMaxSpeed, skill.Id);
+                if (batMax != null && unit.BatLevel >= Param(unit, skill, SkillParam.BatMax))
+                {
+                    unit.WaveSpeed += batMax.EffectValue / 100d;
+                }
             }
             else
             {
@@ -243,18 +251,7 @@ namespace Game.Battle
             var first = RandomUtil.Index(3);
             for(int k = 0; k < count; ++k)
             {
-                switch ((first + k) % 3)
-                {
-                    case 0:
-                        _waveTeamAttack += 0.1d;
-                        break;
-                    case 1:
-                        _waveTeamSpeed += 0.1d;
-                        break;
-                    default:
-                        _waveCoinRate += 0.2d;
-                        break;
-                }
+                ApplyWaveBuff((first + k) % 3);
             }
         }
     }

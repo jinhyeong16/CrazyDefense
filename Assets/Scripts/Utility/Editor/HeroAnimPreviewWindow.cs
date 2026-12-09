@@ -16,8 +16,8 @@ namespace Game.Utility
         private const float PreviewSize = 200f;
         private const float ListWidth = 190f;
         private static readonly string[] ClipNames = { "idle", "run", "attack" };
-        private static readonly string[] CategoryNames = { "대영웅", "영웅", "적" };
-        private static readonly string[] CategoryFiles = { "GreatHeroData.json", "HeroData.json", "EnemyData.json" };
+        private static readonly string[] CategoryNames = { "영웅", "적" };
+        private static readonly string[] CategoryFiles = { "HeroData.json", "EnemyData.json" };
 
         private struct Entry
         {
@@ -25,7 +25,7 @@ namespace Game.Utility
             public string IconName;
         }
 
-        private readonly List<Entry>[] _entryArray = new List<Entry>[3];
+        private readonly List<Entry>[] _entryArray = new List<Entry>[2];
         private readonly Sprite[][] _clipArray = new Sprite[3][];
         private int _category;
         private int _entryIndex = -1;

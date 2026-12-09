@@ -92,6 +92,138 @@
         "Value": "Heal"
     },
     {
+        "Enum": "AbilityEffectType",
+        "Value": "None"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "HealShield"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "BombBurn"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "HealCleanse"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "CastCooldownCut"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "WaveStartGauge"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "HatchBuff"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "FlameFinish"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "MidasBoss"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "BatMaxSpeed"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "EnergySave"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "AmpExtend"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "EncoreSpin"
+    },
+    {
+        "Enum": "AbilityEffectType",
+        "Value": "FairyShield"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "None"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "StepStrike"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "GoldTouch"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "Perform"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "Amplify"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "Release"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "EnergyCharge"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "EnergyOrb"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "Hatch"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "Flame"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "FairyCall"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "TeamAttack"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "TeamSpeed"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "TeamMana"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "EnemyDefenseDown"
+    },
+    {
+        "Enum": "SkillEffectType",
+        "Value": "EnemySlow"
+    },
+    {
+        "Enum": "SkillKindType",
+        "Value": "Passive"
+    },
+    {
+        "Enum": "SkillKindType",
+        "Value": "Proc"
+    },
+    {
+        "Enum": "SkillKindType",
+        "Value": "Ultimate"
+    },
+    {
         "Enum": "EnemyTierType",
         "Value": "Grunt"
     },

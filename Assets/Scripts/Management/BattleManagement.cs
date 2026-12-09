@@ -23,10 +23,6 @@ namespace Game.UI
         private BattleUnit _selectedUnit;
         private BattleUnit _pressedUnit;
         private int _hotCellIndex = -1;
-        private bool _isGreatHeroSelected;
-        private bool _isGreatHeroPressed;
-        private double _greatHeroTargetX;
-        private double _greatHeroTargetY;
         private bool _isDragging;
 
         public void BindObjectRoot(Transform objectRoot)
@@ -36,6 +32,15 @@ namespace Game.UI
 
         public void EnterBattle(int stageId)
         {
+            PrefabLoader.Prewarm<SlotReel>(SlotReel.Auto.Path, Config.PoolUiCount);
+            PrefabLoader.Prewarm<SlotCell>(SlotCell.Auto.Path, Config.PoolUiCount);
+            PrefabLoader.Prewarm<IconTile>(IconTile.Auto.Path, Config.PoolUiCount);
+            PrefabLoader.Prewarm<FlyIcon>(FlyIcon.Path, Config.PoolUiCount);
+            PrefabLoader.Prewarm<GainText>(GainText.Path, Config.PoolGainTextCount);
+            PrefabLoader.Prewarm<ParticleFx>(EffectHelper.UISummon, Config.PoolUiCount);
+            PrefabLoader.Prewarm<ParticleFx>(EffectHelper.UITrail, Config.PoolUiCount);
+            PrefabLoader.Prewarm<ParticleFx>(EffectHelper.UISlotWin, Config.PoolUiCount);
+            PrefabLoader.Prewarm<FieldCellVisual>(FieldCellVisual.Path, Config.PoolUiCount);
             if (_window == null)
             {
                 _window = GetWindow(BattleWindow.Key);
@@ -86,12 +91,8 @@ namespace Game.UI
                 _selectedUnit = null;
             }
 
-            _world.SetSelection(_selectedUnit, _isGreatHeroSelected, _hotCellIndex);
-            if (_isDragging && _isGreatHeroPressed)
-            {
-                _world.SetDragArrow(true, _manager.GreatHeroX, _manager.GreatHeroY, _greatHeroTargetX, _greatHeroTargetY);
-            }
-            else if (_isDragging && _selectedUnit != null && _hotCellIndex >= 0)
+            _world.SetSelection(_selectedUnit, _hotCellIndex);
+            if (_isDragging && _selectedUnit != null && _hotCellIndex >= 0)
             {
                 var arrowCell = _manager.CellList[_hotCellIndex];
                 _world.SetDragArrow(true, _selectedUnit.X, _selectedUnit.Y, arrowCell.X, arrowCell.Y);
@@ -134,8 +135,6 @@ namespace Game.UI
             _selectedUnit = null;
             _pressedUnit = null;
             _hotCellIndex = -1;
-            _isGreatHeroSelected = false;
-            _isGreatHeroPressed = false;
             _isDragging = false;
         }
 
@@ -170,7 +169,6 @@ namespace Game.UI
         private void HandleFieldPressed(PointerEventData eventData)
         {
             _pressedUnit = null;
-            _isGreatHeroPressed = false;
             if (_manager.CanAct == false)
             {
                 return;
@@ -182,30 +180,15 @@ namespace Game.UI
             {
                 _pressedUnit = unit;
                 _isDragging = false;
-                _isGreatHeroSelected = false;
-                return;
-            }
-            if (_manager.IsGreatHeroAt(point.x, point.y))
-            {
-                _isGreatHeroPressed = true;
-                _isDragging = false;
                 return;
             }
 
-            _isGreatHeroSelected = false;
             _selectedUnit = null;
         }
 
         private void HandleFieldDragged(PointerEventData eventData)
         {
             var point = GetLogicPoint(eventData);
-            if (_isGreatHeroPressed)
-            {
-                _isDragging = true;
-                _greatHeroTargetX = point.x;
-                _greatHeroTargetY = point.y;
-                return;
-            }
             if (_pressedUnit == null)
             {
                 return;
@@ -217,19 +200,6 @@ namespace Game.UI
 
         private void HandleFieldReleased(PointerEventData eventData)
         {
-            if (_isGreatHeroPressed)
-            {
-                _isGreatHeroPressed = false;
-                if (_isDragging)
-                {
-                    _manager.SendGreatHero(_greatHeroTargetX, _greatHeroTargetY);
-                    _isDragging = false;
-                    return;
-                }
-                _isGreatHeroSelected = _isGreatHeroSelected == false;
-                _selectedUnit = null;
-                return;
-            }
             if (_pressedUnit == null)
             {
                 return;
@@ -317,6 +287,7 @@ namespace Game.UI
             }
             if (isClear)
             {
+                _world.StopCoreGlow();
                 Tween.Delay(ClearResultDelay, () => ShowResult(Localization.GetString(LocalKey.Result_ClearTitle, _manager.Stage.Id, _manager.ChapterStage), _manager.RewardText, MessagePopup.RibbonClear)).SetLink(this);
                 return;
             }

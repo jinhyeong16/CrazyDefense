@@ -16,9 +16,11 @@ namespace Game.UI
                 return;
             }
             _window = GetWindow(LobbyWindow.Key);
+            PrefabLoader.Prewarm<IconTile>(IconTile.Auto.Path, GameRoot.Instance.GameConfigDataContainer.Data.PoolUiCount);
             _window.StartClicked += HandleStartClicked;
             _window.HeroClicked += HandleHeroClicked;
             _window.ResetClicked += HandleResetClicked;
+            GetWindow(HeroInfoPopup.Key).LeveledUp += _window.Refresh;
         }
 
         public void EnterLobby()
@@ -49,11 +51,6 @@ namespace Game.UI
 
         private void HandleHeroClicked(HeroData hero)
         {
-            if (hero == null)
-            {
-                GetWindow(HeroInfoPopup.Key).OpenGreatHero();
-                return;
-            }
             GetWindow(HeroInfoPopup.Key).Open(hero);
         }
 

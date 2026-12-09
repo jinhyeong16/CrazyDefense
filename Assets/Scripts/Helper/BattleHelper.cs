@@ -38,9 +38,5 @@ namespace Game.UI
             return loader.Get(System.IO.Path.GetFileName(hero.IconPath) + "_idle_0");
         }
 
-        public static Sprite GetGreatHeroSprite()
-        {
-            return SpriteLoader.Instance.Get(GameRoot.Instance.GreatHero.IconPath);
-        }
     }
 }

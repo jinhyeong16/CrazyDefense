@@ -172,6 +172,20 @@ namespace Game.Battle
             CreateEnemy(enemy, x, y, spawn.Health);
         }
 
+        private const int NumberCacheLimit = 10000;
+
+        private static readonly string[] NumberCache = new string[NumberCacheLimit];
+
+        private static string GetNumberText(double value)
+        {
+            var number = (long)Math.Round(value, MidpointRounding.AwayFromZero);
+            if (number < 0 || number >= NumberCacheLimit)
+            {
+                return number.ToString();
+            }
+            return NumberCache[number] ?? (NumberCache[number] = number.ToString());
+        }
+
         private void CreateEnemy(EnemyData enemy, double x, double y, double health)
         {
             var unit = new BattleUnit
@@ -193,101 +207,6 @@ namespace Game.Battle
             };
             AddUnit(unit);
             UnitSpawned?.Invoke(unit);
-        }
-
-        private void UpdateGreatHero(double dt)
-        {
-            UltimateSeconds = Math.Max(0d, UltimateSeconds - dt);
-            _tauntSeconds = Math.Max(0d, _tauntSeconds - dt);
-            MoveGreatHero(dt);
-            _greatHeroCooldown -= dt;
-            if (_greatHeroCooldown > 0d)
-            {
-                return;
-            }
-
-            var target = FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range);
-            if (target == null)
-            {
-                return;
-            }
-            _greatHeroCooldown = _greatHero.Cooldown;
-            if (Math.Abs(target.X - GreatHeroX) > 0.5d)
-            {
-                GreatHeroFacingX = Math.Sign(target.X - GreatHeroX);
-            }
-            if (_greatHero.AttackType == AttackType.Melee)
-            {
-                SweepByGreatHero(target);
-                return;
-            }
-            var data = GameRoot.Instance.ProjectileDataContainer.Get(_greatHero.ProjectileType);
-            var damage = _greatHero.Attack * _stageMultiplier;
-            if (_greatHero.WeakHealthRate > 0f && target.Health <= target.MaxHealth * _greatHero.WeakHealthRate)
-            {
-                damage *= _greatHero.WeakDamageRate;
-            }
-            SpawnProjectile(data, null, GreatHeroX, GreatHeroY, target, damage, false, false);
-        }
-
-        private void SweepByGreatHero(BattleUnit target)
-        {
-            var style = GameRoot.Instance.AttackStyleDataContainer.Get(_greatHero.AttackStyleId);
-            var damage = _greatHero.Attack * _stageMultiplier;
-            for(int i = 0; i < _unitList.Count; ++i)
-            {
-                var unit = _unitList[i];
-                if (unit.IsEnemy && unit.IsDead == false && IsOnField(unit) && Distance(GreatHeroX, GreatHeroY, unit.X, unit.Y) <= _greatHero.Range + unit.Radius)
-                {
-                    Damage(unit, damage, null, style);
-                }
-            }
-            GreatHeroAttacked?.Invoke(target);
-        }
-
-        public void SendGreatHero(double x, double y)
-        {
-            if (CanAct == false)
-            {
-                return;
-            }
-            _hasGreatHeroOrder = true;
-            _greatHeroHoldRemain = _config.GreatHeroHoldSeconds;
-            _greatHeroOrderX = Math.Min(Math.Max(x, 0d), _config.FieldWidth);
-            _greatHeroOrderY = Math.Min(Math.Max(y, 0d), FieldHeight);
-        }
-
-        private void MoveGreatHero(double dt)
-        {
-            var arrived = Distance(GreatHeroX, GreatHeroY, _greatHeroOrderX, _greatHeroOrderY) <= _config.ArriveDistance;
-            if (_hasGreatHeroOrder && arrived)
-            {
-                if (FindNearest(GreatHeroX, GreatHeroY, true, _greatHero.Range) != null)
-                {
-                    _greatHeroHoldRemain = _config.GreatHeroHoldSeconds;
-                }
-                else
-                {
-                    _greatHeroHoldRemain -= dt;
-                    _hasGreatHeroOrder = _greatHeroHoldRemain > 0d;
-                }
-            }
-            var goalX = _hasGreatHeroOrder ? _greatHeroOrderX : GreatHeroHomeX;
-            var goalY = _hasGreatHeroOrder ? _greatHeroOrderY : GreatHeroHomeY;
-            var distance = Distance(GreatHeroX, GreatHeroY, goalX, goalY);
-            var step = _config.GreatHeroMoveSpeed * dt;
-            if (distance <= step)
-            {
-                GreatHeroX = goalX;
-                GreatHeroY = goalY;
-                return;
-            }
-            if (Math.Abs(goalX - GreatHeroX) > 0.5d)
-            {
-                GreatHeroFacingX = Math.Sign(goalX - GreatHeroX);
-            }
-            GreatHeroX += (goalX - GreatHeroX) / distance * step;
-            GreatHeroY += (goalY - GreatHeroY) / distance * step;
         }
 
         private void AddUnit(BattleUnit unit)
@@ -337,6 +256,11 @@ namespace Game.Battle
                 if (unit.IsEnemy)
                 {
                     UpdateEnemySummon(unit, dt);
+                    UpdateBurn(unit, dt);
+                    if (unit.IsDead)
+                    {
+                        continue;
+                    }
                     unit.DefenseDownSeconds -= dt;
                     if (unit.StunSeconds > 0d)
                     {
@@ -354,6 +278,11 @@ namespace Game.Battle
                     if (unit.IsDead)
                     {
                         continue;
+                    }
+                    if (unit.AmpSeconds > 0d)
+                    {
+                        unit.AmpSeconds -= dt;
+                        unit.AmpElapsed += dt;
                     }
                     if (unit.ShieldSeconds > 0d)
                     {
@@ -383,6 +312,11 @@ namespace Game.Battle
 
         private void UpdateAlly(BattleUnit unit, double dt)
         {
+            if (unit.IsTemp)
+            {
+                UpdateTempAlly(unit, dt);
+                return;
+            }
             if (unit.IsHealer)
             {
                 UpdateHealer(unit);
@@ -408,7 +342,7 @@ namespace Game.Battle
 
         private void UpdateEnemy(BattleUnit unit, double dt)
         {
-            var target = _tauntSeconds > 0d ? null : FindNearest(unit.X, unit.Y, false, double.MaxValue);
+            var target = FindNearest(unit.X, unit.Y, false, double.MaxValue);
             var canAttack = IsOnField(unit);
             if (target != null)
             {
@@ -444,7 +378,7 @@ namespace Game.Battle
             {
                 return;
             }
-            unit.Cooldown = unit.IsEnemy ? unit.AttackInterval : unit.AttackInterval / (1d + _teamSpeed + unit.BuffSpeed + unit.WaveSpeed);
+            unit.Cooldown = unit.IsEnemy ? unit.AttackInterval : unit.AttackInterval / (1d + _teamSpeed + unit.BuffSpeed + unit.WaveSpeed + SpeedExtra(unit));
             UnitAttacked?.Invoke(unit);
             if (unit.IsEnemy)
             {
@@ -518,6 +452,7 @@ namespace Game.Battle
                 var unit = _workList[i];
                 var amount = Math.Ceiling(unit.MaxHealth * rate);
                 unit.Health = Math.Min(unit.MaxHealth, unit.Health + amount);
+                OnHealed(healer, unit);
                 RaiseFloatText(unit.X, unit.Y - unit.Radius, Localization.GetString(LocalKey.Battle_CoinGain, amount), FloatTextType.Heal);
                 UnitHealed?.Invoke(healer, unit);
             }
@@ -531,7 +466,16 @@ namespace Game.Battle
 
         private void AttackByAlly(BattleUnit unit, BattleUnit target)
         {
-            var damage = (HeroHelper.GetBaseAttack(unit.Hero) + unit.FlatAttack) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage + PassiveAttack(unit)) * CritMultiplier(unit);
+            if (TryStepStrike(unit, target))
+            {
+                return;
+            }
+            var damage = (HeroHelper.GetBaseAttack(unit.Hero) + unit.FlatAttack) * GetHeroMultiplier(unit.Hero) * (1d + _teamAttack + unit.BuffDamage + PassiveAttack(unit) + AttackExtra(unit)) * CritMultiplier(unit);
+            damage = ApplyAttackEffects(unit, target, damage);
+            if (TryReleaseAttack(unit, target, damage))
+            {
+                return;
+            }
             var style = HeroHelper.GetAttackStyle(unit.Hero);
             if (unit.Hero.AttackType == AttackType.Melee)
             {
@@ -544,7 +488,7 @@ namespace Game.Battle
             SpawnProjectile(data, style, unit.X, unit.Y, target, damage, false, unit.IsMythic);
         }
 
-        private void SpawnProjectile(ProjectileData data, AttackStyleData style, double x, double y, BattleUnit target, double damage, bool isEnemy, bool isMythic)
+        private void SpawnProjectile(ProjectileData data, AttackStyleData style, double x, double y, BattleUnit target, double damage, bool isEnemy, bool isMythic, bool isVisualOnly = false)
         {
             var projectile = new BattleProjectile
             {
@@ -559,6 +503,7 @@ namespace Game.Battle
                 TargetX = target == null ? StoneX : target.X,
                 TargetY = target == null ? StoneY : target.Y,
                 Damage = damage,
+                IsVisualOnly = isVisualOnly,
             };
             var launchDistance = Math.Max(0.01d, Distance(projectile.X, projectile.Y, projectile.TargetX, projectile.TargetY));
             projectile.DirectionX = (projectile.TargetX - projectile.X) / launchDistance;
@@ -600,6 +545,10 @@ namespace Game.Battle
 
         private void HitProjectile(BattleProjectile projectile)
         {
+            if (projectile.IsVisualOnly)
+            {
+                return;
+            }
             if (projectile.TargetsStone)
             {
                 DamageStone(projectile.Damage);
@@ -651,7 +600,7 @@ namespace Game.Battle
             target.HitFlashSeconds = 1d;
             target.HitProjectile = projectile;
             target.HitStyle = style;
-            RaiseFloatText(target.X, target.Y - target.Radius, damage.ToString("0"), target.IsEnemy ? FloatTextType.EnemyDamage : FloatTextType.AllyDamage);
+            RaiseFloatText(target.X, target.Y - target.Radius, GetNumberText(damage), target.IsEnemy ? FloatTextType.EnemyDamage : FloatTextType.AllyDamage);
             if (target.Health >= 1d)
             {
                 return;
@@ -663,8 +612,15 @@ namespace Game.Battle
             {
                 return;
             }
+            KillEnemy(target, 1d);
+        }
+
+        private void KillEnemy(BattleUnit target, double coinRate)
+        {
+            target.Health = 0d;
+            target.IsDead = true;
             OnEnemyKilled();
-            AddCoin((int)Math.Round(target.Coin * (1d + _waveCoinRate)), target.X, target.Y - target.Radius * 2d);
+            AddCoin((int)Math.Round(target.Coin * (1d + _waveCoinRate) * coinRate), target.X, target.Y - target.Radius * 2d);
             if (target.IsBoss)
             {
                 BannerRaised?.Invoke(Localization.GetString(LocalKey.Battle_BossDefeated), null);

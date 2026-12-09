@@ -39,12 +39,6 @@ namespace Game.DataLoader
         public override string Name => "GradeData";
     }
 
-    public abstract class GreatHeroDataDictionaryContainer
-        : DictionaryContainer<int, GreatHeroData>
-    {
-        public override string Name => "GreatHeroData";
-    }
-
     public abstract class HeroAbilityDataDictionaryContainer
         : DictionaryContainer<int, HeroAbilityData>
     {

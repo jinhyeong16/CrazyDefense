@@ -34,12 +34,12 @@ namespace Game.Battle
         private List<BattleZone> _zoneList = new List<BattleZone>(16);
         private RouletteConfigData _rouletteConfig;
         private HeroConfigData _heroConfig;
-        private GreatHeroData _greatHero;
         private List<BattleUnit> _unitList = new List<BattleUnit>(64);
         private const int GridSize = 1024;
         private int[] _gridHead = new int[GridSize];
         private int[] _gridNext = new int[512];
         private Dictionary<int, List<AbilityMod>> _abilityModDict = new Dictionary<int, List<AbilityMod>>(32);
+        private Dictionary<int, List<HeroAbilityData>> _effectAbilityDict = new Dictionary<int, List<HeroAbilityData>>(32);
         private List<BattleUnit> _allyList = new List<BattleUnit>(32);
         private List<BattleUnit> _enemyList = new List<BattleUnit>(256);
         private List<BattleUnit> _workList = new List<BattleUnit>(16);
@@ -63,7 +63,6 @@ namespace Game.Battle
         private double _waveHealthScale;
         private double _waveAttackScale;
         private int _mainDirection;
-        private double _tauntSeconds;
         private double _teamAttack;
         private double _teamSpeed;
         private double _teamMana;
@@ -72,16 +71,12 @@ namespace Game.Battle
         private double _appliedTeamHealth;
         private List<HealSong> _songList = new List<HealSong>(8);
         private double _enemySlow;
-        private double _greatHeroCooldown;
-        private bool _hasGreatHeroOrder;
-        private double _greatHeroHoldRemain;
-        private double _greatHeroOrderX;
-        private double _greatHeroOrderY;
         private double _heroWeightTotal;
 
         public event Action<BattleUnit> UnitSpawned;
         public event Action<AreaEffectType, double, double, double> AreaEffectRaised;
         public event Action<BattleUnit> UnitRemoved;
+        public event Action<BattleUnit> UnitUpgraded;
         public event Action<BattleUnit> UnitAttacked;
         public event Action<BattleUnit, BattleUnit> UnitHealed;
         public event Action<BattleProjectile> ProjectileSpawned;
@@ -92,7 +87,8 @@ namespace Game.Battle
 
         public string RewardText { get; private set; }
         public event Action StoneDamaged;
-        public event Action<BattleUnit> GreatHeroAttacked;
+        public event Action<BattleUnit> SkillCast;
+        public event Action<BattleUnit> SkillHit;
         public event Action<BattleUnit, int, RouletteCell> HeroSummoned;
         public event Action<BattleUnit> HeroMerged;
 
@@ -115,12 +111,6 @@ namespace Game.Battle
         public double StoneX { get; private set; }
         public double StoneY { get; private set; }
         public double StoneRadius { get; private set; }
-        public double GreatHeroX { get; private set; }
-        public double GreatHeroFacingX { get; private set; } = 1d;
-        public double GreatHeroY { get; private set; }
-        public double GreatHeroHomeX { get; private set; }
-        public double GreatHeroHomeY { get; private set; }
-        public double UltimateSeconds { get; private set; }
 
         public IReadOnlyList<BattleUnit> UnitList => _unitList;
         public IReadOnlyList<BattleUnit> BenchList => _benchArray;
@@ -170,10 +160,9 @@ namespace Game.Battle
             _monster = root.MonsterConfigDataContainer.Data;
             _rouletteConfig = root.RouletteConfigDataContainer.Data;
             _heroConfig = root.HeroConfigDataContainer.Data;
-            _greatHero = root.GreatHero;
             StageNumber = stageNumber;
             Stage = root.StageDataContainer.Get((stageNumber - 1) / _config.ChapterStageCount + 1);
-            _stageMultiplier = Math.Pow(_config.StageMultiplier, stageNumber - 1);
+            _stageMultiplier = Stage.HealthRate * Math.Pow(_config.StageMultiplier, ChapterStage - 1);
             _chapterStage = root.ChapterStageDataContainer.Get(ChapterStage);
             BuildStageEnemies();
             _zoneList.Clear();
@@ -185,6 +174,9 @@ namespace Game.Battle
             _unitList.Clear();
             _allyList.Clear();
             _abilityModDict.Clear();
+            _effectAbilityDict.Clear();
+            _performSeconds = 0d;
+            _performOwner = null;
             _enemyList.Clear();
             for(int i = 0; i < _projectileList.Count; ++i)
             {
@@ -218,15 +210,11 @@ namespace Game.Battle
             WaveIndex = 0;
             WaveSeconds = 0d;
             _mythicMultiplier = 1d;
-            _greatHeroCooldown = 0d;
-            _hasGreatHeroOrder = false;
             _battleSeconds = 0d;
-            _tauntSeconds = 0d;
             _teamHealth = 0d;
             _appliedTeamHealth = 0d;
             _songList.Clear();
             StoneHealth = _config.SummonStoneHealth;
-            UltimateSeconds = _greatHero.UltimateStartCooldown;
             RewardOffer = null;
 
             for(int row = 0; row < RouletteEvaluator.RowCount; ++row)
@@ -288,7 +276,12 @@ namespace Game.Battle
             var rate = GetLevelMultiplier(upgrade.Id) / before;
             for(int i = 0; i < _unitList.Count; ++i)
             {
-                ScaleHealth(_unitList[i], upgrade.Id, rate);
+                var unit = _unitList[i];
+                ScaleHealth(unit, upgrade.Id, rate);
+                if (unit.IsEnemy == false && unit.IsTemp == false && unit.IsDead == false && unit.CellIndex >= 0 && HeroHelper.GetGrade(unit.Hero).UpgradeId == upgrade.Id)
+                {
+                    UnitUpgraded?.Invoke(unit);
+                }
             }
             for(int i = 0; i < _benchArray.Length; ++i)
             {
@@ -401,41 +394,6 @@ namespace Game.Battle
             return outcome;
         }
 
-        public bool CastUltimate()
-        {
-            if (CanAct == false || UltimateSeconds > 0d)
-            {
-                return false;
-            }
-
-            _workList.Clear();
-            for(int i = 0; i < _unitList.Count; ++i)
-            {
-                var unit = _unitList[i];
-                if (unit.IsEnemy && unit.IsDead == false && IsOnField(unit))
-                {
-                    _workList.Add(unit);
-                }
-            }
-            if (_workList.Count == 0)
-            {
-                RaiseFloatText(NoticeX, NoticeY, Localization.GetString(LocalKey.Battle_NoEnemyInRange), FloatTextType.Warning);
-                return false;
-            }
-
-            UltimateSeconds = _greatHero.UltimateCooldown;
-            _tauntSeconds = _greatHero.UltimateDuration;
-            if (_greatHero.UltimateDamage > 0f)
-            {
-                for(int i = 0; i < _workList.Count; ++i)
-                {
-                    Damage(_workList[i], _greatHero.UltimateDamage);
-                }
-            }
-            RaiseFloatText(GreatHeroX, GreatHeroY - _greatHero.Radius * 2d, _greatHero.UltimateName, FloatTextType.Notice);
-            return true;
-        }
-
         public void ClaimRewardHero(HeroData hero)
         {
             GiveHero(hero);
@@ -485,10 +443,10 @@ namespace Game.Battle
             }
 
             UpdateTeamPassives();
-            UpdateGreatHero(dt);
             UpdateSummon(dt);
             UpdateUnits(dt);
             UpdateSongs(dt);
+            UpdatePerform(dt);
             UpdateZones(dt);
             if (Phase == BattlePhaseType.Ended)
             {
@@ -559,11 +517,6 @@ namespace Game.Battle
             StoneX = centerX;
             StoneY = centerY + slotHeight * _config.StoneYOffsetRate;
             StoneRadius = radius * _config.StoneRadiusRate;
-            GreatHeroHomeX = centerX;
-            GreatHeroHomeY = centerY + slotHeight * _config.GreatHeroYOffsetRate;
-            GreatHeroX = GreatHeroHomeX;
-            GreatHeroFacingX = 1d;
-            GreatHeroY = GreatHeroHomeY;
 
             var columnArray = new[]
             {

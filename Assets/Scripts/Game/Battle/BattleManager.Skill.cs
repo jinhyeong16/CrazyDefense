@@ -50,7 +50,7 @@ namespace Game.Battle
 
         private double Chance(BattleUnit unit, SkillData skill)
         {
-            return ApplyMods(unit.Hero, skill, SkillParam.Chance, skill.GetChance(_heroConfig.SkillDefaultChance));
+            return ApplyMods(unit.Hero, skill, SkillParam.Chance, skill.GetChance(_heroConfig.SkillDefaultChance)) + (_performSeconds > 0d ? _performChance : 0d);
         }
 
         private void UpdateTeamPassives()
@@ -75,30 +75,27 @@ namespace Game.Battle
                     {
                         continue;
                     }
-                    var description = skill.Description;
-                    if (description.Contains("모든 아군") && description.Contains("공격력"))
+                    switch (skill.SkillEffectType)
                     {
-                        _teamAttack += Param(unit, skill, SkillParam.AttackBonus) / 100d;
-                    }
-                    if (description.Contains("모든 아군") && description.Contains("공격속도"))
-                    {
-                        _teamSpeed += Param(unit, skill, SkillParam.SpeedBonus) / 100d;
-                    }
-                    if (description.Contains("모든 아군") && description.Contains("마나 회복 속도"))
-                    {
-                        _teamMana += Param(unit, skill, SkillParam.ManaRegen) / 100d;
-                    }
-                    if (description.Contains("모든 몬스터") && description.Contains("방어력"))
-                    {
-                        _enemyDefenseDown += Param(unit, skill, SkillParam.Defense) / 100d;
+                        case SkillEffectType.TeamAttack:
+                            _teamAttack += Param(unit, skill, SkillParam.AttackBonus) / 100d;
+                            break;
+                        case SkillEffectType.TeamSpeed:
+                            _teamSpeed += Param(unit, skill, SkillParam.SpeedBonus) / 100d;
+                            break;
+                        case SkillEffectType.TeamMana:
+                            _teamMana += Param(unit, skill, SkillParam.ManaRegen) / 100d;
+                            break;
+                        case SkillEffectType.EnemyDefenseDown:
+                            _enemyDefenseDown += Param(unit, skill, SkillParam.Defense) / 100d;
+                            break;
+                        case SkillEffectType.EnemySlow:
+                            _enemySlow = Math.Max(_enemySlow, Param(unit, skill, SkillParam.Slow) / 100d);
+                            break;
                     }
                     if (skill.HasParam(SkillParam.MaxHealth))
                     {
                         _teamHealth += Param(unit, skill, SkillParam.MaxHealth) / 100d;
-                    }
-                    if (description.Contains("모든 몬스터") && description.Contains("이동속도"))
-                    {
-                        _enemySlow = Math.Max(_enemySlow, Param(unit, skill, SkillParam.Slow) / 100d);
                     }
                 }
             }
@@ -206,21 +203,25 @@ namespace Game.Battle
             }
 
             unit.Mana += _heroConfig.ManaPerAttack * (1d + _teamMana);
+            OnAttackEffects(unit, target);
+            var isReleaseOwner = FindEffectSkill(unit, SkillEffectType.Release) != null;
             for(int i = 0; i < unit.SkillList.Count; ++i)
             {
                 var skill = unit.SkillList[i];
-                if (CanCast(unit, skill) == false)
+                if (skill.SkillEffectType != SkillEffectType.None)
+                {
+                    TriggerEffectSkill(unit, skill, i, target);
+                    continue;
+                }
+                if (CanCast(unit, skill) == false && (isReleaseOwner == false || skill.IsProc == false))
                 {
                     continue;
                 }
 
                 if (skill.IsUltimate)
                 {
-                    var isReady = unit.Hero.Mana > 0f ? unit.Mana >= unit.Hero.Mana * (1d + Param(unit, skill, SkillParam.ManaCost)) : skill.Cooldown > 0f && _battleSeconds >= unit.SkillReadyAt[i];
-                    if (isReady)
+                    if (TryUseUltimate(unit, skill, i))
                     {
-                        unit.Mana = unit.Hero.Mana > 0f ? 0d : unit.Mana;
-                        unit.SkillReadyAt[i] = _battleSeconds + skill.Cooldown;
                         CastSkill(unit, skill, target);
                     }
                     continue;
@@ -237,6 +238,18 @@ namespace Game.Battle
             }
         }
 
+        private bool TryUseUltimate(BattleUnit unit, SkillData skill, int index)
+        {
+            var isReady = unit.Hero.Mana > 0f ? unit.Mana >= unit.Hero.Mana * (1d + Param(unit, skill, SkillParam.ManaCost)) : skill.Cooldown > 0f && _battleSeconds >= unit.SkillReadyAt[index];
+            if (isReady == false)
+            {
+                return false;
+            }
+            unit.Mana = unit.Hero.Mana > 0f ? 0d : unit.Mana;
+            unit.SkillReadyAt[index] = _battleSeconds + skill.Cooldown;
+            return true;
+        }
+
         private bool CanCast(BattleUnit unit, SkillData skill)
         {
             return Param(unit, skill, SkillParam.Damage) > 0d || Param(unit, skill, SkillParam.Stun) > 0d || Param(unit, skill, SkillParam.Slow) > 0d
@@ -246,7 +259,9 @@ namespace Game.Battle
         private void CastSkill(BattleUnit unit, SkillData skill, BattleUnit target)
         {
             RaiseFloatText(unit.X, unit.Y - unit.Radius * 2d, skill.Name, FloatTextType.Notice);
+            SkillCast?.Invoke(unit);
             OnSkillCast(unit);
+            OnAbilityCast(unit, skill);
             if (skill.IsCoin)
             {
                 AddCoin((int)Param(unit, skill, SkillParam.Count), unit.X, unit.Y - unit.Radius * 2d);
@@ -269,6 +284,8 @@ namespace Game.Battle
 
             var radius = _heroConfig.SkillSplashRadius * (1d + Param(unit, skill, SkillParam.AreaRadius));
             var defenseDown = Param(unit, skill, SkillParam.Defense) / 100d;
+            var flame = FindEffectSkill(unit, SkillEffectType.Flame);
+            var burn = FindAbility(unit.Hero, AbilityEffectType.BombBurn, skill.Id);
             _workList.Clear();
             for(int i = 0; i < _unitList.Count; ++i)
             {
@@ -288,6 +305,7 @@ namespace Game.Battle
             for(int i = 0; i < _workList.Count; ++i)
             {
                 var enemy = _workList[i];
+                SkillHit?.Invoke(enemy);
                 if (stun > 0d)
                 {
                     enemy.StunSeconds = Math.Max(enemy.StunSeconds, stun);
@@ -304,7 +322,17 @@ namespace Game.Battle
                 }
                 if (damage > 0d)
                 {
-                    Damage(enemy, damage);
+                    var hit = damage;
+                    if (flame != null)
+                    {
+                        hit += FlameExtra(unit, flame, enemy);
+                    }
+                    Damage(enemy, hit);
+                    if (burn != null && enemy.IsDead == false)
+                    {
+                        enemy.BurnSeconds = burn.EffectSub;
+                        enemy.BurnDamage = damage * burn.EffectValue / 100d;
+                    }
                 }
             }
         }

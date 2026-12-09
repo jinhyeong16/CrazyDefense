@@ -7,19 +7,19 @@ namespace Game.UI
 {
     public static class EffectHelper
     {
-        public const string WorldHit = "World/Effect/fx_hit";
-        public const string WorldSlash = "World/Effect/fx_slash";
+        public const string WorldHitSword = "World/Effect/fx_hit_sword";
         public const string WorldHitArrow = "World/Effect/fx_hit_arrow";
         public const string WorldHitMagic = "World/Effect/fx_hit_magic";
-        public const string WorldHitDark = "World/Effect/fx_hit_dark";
-        public const string WorldHealGround = "World/Effect/fx_heal_ground";
+        public const string WorldHeal = "World/Effect/fx_heal";
+        public const string WorldTelegraph = "World/Effect/fx_telegraph";
         public const string WorldPoof = "World/Effect/fx_poof";
         public const string WorldExplosion = "World/Effect/fx_explosion";
         public const string WorldMerge = "World/Effect/fx_merge";
+        public const string WorldSkillBurst = "World/Effect/fx_skill_burst";
+        public const string WorldSkillAura = "World/Effect/fx_skill_aura";
         public const string WorldCoreGlow = "World/Effect/fx_core_glow";
         public const string WorldCoreBreak = "World/Effect/fx_core_break";
         public const string WorldCoreBreakEnd = "World/Effect/fx_core_break_end";
-        public const string UIWin = "UI/Effect/fx_win";
         public const string UISlotWin = "UI/Effect/fx_slot_win";
         public const string UISummon = "UI/Effect/fx_summon";
         public const string UITrail = "UI/Effect/fx_trail";
@@ -33,44 +33,56 @@ namespace Game.UI
             }
             if (projectile == null)
             {
-                return WorldSlash;
+                return WorldHitSword;
             }
             switch (projectile.ProjectileType)
             {
-                case ProjectileType.Arrow: return WorldHitArrow;
-                case ProjectileType.Bullet: return WorldHit;
+                case ProjectileType.Arrow:
+                case ProjectileType.Bullet: return WorldHitArrow;
                 case ProjectileType.Rocket: return WorldExplosion;
-                case ProjectileType.Sphere: return WorldHitMagic;
-                case ProjectileType.Dark: return WorldHitDark;
+                case ProjectileType.Sphere:
+                case ProjectileType.Dark: return WorldHitMagic;
                 default: return null;
             }
         }
 
         public static int WorldActiveCount;
 
-        public static void PlayWorld(string path, Transform parent, Vector3 localPosition, float size, Transform follow = null, bool isScaled = false)
+        public static void PlayWorld(string path, Transform parent, Vector3 localPosition, float size, Transform follow = null, bool isScaled = false, Vector3 followOffset = default)
         {
             if (WorldActiveCount >= GameRoot.Instance.GameConfigDataContainer.Data.BattleWorldEffectLimit)
             {
                 return;
             }
             ++WorldActiveCount;
-            var effect = PrefabLoader.Get<FlipbookEffect>(path);
+            var effect = PrefabLoader.Get<ParticleFx>(path);
             effect.IsCounted = true;
             effect.CachedTransform.SetParent(parent, false);
             effect.CachedTransform.localPosition = localPosition;
             effect.gameObject.SetActive(true);
             effect.Play(size, isScaled);
-            effect.Follow(follow);
+            effect.Follow(follow, followOffset);
         }
 
-        public static FlipbookEffect PlayUI(string path, Transform parent, Vector3 worldPosition, float size)
+        public static ParticleFx PlayUIAttached(string path, Transform parent, float size)
         {
-            var effect = PrefabLoader.Get<FlipbookEffect>(path);
+            var effect = PrefabLoader.Get<ParticleFx>(path);
+            effect.CachedTransform.SetParent(parent, false);
+            effect.CachedTransform.localPosition = Vector3.zero;
+            effect.SetCanvasSorting(parent);
+            effect.gameObject.SetActive(true);
+            effect.Play(size, false);
+            return effect;
+        }
+
+        public static ParticleFx PlayUI(string path, Transform parent, Vector3 worldPosition, float size)
+        {
+            var effect = PrefabLoader.Get<ParticleFx>(path);
             effect.CachedTransform.SetParent(parent, false);
             effect.CachedTransform.position = new Vector3(worldPosition.x, worldPosition.y, parent.position.z);
+            effect.SetCanvasSorting(parent);
             effect.gameObject.SetActive(true);
-            effect.Play(size);
+            effect.Play(size, false);
             return effect;
         }
     }

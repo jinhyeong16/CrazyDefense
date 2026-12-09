@@ -16,6 +16,7 @@ namespace Game.DataLoader
         [JsonProperty("BackdropPath")] public string BackdropPath { get; private set; }
         [JsonProperty("GroundPath")] public string GroundPath { get; private set; }
         [JsonProperty("DirtPath")] public string DirtPath { get; private set; }
+        [JsonProperty("HealthRate")] public float HealthRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

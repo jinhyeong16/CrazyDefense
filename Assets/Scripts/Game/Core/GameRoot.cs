@@ -11,15 +11,6 @@ namespace Game.Core
         public EnemyDataContainer EnemyDataContainer => GetContainer<EnemyDataContainer>();
         public GameConfigDataContainer GameConfigDataContainer => GetContainer<GameConfigDataContainer>();
         public GradeDataContainer GradeDataContainer => GetContainer<GradeDataContainer>();
-        public GreatHeroDataContainer GreatHeroDataContainer => GetContainer<GreatHeroDataContainer>();
-        public GreatHeroData GreatHero
-        {
-            get
-            {
-                var savedId = GameManager.Instance.SaveMgr.GreatHeroId;
-                return GreatHeroDataContainer.Get(GreatHeroDataContainer.ContainsKey(savedId) ? savedId : BattleConfigDataContainer.Data.GreatHeroId);
-            }
-        }
         public HeroConfigDataContainer HeroConfigDataContainer => GetContainer<HeroConfigDataContainer>();
         public HeroDataContainer HeroDataContainer => GetContainer<HeroDataContainer>();
         public ProjectileDataContainer ProjectileDataContainer => GetContainer<ProjectileDataContainer>();

@@ -18,7 +18,25 @@ namespace Game.World
         private float _runElapsed;
         private float _attackRemain;
 
+        private static readonly System.Collections.Generic.Dictionary<string, Sprite[][]> FrameCache = new System.Collections.Generic.Dictionary<string, Sprite[][]>(128, System.StringComparer.Ordinal);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatic()
+        {
+            FrameCache.Clear();
+        }
+
         public static UnitSpriteAnim Create(string iconPath, float idleFrameSeconds, float runFrameSeconds, float attackFrameSeconds)
+        {
+            if (FrameCache.TryGetValue(iconPath, out var frames) == false)
+            {
+                frames = Build(iconPath);
+                FrameCache[iconPath] = frames;
+            }
+            return frames == null ? null : new UnitSpriteAnim(frames[0], frames[1], frames[2], idleFrameSeconds, runFrameSeconds, attackFrameSeconds);
+        }
+
+        private static Sprite[][] Build(string iconPath)
         {
             var name = System.IO.Path.GetFileName(iconPath);
             var run = Collect(name + "_run_");
@@ -32,7 +50,7 @@ namespace Game.World
             {
                 idle = Collect(name + "_");
             }
-            return idle.Length == 0 ? null : new UnitSpriteAnim(idle, run, attack, idleFrameSeconds, runFrameSeconds, attackFrameSeconds);
+            return idle.Length == 0 ? null : new[] { idle, run, attack };
         }
 
         private UnitSpriteAnim(Sprite[] idle, Sprite[] run, Sprite[] attack, float idleFrameSeconds, float runFrameSeconds, float attackFrameSeconds)

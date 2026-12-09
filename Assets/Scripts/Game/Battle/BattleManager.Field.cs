@@ -52,11 +52,6 @@ namespace Game.Battle
             return best;
         }
 
-        public bool IsGreatHeroAt(double x, double y)
-        {
-            return Distance(GreatHeroX, GreatHeroY, x, y) < _config.GreatHeroPickRadius;
-        }
-
         public int FindNearestCell(double x, double y, bool onlyFree, HeroData hero = null)
         {
             var best = -1;
@@ -176,6 +171,7 @@ namespace Game.Battle
                 for(int i = 0; i < moveList.Count; ++i)
                 {
                     SetCell(moveList[i], cellIndex);
+                    moveList[i].StepReady = true;
                 }
                 return;
             }
@@ -185,6 +181,7 @@ namespace Game.Battle
             {
                 moveList[i].CellIndex = -1;
                 SetCell(moveList[i], cellIndex);
+                moveList[i].StepReady = true;
             }
         }
 
@@ -467,7 +464,7 @@ namespace Game.Battle
             var count = 0;
             for(int i = 0; i < _unitList.Count; ++i)
             {
-                if (_unitList[i].IsEnemy == false && _unitList[i].IsDead == false)
+                if (_unitList[i].IsEnemy == false && _unitList[i].IsDead == false && _unitList[i].IsTemp == false)
                 {
                     ++count;
                 }

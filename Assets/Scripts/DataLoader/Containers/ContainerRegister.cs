@@ -9,7 +9,6 @@ namespace Game.DataLoader
             manager.Register(new EnemyDataContainer());
             manager.Register(new GameConfigDataContainer());
             manager.Register(new GradeDataContainer());
-            manager.Register(new GreatHeroDataContainer());
             manager.Register(new HeroConfigDataContainer());
             manager.Register(new HeroDataContainer());
             manager.Register(new ProjectileDataContainer());

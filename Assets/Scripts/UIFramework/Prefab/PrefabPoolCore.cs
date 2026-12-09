@@ -9,10 +9,37 @@ namespace Game.UIFramework
         private Transform _root;
         private Dictionary<string, Stack<BaseComponent>> _keyPooledDict = new Dictionary<string, Stack<BaseComponent>>();
         private Dictionary<BaseComponent, string> _baseComponentActivePathDict = new Dictionary<BaseComponent, string>();
+        private Dictionary<string, GameObject> _prefabDict = new Dictionary<string, GameObject>();
+        private List<BaseComponent> _warmList = new List<BaseComponent>(64);
 
         public PrefabPoolCore(Transform root)
         {
             _root = root;
+        }
+
+        private bool _isWarming;
+        private readonly System.Collections.Generic.HashSet<string> _createdPathSet = new System.Collections.Generic.HashSet<string>();
+
+        public void Prewarm<T>(string path, int count, System.Action<T> onWarm = null) where T : BaseComponent
+        {
+            _warmList.Clear();
+            _isWarming = true;
+            for(int i = 0; i < count; ++i)
+            {
+                var comp = Get<T>(path);
+                if (comp == null)
+                {
+                    break;
+                }
+                onWarm?.Invoke(comp);
+                _warmList.Add(comp);
+            }
+            _isWarming = false;
+            for(int i = 0; i < _warmList.Count; ++i)
+            {
+                Release(_warmList[i]);
+            }
+            _warmList.Clear();
         }
 
         public T Get<T>(string path) where T : BaseComponent
@@ -79,13 +106,21 @@ namespace Game.UIFramework
 
         private T CreateNew<T>(string path) where T : BaseComponent
         {
-            var prefab = Resources.Load<GameObject>(path);
-            if (prefab == null)
+            if (_prefabDict.TryGetValue(path, out var prefab) == false)
             {
-                Log.Error($"PrefabPool: {typeof(T).Name} Prefab not found at path: {path}");
-                return null;
+                prefab = Resources.Load<GameObject>(path);
+                if (prefab == null)
+                {
+                    Log.Error($"PrefabPool: {typeof(T).Name} Prefab not found at path: {path}");
+                    return null;
+                }
+                _prefabDict[path] = prefab;
             }
 
+            if (_createdPathSet.Add(path) == false && _isWarming == false)
+            {
+                Log.Warning($"PrefabPool: pool empty, expanded {path}. Raise the Pool* count in GameConfigData");
+            }
             var instance = Object.Instantiate(prefab, _root);
             instance.name = prefab.name;
 

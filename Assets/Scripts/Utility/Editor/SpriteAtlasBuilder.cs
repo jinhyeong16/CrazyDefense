@@ -79,11 +79,11 @@ namespace Game.Utility.Editor
             var asset = new SpriteAtlasAsset();
             SetSourcesUncompressed(objectList);
             asset.Add(objectList.ToArray());
-            asset.SetIncludeInBuild(includeInBuild);
             SpriteAtlasAsset.Save(asset, path);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
 
             var importer = (SpriteAtlasImporter)AssetImporter.GetAtPath(path);
+            importer.includeInBuild = includeInBuild;
             var packing = importer.packingSettings;
             packing.enableRotation = false;
             packing.enableTightPacking = false;

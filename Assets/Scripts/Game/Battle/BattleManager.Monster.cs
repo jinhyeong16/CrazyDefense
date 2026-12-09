@@ -127,7 +127,7 @@ namespace Game.Battle
         private void AttackByEnemy(BattleUnit unit, BattleUnit target, bool isStone)
         {
             var m = _monster;
-            var damage = isStone && _tauntSeconds > 0d ? 0d : unit.Attack;
+            var damage = unit.Attack;
             var x = target == null ? StoneX : target.X;
             var y = target == null ? StoneY : target.Y;
             switch (unit.Enemy.AttackPattern)
@@ -187,7 +187,7 @@ namespace Game.Battle
             }
             if (Distance(StoneX, StoneY, x, y) <= radius + StoneRadius)
             {
-                DamageStone(_tauntSeconds > 0d ? 0d : damage);
+                DamageStone(damage);
             }
         }
 
