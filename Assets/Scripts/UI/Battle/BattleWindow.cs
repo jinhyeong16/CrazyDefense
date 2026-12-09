@@ -256,6 +256,7 @@ namespace Game.UI
             _fieldInput.Dragged += HandleFieldDragged;
             _fieldInput.Released += HandleFieldReleased;
             _roulettePanel.SpinStarted += _slotDirector.BeginSpin;
+            _roulettePanel.SpinStopped += _slotDirector.EndGlow;
             _roulettePanel.ReelStopped += HandleReelStopped;
             _roulettePanel.ReachStarted += HandleReachStarted;
             _roulettePanel.ReachBeat += _slotDirector.ShakeSmall;

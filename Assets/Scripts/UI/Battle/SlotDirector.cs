@@ -72,7 +72,16 @@ namespace Game.UI
         {
             _isReach = false;
             SetFocus(1f, 0f);
-            _glowHandle?.Kill();
+            EndGlow();
+        }
+
+        public void EndGlow()
+        {
+            if (_glowHandle == null)
+            {
+                return;
+            }
+            _glowHandle.Kill();
             _glowHandle = null;
             Tween.Fade(_frameGlow, 0f, Config.SlotDirectorFrameGlowFadeSeconds).SetLink(_frameGlow);
         }

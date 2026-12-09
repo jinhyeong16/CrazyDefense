@@ -58,6 +58,31 @@ namespace Game.UI
             }
         }
 
+        public void FadeOut()
+        {
+            if (_winGlow.gameObject.activeSelf == false && _hotMark.activeSelf == false && _group.alpha >= 1f && RectTransform.localScale == Vector3.one)
+            {
+                return;
+            }
+            Tween.Kill(this);
+            var glowAlpha = _winGlow.color.a;
+            var groupAlpha = _group.alpha;
+            var scale = RectTransform.localScale.x;
+            _hotMark.SetActive(false);
+            Tween.Value(1f, 0f, Config.RouletteCellFadeSeconds, rate =>
+            {
+                var color = _winGlow.color;
+                color.a = glowAlpha * rate;
+                _winGlow.color = color;
+                _group.alpha = Mathf.Lerp(1f, groupAlpha, rate);
+                RectTransform.localScale = Vector3.one * Mathf.Lerp(1f, scale, rate);
+            }).SetOnComplete(() =>
+            {
+                _winGlow.gameObject.SetActive(false);
+                _icon.color = _idleColor;
+            }).SetLink(this);
+        }
+
         private void HandleScale(float scale)
         {
             RectTransform.localScale = Vector3.one * scale;

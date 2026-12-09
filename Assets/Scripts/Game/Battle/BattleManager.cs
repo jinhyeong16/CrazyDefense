@@ -471,8 +471,11 @@ namespace Game.Battle
             double dt = deltaTime;
             _battleSeconds += dt;
             WaveSeconds += dt;
-            UpdateSpawn();
-            if (WaveSeconds >= _spawn.WaveSeconds)
+            if (IsTestMode == false)
+            {
+                UpdateSpawn();
+            }
+            if (IsTestMode == false && WaveSeconds >= _spawn.WaveSeconds)
             {
                 AdvanceWave();
                 if (Phase == BattlePhaseType.Ended)

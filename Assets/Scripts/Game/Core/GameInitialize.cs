@@ -70,9 +70,12 @@ namespace Game.Core
             AddManagement<BattleManagement>().BindObjectRoot(_objectRoot);
             BaseManagement.Get<LobbyManagement>().Prepare();
             _titleWindow.CompleteTask();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            new GameObject("CheatWindow").AddComponent<CheatWindow>();
+#endif
         }
 
-        private void HandleTitleRevealed()
+        protected virtual void HandleTitleRevealed()
         {
             BaseManagement.Get<LobbyManagement>().EnterLobby();
         }

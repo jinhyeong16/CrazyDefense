@@ -115,7 +115,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -89}
-  m_SizeDelta: {x: 190, y: 170}
+  m_SizeDelta: {x: 190, y: 156}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6754222411989163100
 CanvasRenderer:
@@ -155,16 +155,6 @@ MonoBehaviour:
   _group: {fileID: 2802707797425992984}
   _idleColor: {r: 0.6, g: 0.6, b: 0.66, a: 1}
   _litColor: {r: 1, g: 1, b: 1, a: 1}
-  _loseAlpha: 0.4
-  _popScale: 1.2
-  _winScale: 1.05
-  _popSeconds: 0.25
-  _hotPulseSeconds: 0.32
-  _hotPulseScale: 1.06
-  _glowPulseSeconds: 0.9
-  _glowMinimumAlpha: 0.65
-  _blurStretch: 1.5
-  _blurAlpha: 0.6
 --- !u!1 &2494305351468560985
 GameObject:
   m_ObjectHideFlags: 0

@@ -141,7 +141,7 @@
         "BattleWindowTooltipPadding": 24,
         "BattleWindowTooltipGap": 12,
         "FloatTextSpreadX": 6,
-        "FloatTextOutlineWidth": 0.3,
+        "FloatTextOutlineWidth": 0.5,
         "UnitVisualHitFlash": 1,
         "BattleWorldDirtRate": 1.3,
         "BattleWindowDenyShakeSeconds": 0.4,
@@ -205,6 +205,9 @@
         "BattleWorldAreaEffectRate": 2.4,
         "UnitVisualHiddenAlpha": 0.35,
         "BattleWorldEffectLimit": 80,
+        "ProjectileTrailSeconds": 0.12,
+        "ProjectileTrailAlpha": 0.7,
+        "RouletteCellFadeSeconds": 0.2,
         "FilePath": "Config/GameConfigData",
         "FolderPath": "Config"
     }

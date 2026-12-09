@@ -210,6 +210,9 @@ namespace Game.DataLoader
         [JsonProperty("BattleWorldAreaEffectRate")] public float BattleWorldAreaEffectRate { get; private set; }
         [JsonProperty("UnitVisualHiddenAlpha")] public float UnitVisualHiddenAlpha { get; private set; }
         [JsonProperty("BattleWorldEffectLimit")] public int BattleWorldEffectLimit { get; private set; }
+        [JsonProperty("ProjectileTrailSeconds")] public float ProjectileTrailSeconds { get; private set; }
+        [JsonProperty("ProjectileTrailAlpha")] public float ProjectileTrailAlpha { get; private set; }
+        [JsonProperty("RouletteCellFadeSeconds")] public float RouletteCellFadeSeconds { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

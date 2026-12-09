@@ -198,6 +198,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: ToastBGPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 4255583669354903215, guid: 4e81af9228e02b044b10b9c25aa16312, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
+    - target: {fileID: 4255583669354903215, guid: 4e81af9228e02b044b10b9c25aa16312, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -459123462830436495, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -311,6 +319,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8741160530436379688, guid: 1242f17bbe96f9d4bbc75e4f52ff8f84, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
+    - target: {fileID: 8741160530436379688, guid: 1242f17bbe96f9d4bbc75e4f52ff8f84, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -459123462830436495, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -8,7 +8,7 @@ using Game.UIFramework;
 
 namespace Game.UI
 {
-    public class IconTile : BaseComponent
+    public class IconTile : BaseComponent, IRecyclableItem
     {
         private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
 

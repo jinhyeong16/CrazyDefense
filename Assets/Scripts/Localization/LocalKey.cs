@@ -68,8 +68,8 @@ namespace Game
         Battle_MythicGained,  // 신화 획득!
         Battle_MergeName,  // {0} 합성
         Battle_MergeRandom,  // {0} 무작위
-        Battle_Owned,  // 보유
-        Battle_NotOwned,  // 미보유
+        Battle_Owned,  // 등록
+        Battle_NotOwned,  // 미등록
         Battle_Count,  // {0} / {1}
         Battle_Reach,  // 과연!!
         Battle_Hit,  // 대박!

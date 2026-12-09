@@ -9,17 +9,16 @@ using Game.UIFramework;
 
 namespace Game.UI
 {
-    public class CraftPanel : BaseComponent
+    public class CraftPanel : BaseComponent, IRecyclableScrollDataSource
     {
         [SerializeField] private RectTransform _cardRect;
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private IconTile[] _materialTileArray;
         [SerializeField] private Image _resultIcon;
         [SerializeField] private Button _summonButton;
-        [SerializeField] private Transform _listRoot;
+        [SerializeField] private RecyclableGrid _list;
 
         private List<CraftEntry> _entryList = new List<CraftEntry>(32);
-        private List<IconTile> _tileList = new List<IconTile>(32);
         private HeroData _selectedHero;
         private int _signature;
 
@@ -29,11 +28,11 @@ namespace Game.UI
             _signature = 0;
             gameObject.SetActive(true);
             Refresh();
+            _list.ScrollToIndex(0);
         }
 
         public void Close()
         {
-            ReleaseTiles();
             gameObject.SetActive(false);
         }
 
@@ -51,18 +50,24 @@ namespace Game.UI
             }
             _signature = signature;
 
-            ReleaseTiles();
-            for(int i = 0; i < _entryList.Count; ++i)
-            {
-                var entry = _entryList[i];
-                var tile = IconTile.Auto.CreateForUI(_listRoot);
-                tile.SetHero(entry.Hero);
-                tile.SetName(Localization.GetString(LocalKey.Battle_Progress, Mathf.FloorToInt(GetProgress(entry) * 100f)));
-                tile.SetState(entry.IsReady, entry == selected, false);
-                tile.Clicked += HandleTileClicked;
-                _tileList.Add(tile);
-            }
+            _list.Reload();
             ShowCard(selected, manager.CanAct);
+        }
+
+        public int GetItemCount()
+        {
+            return _entryList.Count;
+        }
+
+        public void CreateCell(IRecyclableItem cell, int index)
+        {
+            var tile = (IconTile)cell;
+            var entry = _entryList[index];
+            tile.SetHero(entry.Hero);
+            tile.SetName(Localization.GetString(LocalKey.Battle_Progress, Mathf.FloorToInt(GetProgress(entry) * 100f)));
+            tile.SetState(entry.IsReady, entry.Hero == _selectedHero, false);
+            tile.Clicked -= HandleTileClicked;
+            tile.Clicked += HandleTileClicked;
         }
 
         public void Execute()
@@ -74,6 +79,7 @@ namespace Game.UI
         {
             base.Awake();
             _summonButton.onClick.AddListener(HandleSummonClicked);
+            _list.Initialize(this);
         }
 
         private CraftEntry FindSelected()
@@ -146,16 +152,6 @@ namespace Game.UI
                 need += entry.MaterialList[i].NeedCount;
             }
             return need > 0 ? have / (float)need : 0f;
-        }
-
-        private void ReleaseTiles()
-        {
-            for(int i = 0; i < _tileList.Count; ++i)
-            {
-                _tileList[i].Clicked -= HandleTileClicked;
-                IconTile.Auto.Release(_tileList[i]);
-            }
-            _tileList.Clear();
         }
 
         private void HandleTileClicked(IconTile tile)

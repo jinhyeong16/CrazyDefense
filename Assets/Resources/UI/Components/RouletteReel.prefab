@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -396, y: 0}
-  m_SizeDelta: {x: 190, y: 534}
+  m_SizeDelta: {x: 190, y: 492}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2701359674617136306
 MonoBehaviour:
@@ -67,17 +67,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RouletteReel
   _strip: {fileID: 5734904178617525944}
   _lastMark: {fileID: 1829358334843770827}
-  _pitch: 178
-  _backOvershoot: 0.6
-  _crawlPower: 4.2
-  _anticipationDistance: 60
-  _anticipationEndRate: 0.1
-  _blurStartRate: 0.1
-  _blurEndRate: 0.6
-  _slamRate: 0.8
-  _landSeconds: 0.28
-  _landDistance: 32
-  _landSquash: 0.96
 --- !u!1 &838826849216967233
 GameObject:
   m_ObjectHideFlags: 0
@@ -111,7 +100,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 534}
+  m_SizeDelta: {x: 0, y: 492}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1829358334843770827
 GameObject:

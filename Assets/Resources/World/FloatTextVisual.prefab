@@ -51,9 +51,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.World.FloatTextVisual
   _text: {fileID: 6479241567621752959}
-  _seconds: 0.9
-  _riseDistance: 32
-  _fadeStartRate: 0.55
 --- !u!23 &6644961835712113958
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -79,7 +76,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -459123462830436495, guid: 36ed8058d26917f43ab1df52dd84ddad, type: 2}
+  - {fileID: -459123462830436495, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -125,8 +122,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 36ed8058d26917f43ab1df52dd84ddad, type: 2}
-  m_sharedMaterial: {fileID: -459123462830436495, guid: 36ed8058d26917f43ab1df52dd84ddad, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
+  m_sharedMaterial: {fileID: -459123462830436495, guid: ad5a091eb203940479893191b4ffc2c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

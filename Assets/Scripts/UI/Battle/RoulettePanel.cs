@@ -39,6 +39,7 @@ namespace Game.UI
         public event Action SpinStarted;
         public event Action<int> ReelStopped;
         public event Action ReachStarted;
+        public event Action SpinStopped;
         public event Action ReachBeat;
         public event Action<bool> ReachEnded;
         public event Action WinStarted;
@@ -270,6 +271,7 @@ namespace Game.UI
 
         private void FinishSpin()
         {
+            SpinStopped?.Invoke();
             _outcome = BattleHelper.Manager.CompleteSpin();
             var isMiss = _outcome.PatternList.Count == 0;
             if (_reach != null)
@@ -297,6 +299,11 @@ namespace Game.UI
             if (_reach != null && _reach.IsHit)
             {
                 ShowNotice(LocalKey.Battle_Hit);
+                if (_isSlammed)
+                {
+                    BeginPresent();
+                    return;
+                }
                 Wait(Config.RoulettePanelHitPauseSeconds, BeginPresent);
                 return;
             }
@@ -352,6 +359,13 @@ namespace Game.UI
         private void Complete()
         {
             IsBusy = false;
+            for(int column = 0; column < _reelArray.Length; ++column)
+            {
+                for(int row = 0; row < RouletteEvaluator.RowCount; ++row)
+                {
+                    _reelArray[column].GetRow(row).FadeOut();
+                }
+            }
             SpinFinished?.Invoke(_outcome);
         }
     }

@@ -10,6 +10,13 @@ namespace Game.DataLoader
         [JsonProperty("ProjectileIconPath")] public string ProjectileIconPath { get; private set; }
         [JsonProperty("HitEffectPath")] public string HitEffectPath { get; private set; }
         [JsonProperty("CastEffectPath")] public string CastEffectPath { get; private set; }
+        [JsonProperty("TrailAlphaRate")] public float TrailAlphaRate { get; private set; }
+        [JsonProperty("TrailWidthRate")] public float TrailWidthRate { get; private set; }
+        [JsonProperty("ArcHeight")] public float ArcHeight { get; private set; }
+        [JsonProperty("SwayDegrees")] public float SwayDegrees { get; private set; }
+        [JsonProperty("FuseX")] public float FuseX { get; private set; }
+        [JsonProperty("FuseY")] public float FuseY { get; private set; }
+        [JsonProperty("FuseSize")] public float FuseSize { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

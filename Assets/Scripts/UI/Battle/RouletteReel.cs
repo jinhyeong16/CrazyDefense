@@ -85,7 +85,16 @@ namespace Game.UI
 
         public void Slam()
         {
-            if (IsSpinning && _isCrawl == false && _elapsed < _seconds * Config.RouletteReelSlamRate)
+            if (IsSpinning == false)
+            {
+                return;
+            }
+            if (_isCrawl)
+            {
+                _elapsed = _seconds;
+                return;
+            }
+            if (_elapsed < _seconds * Config.RouletteReelSlamRate)
             {
                 _elapsed = _seconds * Config.RouletteReelSlamRate;
             }
