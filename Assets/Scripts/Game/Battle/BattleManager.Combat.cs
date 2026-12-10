@@ -561,7 +561,31 @@ namespace Game.Battle
             target.Health = 0d;
             target.IsDead = true;
             OnEnemyKilled();
-            var gold = (int)Math.Round(target.Coin * (1d + _waveCoinRate) * coinRate);
+            var rate = _waveCoinRate + (_chestCoinSeconds > 0d ? _chestCoinRate : 0d);
+            var bonus = 0;
+            for(int i = 0; i < _allyList.Count; ++i)
+            {
+                var ally = _allyList[i];
+                if (ally.IsDead || ally.CellIndex < 0 || ally.SkillList == null)
+                {
+                    continue;
+                }
+                for(int j = 0; j < ally.SkillList.Count; ++j)
+                {
+                    var skill = ally.SkillList[j];
+                    if (skill.IsCoin == false)
+                    {
+                        continue;
+                    }
+                    if (skill.HasParam(SkillParam.ChanceAlt))
+                    {
+                        bonus += RandomUtil.Chance(Param(ally, skill, SkillParam.ChanceAlt) / 100d) ? (int)Param(ally, skill, SkillParam.Count) : 0;
+                        continue;
+                    }
+                    rate += Param(ally, skill, SkillParam.Percent) / 100d;
+                }
+            }
+            var gold = (int)Math.Round(target.Coin * (1d + rate) * coinRate) + bonus;
             Coin += gold;
             CoinDropped?.Invoke(target, gold);
             Touch();

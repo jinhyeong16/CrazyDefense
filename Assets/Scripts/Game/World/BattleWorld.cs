@@ -27,7 +27,6 @@ namespace Game.World
         [SerializeField] private Transform _fieldRoot;
         [SerializeField] private Transform _cellRoot;
         [SerializeField] private Transform _unitRoot;
-        [SerializeField] private SpriteRenderer _ground;
         [SerializeField] private SpriteRenderer _dirt;
         [SerializeField] private SpriteRenderer _backdrop;
         [SerializeField] private SpriteRenderer _backdropNext;
@@ -73,12 +72,10 @@ namespace Game.World
             _fieldRoot.localScale = new Vector3(_scale, _scale, 1f);
 
             var fieldHeight = (float)_manager.FieldHeight;
-            var extend = config.FieldWidth * 4f;
-            _ground.transform.localPosition = new Vector3(config.FieldWidth / 2f, -fieldHeight * TiltRate / 2f, 0f);
-            _ground.size = new Vector2(config.FieldWidth + extend * 2f, fieldHeight * TiltRate + extend * 2f);
+            var dirtCenter = new Vector3(config.FieldWidth / 2f, -fieldHeight * TiltRate / 2f, 0f);
             var dirtSize = _dirt.sprite.bounds.size;
             _scenery = _manager.WaveIndex * Config.BattleWorldSceneSegment;
-            _dirt.transform.localPosition = _ground.transform.localPosition;
+            _dirt.transform.localPosition = dirtCenter;
             var dirtWidth = (float)_manager.GridPitch * config.GridSize * Config.BattleWorldDirtRate;
             var dirtHeight = fieldHeight * TiltRate;
             _dirt.transform.localScale = new Vector3(dirtWidth / dirtSize.x, dirtHeight / dirtSize.y, 1f);
@@ -101,6 +98,22 @@ namespace Game.World
         }
 
         private float GetPreviewCamera()
+        {
+            var top = double.MaxValue;
+            var bottom = double.MinValue;
+            var list = _manager.UnitList;
+            for(int i = 0; i < list.Count; ++i)
+            {
+                if (list[i].IsEnemy && list[i].IsDead == false)
+                {
+                    top = Math.Min(top, list[i].Y);
+                    bottom = Math.Max(bottom, list[i].Y);
+                }
+            }
+            return top == double.MaxValue ? GetEnemyGridCamera() : (float)((top + bottom) * 0.5d) - (_topY - Camera.main.transform.position.y) / (_scale * TiltRate);
+        }
+
+        private float GetEnemyGridCamera()
         {
             return (float)(_manager.EnemyGridTop + _manager.GridPitch * _manager.GridSize * 0.5d) - _viewHeight * 0.5f;
         }
@@ -177,7 +190,6 @@ namespace Game.World
             var stage = _manager.Stage;
             _backdrop.sprite = BattleHelper.GetSprite(stage.BackdropPath);
             _backdropNext.sprite = _backdrop.sprite;
-            _ground.sprite = BattleHelper.GetSprite(stage.GroundPath);
             _dirt.sprite = BattleHelper.GetSprite(stage.DirtPath);
 
             for(int i = 0; i < _manager.CellList.Count; ++i)
@@ -329,7 +341,7 @@ namespace Game.World
             line.useWorldSpace = true;
             line.positionCount = 2;
             line.numCapVertices = 0;
-            line.sharedMaterial = _ground.sharedMaterial;
+            line.sharedMaterial = _dirt.sharedMaterial;
             line.startColor = _cellHotColor;
             line.endColor = _cellHotColor;
             line.sortingOrder = Config.BattleWorldArrowSortingOrder;
@@ -485,7 +497,7 @@ namespace Game.World
                 }
             }
             target = near == double.MinValue ? front : (front + near) * 0.5d;
-            return Mathf.Clamp((float)target - _viewHeight * (0.5f + Config.BattleWorldFightLead),GetPreviewCamera() - _viewHeight * Config.BattleWorldFieldDropRate, GetPlaceCamera());
+            return Mathf.Clamp((float)target - _viewHeight * (0.5f + Config.BattleWorldFightLead),GetEnemyGridCamera() - _viewHeight * Config.BattleWorldFieldDropRate, GetPlaceCamera());
         }
 
         private void HandleUnitSpawned(BattleUnit unit)

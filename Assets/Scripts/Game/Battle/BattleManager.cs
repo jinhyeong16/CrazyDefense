@@ -226,6 +226,8 @@ namespace Game.Battle
             _teamHealth = 0d;
             _appliedTeamHealth = 0d;
             _songList.Clear();
+            _chestSkill = null;
+            _chestCoinSeconds = 0d;
             RewardOffer = null;
 
             for(int row = 0; row < RouletteEvaluator.RowCount; ++row)
@@ -451,6 +453,7 @@ namespace Game.Battle
             UpdateSummon(dt);
             UpdateUnits(dt);
             UpdateSongs(dt);
+            UpdateChest(dt);
             UpdatePerform(dt);
             UpdateHunt(dt);
             UpdateZones(dt);

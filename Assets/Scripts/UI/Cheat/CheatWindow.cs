@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using Game.Core;
 using Game.DataLoader;
+using Game.UIFramework;
 
 namespace Game.UI
 {
     public class CheatWindow : MonoBehaviour
     {
-        private const string BattleTabName = "전투";
+        private const string CheatTabName = "치트";
         private const int HeroColumnCount = 4;
         private const float ReferenceHeight = 900f;
         private const float ButtonHeight = 44f;
@@ -16,9 +17,10 @@ namespace Game.UI
         private const int FontSize = 18;
 
         private bool _isOpen;
+        private float _deleteArmedUntil;
         private int _category;
         private Vector2 _scroll;
-        private List<string> _tabNameList = new List<string> { BattleTabName };
+        private List<string> _tabNameList = new List<string> { CheatTabName };
         private List<Action> _tabDrawList = new List<Action> { null };
 
         public static float Height => ButtonHeight;
@@ -75,6 +77,7 @@ namespace Game.UI
             if (_category == 0)
             {
                 DrawBattle();
+                DrawAccount();
             }
             else
             {
@@ -84,8 +87,49 @@ namespace Game.UI
             GUILayout.EndArea();
         }
 
+        private static void Section(string label)
+        {
+            GUILayout.Space(12f);
+            GUILayout.Label($"== {label} ==");
+        }
+
+        private void DrawAccount()
+        {
+            Section("계정");
+            var armed = Time.unscaledTime < _deleteArmedUntil;
+            var previous = GUI.backgroundColor;
+            GUI.backgroundColor = armed ? new Color(1f, 0.35f, 0.35f) : Color.white;
+            if (GUILayout.Button(armed ? "한 번 더 누르면 계정 삭제 (되돌릴 수 없음)" : "계정 삭제", GUILayout.Height(ButtonHeight)))
+            {
+                if (armed)
+                {
+                    _deleteArmedUntil = 0f;
+                    DeleteAccount();
+                }
+                else
+                {
+                    _deleteArmedUntil = Time.unscaledTime + GameRoot.Instance.GameConfigDataContainer.Data.CheatArmSeconds;
+                }
+            }
+            GUI.backgroundColor = previous;
+        }
+
+        private void DeleteAccount()
+        {
+            var game = GameManager.Instance;
+            game.SaveMgr.DeleteAccount();
+            _isOpen = false;
+            if (game.BattleMgr.IsFighting)
+            {
+                BaseManagement.Get<BattleManagement>().LeaveBattle();
+                return;
+            }
+            BaseManagement.Get<LobbyManagement>().Reopen();
+        }
+
         private void DrawBattle()
         {
+            Section("전투");
             var battle = GameManager.Instance.BattleMgr;
             if (battle == null || battle.IsFighting == false)
             {
@@ -133,7 +177,7 @@ namespace Game.UI
                     return list[i].Name;
                 }
             }
-            return type == GradeType.Mythic ? "신화" : type.ToString();
+            return type == GradeType.Mythic ? "조합" : type.ToString();
         }
     }
 }

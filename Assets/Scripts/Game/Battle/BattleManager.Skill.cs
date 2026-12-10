@@ -175,6 +175,31 @@ namespace Game.Battle
             }
         }
 
+        private void UpdateChest(double dt)
+        {
+            if (_chestCoinSeconds > 0d)
+            {
+                _chestCoinSeconds -= dt;
+            }
+            if (_chestSkill == null)
+            {
+                return;
+            }
+            _chestSeconds -= dt;
+            if (_chestSeconds > 0d)
+            {
+                return;
+            }
+            var owner = _chestOwner;
+            var skill = _chestSkill;
+            _chestOwner = null;
+            _chestSkill = null;
+            CastBuff(owner, skill);
+            _chestCoinSeconds = Param(owner, skill, SkillParam.Duration, 3d);
+            _chestCoinRate = Param(owner, skill, SkillParam.ChestCoinRate) / 100d;
+            RaiseFloatText(owner.X, owner.Y - owner.Radius * 2d, skill.Name, FloatTextType.Notice);
+        }
+
         private void UpdateSongs(double dt)
         {
             for(int i = _songList.Count - 1; i >= 0; --i)
@@ -253,7 +278,7 @@ namespace Game.Battle
         private bool CanCast(BattleUnit unit, SkillData skill)
         {
             return Param(unit, skill, SkillParam.Damage) > 0d || Param(unit, skill, SkillParam.Stun) > 0d || Param(unit, skill, SkillParam.Slow) > 0d
-                || skill.IsBuff || skill.IsCoin || Param(unit, skill, SkillParam.ManaGain) > 0d;
+                || skill.IsBuff || Param(unit, skill, SkillParam.ManaGain) > 0d;
         }
 
         private void CastSkill(BattleUnit unit, SkillData skill, BattleUnit target)
@@ -267,9 +292,11 @@ namespace Game.Battle
             OnSkillCast(unit);
             OnAbilityCast(unit, skill);
             PaySelfCost(unit, skill);
-            if (skill.IsCoin)
+            if (skill.HasParam(SkillParam.ChestDelay))
             {
-                AddCoin((int)Param(unit, skill, SkillParam.Count), unit.X, unit.Y - unit.Radius * 2d);
+                _chestOwner = unit;
+                _chestSkill = skill;
+                _chestSeconds = Param(unit, skill, SkillParam.ChestDelay);
                 return;
             }
             if (skill.IsBuff || Param(unit, skill, SkillParam.ManaGain) > 0d)

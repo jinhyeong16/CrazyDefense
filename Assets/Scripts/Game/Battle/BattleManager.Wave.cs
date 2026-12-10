@@ -232,6 +232,8 @@ namespace Game.Battle
             _projectileList.Clear();
             _zoneList.Clear();
             _songList.Clear();
+            _chestSkill = null;
+            _chestCoinSeconds = 0d;
             _performSeconds = 0d;
             _performOwner = null;
             _huntSeconds = 0d;

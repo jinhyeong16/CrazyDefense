@@ -17,7 +17,7 @@
     },
     {
         "Id": 3,
-        "Name": "신화 룰렛",
+        "Name": "조합 룰렛",
         "GradeType": "Mythic",
         "WinRate": 0.05,
         "FilePath": "Roulette/RewardRouletteData",

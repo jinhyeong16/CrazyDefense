@@ -58,7 +58,7 @@
     {
         "Id": 5,
         "GradeType": "Mythic",
-        "Name": "신화",
+        "Name": "조합",
         "Color": "#ff7a2a",
         "UpgradeId": 3,
         "MergeResultGradeId": null,

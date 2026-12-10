@@ -239,6 +239,7 @@ namespace Game.DataLoader
         [JsonProperty("BattleWorldFightLead")] public float BattleWorldFightLead { get; private set; }
         [JsonProperty("PlaceUnitSeconds")] public float PlaceUnitSeconds { get; private set; }
         [JsonProperty("PlaceAlphaPower")] public float PlaceAlphaPower { get; private set; }
+        [JsonProperty("CheatArmSeconds")] public float CheatArmSeconds { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
         [JsonProperty("FolderPath")] public string FolderPath { get; private set; }
 

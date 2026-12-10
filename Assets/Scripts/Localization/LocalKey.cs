@@ -21,10 +21,10 @@ namespace Game
         Lobby_TabRelic,  // 유물
         Lobby_TabLocked,  // 잠금
         Lobby_QuickStart,  // 빠른 시작!
-        Lobby_BestWave,  // {0}-{1} · 최고 WAVE {2}
+        Lobby_BestWave,  // {0}-{1} · 최고 관문 {2}
         Lobby_Reset,  // 초기화
         Lobby_ResetTitle,  // 계정 초기화
-        Lobby_ResetDescription,  // 보석, 열어 둔 스테이지, 최고 WAVE가 모두 지워지고 처음부터 시작합니다.
+        Lobby_ResetDescription,  // 보석, 열어 둔 스테이지, 최고 관문이 모두 지워지고 처음부터 시작합니다.
         Lobby_ResetConfirm,  // 지우고 새로 시작
         Hero_Attack,  // 공격력
         Hero_AttackSpeed,  // 공격 속도
@@ -37,18 +37,18 @@ namespace Game
         Battle_Spin,  // SPIN
         Battle_Stop,  // STOP
         Battle_Free,  // 무료
-        Battle_Mythic,  // 신화
+        Battle_Mythic,  // 조합
         Battle_Merge,  // 합성
         Battle_Upgrade,  // 강화
         Battle_Summon,  // 소환
         Battle_Sell,  // 판매 +{0}
-        Battle_Wave,  // WAVE {0}/{1}
-        Battle_WaveStart,  // WAVE {0}
+        Battle_Wave,  // 관문 {0}/{1}
+        Battle_WaveStart,  // 관문 {0}
         Battle_Prepare,  // 정비 {0}
         Battle_Luck,  // +{0}%
         Battle_Block,  // 막아!
         Battle_PrepareTime,  // 정비 시간
-        Battle_BossWave,  // 보스 웨이브!
+        Battle_BossWave,  // 보스 관문!
         Battle_EnemyIncoming,  // 몬스터가 몰려온다
         Battle_BossAppear,  // 보스 출현
         Battle_BossDefeated,  // 보스 격파!
@@ -56,8 +56,8 @@ namespace Game
         Battle_BenchFull,  // 대기석 가득
         Battle_BenchFullSold,  // 자리 가득 +{0}
         Battle_Upgraded,  // 강화!
-        Battle_MythicBorn,  // 신화 탄생!
-        Battle_MythicGained,  // 신화 획득!
+        Battle_MythicBorn,  // 조합 탄생!
+        Battle_MythicGained,  // 조합 획득!
         Battle_MergeName,  // {0} 합성
         Battle_MergeRandom,  // {0} 무작위
         Battle_Owned,  // 등록
@@ -83,7 +83,7 @@ namespace Game
         Reward_Miss,  // 꽝
         Result_ClearTitle,  // {0}-{1} 클리어!
         Result_DefeatTitle,  // 패배
-        Result_DefeatDescription,  // {0}-{1} / WAVE {2}/{3}
+        Result_DefeatDescription,  // {0}-{1}  관문 {2}/{3}
         Result_ToLobby,  // 로비로
         Setting_Title,  // 설정
         Setting_ToLobby,  // 로비로
@@ -106,7 +106,7 @@ namespace Game
         Cut_ClearLine,  // 성문이 열리고, 공주는 마왕에게 끌려갔다
         Cut_DefeatLine,  // 마왕은 쓰러지고, 용병들은 뿔뿔이 흩어졌다
         Battle_Start,  // 시작
-        Battle_WaveClear,  // 웨이브 클리어 +{0} 골드
+        Battle_WaveClear,  // 관문 클리어 +{0} 골드
     }
 
     /// <summary> LocalKey 의 멤버 이름이 곧 시트 키 문자열이다. 따로 매핑 표를 두지 않는다</summary>

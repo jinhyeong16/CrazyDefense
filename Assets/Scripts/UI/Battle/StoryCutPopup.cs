@@ -15,16 +15,10 @@ namespace Game.UI
         [SerializeField] private TextMeshProUGUI _lineText;
         [SerializeField] private Button _confirmButton;
         [SerializeField] private TextMeshProUGUI _confirmText;
-        [SerializeField] private Sprite _startSprite;
         [SerializeField] private Sprite _clearSprite;
         [SerializeField] private Sprite _defeatSprite;
 
         private Action _onDone;
-
-        public void OpenStart(Action onDone)
-        {
-            Open(_startSprite, Localization.GetString(LocalKey.Cut_StartLine), onDone);
-        }
 
         public void OpenClear(Action onDone)
         {

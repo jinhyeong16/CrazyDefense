@@ -21,7 +21,7 @@
     },
     {
         "Id": 3,
-        "Name": "전설~신화",
+        "Name": "전설~조합",
         "MaxLevel": 10,
         "BaseCost": 8,
         "CostGrowth": 0.3,

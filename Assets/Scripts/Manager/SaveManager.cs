@@ -122,6 +122,16 @@ namespace Game.Core
             Save();
         }
 
+        public void DeleteAccount()
+        {
+            if (File.Exists(FilePath))
+            {
+                File.Delete(FilePath);
+            }
+            _data = new SaveData();
+            Changed?.Invoke();
+        }
+
         protected override void OnInitialize()
         {
             _data = File.Exists(FilePath) ? JsonConvert.DeserializeObject<SaveData>(File.ReadAllText(FilePath)) : new SaveData();

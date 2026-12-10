@@ -126,7 +126,6 @@ MonoBehaviour:
   _lineText: {fileID: 2798824285249158804}
   _confirmButton: {fileID: 3765664976843393705}
   _confirmText: {fileID: 6738739077188477840}
-  _startSprite: {fileID: -4091271480336310161, guid: 3b1067ce313000e4bb9b198806c0c860, type: 3}
   _clearSprite: {fileID: 3220589382825092753, guid: d7ef7af14ca91fe4d9fb47edf6aa232b, type: 3}
   _defeatSprite: {fileID: 3324143320696919554, guid: 0f04af9e2957018489c621384a66bb1e, type: 3}
 --- !u!1 &2789228828511467498

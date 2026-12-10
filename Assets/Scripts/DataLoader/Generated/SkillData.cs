@@ -19,7 +19,6 @@ namespace Game.DataLoader
         [JsonProperty("IsBuff")] public bool IsBuff { get; private set; }
         [JsonProperty("IsArea")] public bool IsArea { get; private set; }
         [JsonProperty("IsCoin")] public bool IsCoin { get; private set; }
-        [JsonProperty("IsSummonCoin")] public bool IsSummonCoin { get; private set; }
         [JsonProperty("IsAllEnemy")] public bool IsAllEnemy { get; private set; }
         [JsonProperty("IsExpire")] public bool IsExpire { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }

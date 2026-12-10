@@ -234,6 +234,7 @@
         "BattleWorldFightLead": 0.18,
         "PlaceUnitSeconds": 0.3,
         "PlaceAlphaPower": 2,
+        "CheatArmSeconds": 3,
         "FilePath": "Config/GameConfigData",
         "FolderPath": "Config"
     }

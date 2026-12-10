@@ -82,7 +82,7 @@ namespace Game.UI
 
         public void PlayIntro()
         {
-            GetWindow(StoryCutPopup.Key).OpenStart(_window.PlayIntro);
+            _window.PlayIntro();
         }
 
         void IUpdate.OnUpdate(float deltaTime)
@@ -177,7 +177,7 @@ namespace Game.UI
             _isDragging = false;
         }
 
-        private void LeaveBattle()
+        public void LeaveBattle()
         {
             GetWindow(LoadingWindow.Key).Play(HandleLeaveCovered);
         }

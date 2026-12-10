@@ -63,6 +63,8 @@ namespace Game.DataLoader
         public const int KillTeamAttack = 83;
         public const int LowHealthRate = 84;
         public const int LowHealthBonus = 85;
+        public const int ChestDelay = 86;
+        public const int ChestCoinRate = 87;
         public const int AmpHoldBonus = 36;
         public const int AmpHoldMax = 35;
         public const int Crit = 23;

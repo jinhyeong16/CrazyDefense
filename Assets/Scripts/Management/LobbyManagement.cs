@@ -30,6 +30,12 @@ namespace Game.UI
             _window.Open();
         }
 
+        public void Reopen()
+        {
+            _window.Close();
+            _window.Open();
+        }
+
         protected override void AddWindows()
         {
             RegisterWindow(LobbyWindow.Key, WindowType.Normal);
@@ -64,8 +70,7 @@ namespace Game.UI
         private void HandleResetConfirmed()
         {
             GameManager.Instance.SaveMgr.Reset();
-            _window.Close();
-            _window.Open();
+            Reopen();
         }
     }
 }

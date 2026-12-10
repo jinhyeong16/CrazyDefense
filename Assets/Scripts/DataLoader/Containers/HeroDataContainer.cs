@@ -30,7 +30,7 @@ namespace Game.DataLoader
                 var hero = _mythicHeroList[i];
                 if (hero.MaterialHeroIdArray == null || hero.MaterialHeroIdArray.Length == 0)
                 {
-                    builder.AppendLine($"Id {hero.Id} 신화인데 MaterialHeroIdArray 가 비었다");
+                    builder.AppendLine($"Id {hero.Id} 조합인데 MaterialHeroIdArray 가 비었다");
                     continue;
                 }
                 for(int j = 0; j < hero.MaterialHeroIdArray.Length; ++j)

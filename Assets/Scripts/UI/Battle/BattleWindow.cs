@@ -21,7 +21,8 @@ namespace Game.UI
 
     public class BattleWindow : BaseWindow, IUpdate
     {
-        private const string EnemyIconName = "enemy_f_slime_idle_0";
+        private const string EnemyIconName = "enemy_f_kguard_idle_0";
+        private const string HeroIconName = "hero_archer_idle_0";
 
         private GameConfigData Config => GameRoot.Instance.GameConfigDataContainer.Data;
 
@@ -31,9 +32,9 @@ namespace Game.UI
         [SerializeField] private RectTransform _fieldArea;
         [SerializeField] private FieldInput _fieldInput;
         [SerializeField] private TextMeshProUGUI _waveText;
-        [SerializeField] private TextMeshProUGUI _phaseText;
         [SerializeField] private TextMeshProUGUI _luckText;
         [SerializeField] private Image _enemyIcon;
+        [SerializeField] private Image _heroIcon;
         [SerializeField] private TextMeshProUGUI _enemyText;
         [SerializeField] private Image _screenFlash;
         [SerializeField] private Button _coinButton;
@@ -77,7 +78,6 @@ namespace Game.UI
         private BattleTabType _tabType;
         private int _revision = -1;
         private int _waveKey = -1;
-        private int _phaseKey = -1;
         private int _luckKey = -1;
         private int _coinKey = -1;
         private int _costKey = -1;
@@ -301,12 +301,12 @@ namespace Game.UI
             _waveKey = -1;
             _previewKey = -1;
             _screenFlash.gameObject.SetActive(false);
-            _phaseKey = -1;
             _luckKey = -1;
             _coinKey = -1;
             _costKey = -1;
             _countKey = -1;
             _enemyIcon.sprite = BattleHelper.GetSprite(EnemyIconName);
+            _heroIcon.sprite = BattleHelper.GetSprite(HeroIconName);
             HideTooltip();
             _sellButton.gameObject.SetActive(false);
             _mergeFieldButton.gameObject.SetActive(false);
@@ -367,13 +367,6 @@ namespace Game.UI
             {
                 _waveKey = waveKey;
                 _waveText.SetText(Localization.GetString(LocalKey.Battle_Wave), manager.WaveIndex + 1, manager.WaveCount);
-            }
-
-            var seconds = (int)Math.Ceiling(manager.IsFightStep ? Math.Max(0d, manager.FightLimit - manager.FightSeconds) : manager.FightLimit);
-            if (_phaseKey != seconds)
-            {
-                _phaseKey = seconds;
-                _phaseText.text = $"{seconds / 60:00}:{seconds % 60:00}";
             }
 
             var luckKey = (int)Math.Round(manager.DryRate * 100d);

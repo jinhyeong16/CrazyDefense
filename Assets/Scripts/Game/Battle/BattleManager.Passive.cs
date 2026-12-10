@@ -11,6 +11,11 @@ namespace Game.Battle
         private double _waveTeamAttack;
         private double _waveTeamSpeed;
         private double _waveCoinRate;
+        private double _chestSeconds;
+        private double _chestCoinSeconds;
+        private double _chestCoinRate;
+        private BattleUnit _chestOwner;
+        private SkillData _chestSkill;
 
         private double PassiveAttack(BattleUnit unit)
         {
@@ -132,17 +137,6 @@ namespace Game.Battle
                     {
                         unit.Stars = Math.Min(Param(unit, skill, SkillParam.StarMax), unit.Stars + 1d);
                     }
-                }
-            }
-            if (summoned.SkillList == null)
-            {
-                return;
-            }
-            for(int j = 0; j < summoned.SkillList.Count; ++j)
-            {
-                if (summoned.SkillList[j].IsSummonCoin)
-                {
-                    AddCoin((int)Param(summoned, summoned.SkillList[j], SkillParam.Count), summoned.X, summoned.Y - summoned.Radius * 2d);
                 }
             }
         }

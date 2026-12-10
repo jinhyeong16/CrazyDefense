@@ -14,7 +14,6 @@ namespace Game.DataLoader
         [JsonProperty("ClearMythicStone")] public int ClearMythicStone { get; private set; }
         [JsonProperty("WaveCount")] public int WaveCount { get; private set; }
         [JsonProperty("BackdropPath")] public string BackdropPath { get; private set; }
-        [JsonProperty("GroundPath")] public string GroundPath { get; private set; }
         [JsonProperty("DirtPath")] public string DirtPath { get; private set; }
         [JsonProperty("HealthRate")] public float HealthRate { get; private set; }
         [JsonProperty("FilePath")] public string FilePath { get; private set; }
