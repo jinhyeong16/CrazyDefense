@@ -2,11 +2,11 @@
 
 ## 기획서 위치
 
-- 이 Unity 프로젝트의 기획서는 `C:\Project\Obsidian_Repo\CrazyDefense`에 있다.
-- 기획서 본문은 `C:\Project\Obsidian_Repo\CrazyDefense\기획`에 있다.
-- 기획서 입구는 `C:\Project\Obsidian_Repo\CrazyDefense\기획\영웅들 다모여.md`다.
+- 이 Unity 프로젝트의 기획서는 `C:\Project\Obsidian_Repo\Project\용사가너무많아`에 있다.
+- 기획서 본문은 `C:\Project\Obsidian_Repo\Project\용사가너무많아\기획`에 있다.
+- 기획서 입구는 `C:\Project\Obsidian_Repo\Project\용사가너무많아\기획\영웅들 다모여.md`다.
 - 영웅 공통 기획과 아트 기준은 `기획\영웅들 다모여 영웅.md`, 등급별 캐릭터 낱장은 `기획\영웅\<등급>\`에 있다.
-- 캐릭터 아이디어 메모는 `C:\Project\Obsidian_Repo\CrazyDefense\캐릭터 컨셉 아이디어.md`다. 현재 캐릭터 목록과 등급은 `기획\영웅\`의 낱장에서 확인한다.
+- 캐릭터 아이디어 메모는 `C:\Project\Obsidian_Repo\Project\용사가너무많아\캐릭터 컨셉 아이디어.md`다. 현재 캐릭터 목록과 등급은 `기획\영웅\`의 낱장에서 확인한다.
 - 이 프로젝트의 기획을 확인하거나 수정할 때 위 경로를 먼저 확인한다. 기획서 위치를 사용자에게 다시 묻지 않는다.
 - 기획서를 수정하기 전 `C:\Project\Obsidian_Repo\AGENTS.md`와 대상 경로에 적용되는 추가 규칙을 읽는다.
 

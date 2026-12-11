@@ -9,7 +9,7 @@
         "http.server",
         "8765",
         "--directory",
-        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\보드 디펜스"
+        "C:\\Project\\Obsidian_Repo\\Project\\용사가너무많아\\보드 디펜스"
       ],
       "port": 8765
     },
@@ -21,7 +21,7 @@
         "http.server",
         "8766",
         "--directory",
-        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\신작Html5모음\\머지싸움"
+        "C:\\Project\\Obsidian_Repo\\Project\\용사가너무많아\\신작Html5모음\\머지싸움"
       ],
       "port": 8766
     },
@@ -33,7 +33,7 @@
         "http.server",
         "8768",
         "--directory",
-        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\신작Html5모음\\먼지 리사이클 하우스\\프로토타입"
+        "C:\\Project\\Obsidian_Repo\\Project\\용사가너무많아\\신작Html5모음\\먼지 리사이클 하우스\\프로토타입"
       ],
       "port": 8768
     },
@@ -47,9 +47,23 @@
         "--bind",
         "127.0.0.1",
         "--directory",
-        "C:\\Project\\Obsidian_Repo\\CrazyDefense\\신작Html5모음\\돌았냐"
+        "C:\\Project\\Obsidian_Repo\\Project\\용사가너무많아\\신작Html5모음\\돌았냐"
       ],
       "port": 8791
+    },
+    {
+      "name": "heroes-gather",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8795",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:\\Project\\Obsidian_Repo\\Project\\용사가너무많아\\신작Html5모음\\영웅들 다모여"
+      ],
+      "port": 8795
     }
   ]
 }
